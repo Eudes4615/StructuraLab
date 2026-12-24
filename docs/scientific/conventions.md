@@ -48,7 +48,8 @@ Toute conversion d'unité doit être explicite à l'entrée ou à la restitution
 - Les charges verticales descendantes sont positives.
 - Les réactions d'appui ascendantes sont positives.
 - L'effort tranchant `V` est positif selon la convention de la face droite du tronçon gauche.
-- Le moment fléchissant `M` est positif en flexion sagissante (fibre inférieure tendue).
+- Le moment fléchissant interne `M` est positif en flexion sagissante (fibre inférieure tendue).
+- Le moment de réaction d’un encastrement est positif dans le sens antihoraire autour de l’axe global. Pour une console soumise à une charge descendante, le moment de réaction est donc positif, tandis que le moment fléchissant interne à `x=0` est négatif : `M(0) = -M_reaction`.
 - Le déplacement `v` est positif vers le bas.
 
 Avec ces conventions, les relations locales retenues sont :
@@ -148,19 +149,19 @@ Le solveur doit vérifier et exposer au minimum :
 7. respect des conditions aux limites ;
 8. comparaison aux solutions analytiques de référence.
 
-Pour les cas analytiques, la tolérance relative cible est `1e-6`. Une tolérance absolue doit être définie et documentée pour les références nulles ou proches de zéro. Le rapport de validation doit préciser les grandeurs comparées, les unités et les erreurs observées.
+Pour les cas analytiques, la tolérance relative cible est `1e-6`. Pour les références nulles, les tolérances absolues v0.1 retenues dans `scientific_engine/validation/test_cases.md` sont : `1e-9 N` pour les forces, `1e-9 N·m` pour les moments et `1e-12 m` pour les déplacements. Ces seuils sont des critères de tests de référence en double précision, pas des garanties universelles pour toute échelle ou tout modèle. Le rapport de validation doit préciser les grandeurs comparées, les unités et les erreurs observées.
 
 ## 8. Entrées invalides et limites
 
 Le système doit refuser ou signaler explicitement :
-- `L ≤ 0`, `E ≤ 0` ou `I ≤ 0` ;
+- `L ≤ 0`, `E ≤ 0` ou `I ≤ 0` (erreurs métier `INVALID_GEOMETRY`) ;
 - charge ou force non finie ;
 - unités absentes ou incompatibles ;
 - position de charge hors de `[0,L]` ;
 - configuration d'appuis non prise en charge ;
 - modèle ne respectant pas les hypothèses annoncées.
 
-Statuts suggérés : `valid`, `invalid_input`, `unsupported_model`, `numerical_warning`.
+États scientifiques : `valid` et `numerical_warning` sont exposés dans `validation.state` pour une réponse calculée ; `invalid_input` et `unsupported_model` conduisent à une réponse d’erreur (`status: error`) avec un code métier adapté ou `UNSUPPORTED_MODEL`. Les erreurs de structure/version utilisent `INVALID_REQUEST` (HTTP 422).
 
 ## 9. Restitution minimale
 
@@ -186,4 +187,4 @@ Les points suivants doivent être confirmés avant stabilisation du schéma d'en
 
 ---
 
-**Statut de validation :** document rédigé, non encore validé par exécution du solveur ni par revue indépendante. Les cas de référence et les conventions doivent être testés avant d'être considérés comme un contrat scientifique définitivement approuvé.
+**Statut de validation :** document rédigé et complété avec la convention du moment de réaction et les tolérances absolues v0.1 ; non encore validé par exécution du solveur ni par revue indépendante. Les cas de référence et les conventions doivent être testés avant d'être considérés comme un contrat scientifique définitivement approuvé.
