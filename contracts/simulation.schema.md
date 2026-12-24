@@ -211,7 +211,7 @@ Le schéma ci-dessous est normatif pour la structure des données. Les contraint
     "youngModulus": {
       "allOf": [
         { "$ref": "#/$defs/quantity" },
-        { "properties": { "unit": { "const": "Pa" }, "value": { "type": "number", "exclusiveMinimum": 0 } }
+        { "properties": { "unit": { "const": "Pa" }, "value": { "type": "number", "exclusiveMinimum": 0 } } }
       ]
     },
     "secondMomentOfArea": {
