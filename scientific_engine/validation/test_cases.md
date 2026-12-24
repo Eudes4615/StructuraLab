@@ -59,13 +59,13 @@ Encastrement en x = 0 ; L = 3 m ; w = 4 000 N/m sur [0, 3].
 - Contrôle à x = 1,5 m : V = 6 000 N ; M = −4 500 N·m ; v = 0,000896484375 m.
 - Références nulles : v(0), v'(0), V(3), M(3).
 
-## 6. Points ouverts
+## 6. Décisions de convention retenues pour v0.1
 
-- Réaction de type `moment` (retenu pour v0.1) : positive en sens antihoraire, x vers la droite. Sous charge descendante, C-01 donne +15 000 N·m et C-02 +18 000 N·m ; le moment fléchissant interne vérifie M(0) = −réaction. Convention à reporter dans `docs/scientific/conventions.md` par son auteur.
+- Réaction de type `moment` : positive en sens antihoraire, axe global x vers la droite. Sous charge descendante, C-01 donne +15 000 N·m et C-02 +18 000 N·m ; le moment fléchissant interne vérifie M(0) = −réaction. Cette convention est reproduite dans `docs/scientific/conventions.md`.
 - Lorsqu'un maximum en module n'est pas unique, sa position est la plus petite abscisse (retenu pour v0.1, conforme à l'exemple SS-01 du schéma).
 - Cas « P excentrée » : P2, non inclus.
 
-## 7. Cas de refus
+## 7. Cas de refus métier
 
 Chaque cas part de la requête SS-01 (schéma §7.1) ; seule la modification indiquée change.
 
@@ -81,7 +81,17 @@ Chaque cas part de la requête SS-01 (schéma §7.1) ; seule la modification ind
 
 Si `status = "error"`, aucun résultat n'est retourné : `reactions`, `diagrams` et `extrema` sont absents (le schéma exclut aussi `model`, `units`, `validation`, `warnings`, `solver`).
 
-## 8. Résultats (à remplir par l'agent de code)
+## 8. Cas complémentaires de contrat
+
+| Cas | Modification | Résultat attendu | Niveau |
+|---|---|---|---|
+| R6 | `model.type = "unsupported_beam_model"` avec structure autrement valide | `status: "error"`, `error.code = UNSUPPORTED_MODEL` | API / validation métier |
+| R7 | Champ inconnu dans `SimulationRequest` | HTTP 422, code `INVALID_REQUEST`, aucun résultat de calcul | API / validation de structure |
+| R8 | `schema_version` différent de `1.0` | HTTP 422, code `INVALID_REQUEST`, aucun résultat de calcul | API / validation de structure |
+
+R2, R3 et R4 doivent atteindre la validation métier : les contraintes de positivité de `L`, `E` et `I`, ainsi que la borne relative à `L` des positions de charge, ne doivent pas être rejetées prématurément par le validateur structurel. Les erreurs de structure (R7–R8) utilisent HTTP 422 et ne sont pas des résultats `SimulationResult`.
+
+## 9. Résultats (à remplir par l'agent de code)
 
 | Cas | Grandeur | Attendu | Obtenu | Écart relatif | OK |
 |---|---|---|---|---|---|
