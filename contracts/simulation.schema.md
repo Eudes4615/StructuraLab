@@ -49,7 +49,7 @@ Les décisions ci-dessous sont des propositions cohérentes avec les conventions
 | `model.geometry` | Oui | object | Géométrie de la poutre. |
 | `model.geometry.length` | Oui | Quantity[m] | Longueur strictement positive. |
 | `model.material` | Oui | object | Propriétés élastiques du matériau. |
-| `model.material.young_modulus` | Oui | Quantity[Pa] | Module d'Young strictement positif. |
+| `model.material.young_modulus` | Recommandé | Quantity[Pa] | Si absent : `MISSING_MATERIAL` ; si présent, sa valeur doit être strictement positive. |
 | `model.section` | Oui | object | Propriétés de section. |
 | `model.section.second_moment_of_area` | Oui | Quantity[m⁴] | Inertie quadratique strictement positive. |
 | `loads` | Oui | array | Au moins une charge dans la v0.1. |
@@ -122,7 +122,7 @@ Le schéma ci-dessous est normatif pour la structure des données. Les contraint
         "material": {
           "type": "object",
           "additionalProperties": false,
-          "required": ["young_modulus"],
+          "required": [],
           "properties": {
             "young_modulus": { "$ref": "#/$defs/youngModulus" }
           }
@@ -295,7 +295,7 @@ Une réponse en erreur ne doit contenir aucun des champs `model`, `units`, `reac
 |---|---|---|
 | `UNSTABLE` | Le système de supports ne garantit pas la stabilité statique du modèle. | Degrés de liberté rigides non bloqués ou configuration instable. |
 | `INSUFFICIENT_SUPPORTS` | Les appuis fournis ne suffisent pas à définir les réactions et conditions aux limites requises. | Appui manquant ou nombre/configuration d'appuis incompatible avec le type de poutre. |
-| `INVALID_GEOMETRY` | La géométrie est incohérente ou hors du domaine pris en charge. | Longueur non positive, positions hors portée, intervalle de charge inversé. |
+| `INVALID_GEOMETRY` | La géométrie ou une propriété géométrique est incohérente ou hors du domaine pris en charge. | Longueur non positive, inertie de section non positive, intervalle de charge inversé. |
 | `SINGULAR` | Le système d'équations à résoudre est singulier ou numériquement non inversible. | Matrice de rigidité singulière, mécanisme détecté par le solveur. |
 | `INVALID_LOAD` | Une charge est mal définie ou incompatible avec le modèle. | Type inconnu, unité incompatible, valeur non finie, propriétés conditionnelles incohérentes. |
 | `MISSING_MATERIAL` | Les propriétés matérielles nécessaires sont absentes. | Module d'Young manquant ou non fourni pour le modèle élastique. |
@@ -438,7 +438,7 @@ Le schéma impose l'exclusion des résultats dans la branche `error`. Il garanti
           "properties": {
             "code": {
               "type": "string",
-              "enum": ["UNSTABLE", "INSUFFICIENT_SUPPORTS", "INVALID_GEOMETRY", "SINGULAR", "INVALID_LOAD", "MISSING_MATERIAL"]
+              "enum": ["UNSTABLE", "INSUFFICIENT_SUPPORTS", "INVALID_GEOMETRY", "SINGULAR", "INVALID_LOAD", "MISSING_MATERIAL", "INVALID_REQUEST", "UNSUPPORTED_MODEL"]
             },
             "message": { "type": "string", "minLength": 1 },
             "details": {
