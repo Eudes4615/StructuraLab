@@ -1,0 +1,189 @@
+# StructuraLab — Conventions de modélisation scientifique
+**Fichier cible :** `docs/scientific/conventions.md`  
+**Version :** 0.1 — Phase 1, fondations scientifiques  
+**Statut :** Proposition de référence à valider avant implémentation  
+**Domaine couvert :** poutres droites, théorie d'Euler–Bernoulli, comportement élastique linéaire
+
+---
+
+## 1. Objet et portée
+
+Ce document fixe les conventions physiques, géométriques, mécaniques et numériques communes au premier moteur de calcul de StructuraLab. Il constitue le contrat scientifique de référence pour le solveur analytique, les tests indépendants et les visualisations.
+
+Le périmètre initial comprend :
+- une poutre simplement appuyée ;
+- une poutre encastrée à une extrémité et libre à l'autre (console) ;
+- une force ponctuelle verticale ;
+- une charge uniformément répartie ;
+- le calcul des réactions, de l'effort tranchant, du moment fléchissant et de la flèche.
+
+Ce document ne prétend pas définir les modèles futurs (poutres continues, portiques, plasticité, grands déplacements, dynamique, flambement ou comportement non linéaire).
+
+## 2. Repère, géométrie et unités
+
+### 2.1 Repère global
+
+La poutre est orientée suivant l'axe global `x`, de gauche à droite :
+- `x=0` : extrémité gauche ;
+- `x=L` : extrémité droite ;
+- `L>0` : portée de la poutre.
+
+Le déplacement transversal `v` est positif vers le bas. Les rotations et les grandeurs dérivées suivent cette convention.
+
+### 2.2 Unités
+
+Les calculs internes utilisent le SI :
+- longueur : m ;
+- force : N ;
+- moment : N·m ;
+- charge répartie : N/m ;
+- contrainte et module d'Young : Pa ;
+- inertie quadratique : m⁴ ;
+- rotation : rad.
+
+Toute conversion d'unité doit être explicite à l'entrée ou à la restitution. Les valeurs numériques ne doivent jamais être interprétées sans leur unité.
+
+## 3. Conventions mécaniques et de signe
+
+- Les charges verticales descendantes sont positives.
+- Les réactions d'appui ascendantes sont positives.
+- L'effort tranchant `V` est positif selon la convention de la face droite du tronçon gauche.
+- Le moment fléchissant `M` est positif en flexion sagissante (fibre inférieure tendue).
+- Le déplacement `v` est positif vers le bas.
+
+Avec ces conventions, les relations locales retenues sont :
+
+`dV/dx = -w(x)`
+
+`dM/dx = V(x)`
+
+`EI d²v/dx² = -M(x)`
+
+Une force ponctuelle descendante `P` appliquée en `x=a` produit le saut :
+
+`V(a+) - V(a-) = -P`
+
+En l'absence de couple ponctuel appliqué en `a`, le moment fléchissant reste continu en ce point.
+
+## 4. Hypothèses du modèle Euler–Bernoulli
+
+Le modèle initial suppose :
+- poutre droite, élancée et de section constante ;
+- matériau homogène, isotrope et élastique linéaire ;
+- module d'Young `E` constant ;
+- inertie quadratique `I` constante ;
+- petites déformations et petites rotations ;
+- sections planes restant planes et perpendiculaires à la fibre moyenne ;
+- déformation de cisaillement négligée ;
+- analyse statique ;
+- poids propre non ajouté automatiquement.
+
+La rigidité en flexion est `EI`. Toute situation ne respectant pas ces hypothèses doit être signalée comme non prise en charge ou faire l'objet d'un modèle distinct.
+
+## 5. Conditions aux limites
+
+### 5.1 Poutre simplement appuyée
+
+Pour une poutre de portée `L` :
+- `v(0)=0` ;
+- `v(L)=0` ;
+- `M(0)=0` ;
+- `M(L)=0`.
+
+### 5.2 Console encastrée en `x=0`, libre en `x=L`
+
+À l'encastrement :
+- `v(0)=0` ;
+- `v'(0)=0`.
+
+À l'extrémité libre, en l'absence d'action terminale :
+- `V(L)=0` ;
+- `M(L)=0`.
+
+Si une force ou un couple est appliqué à l'extrémité libre, les conditions naturelles doivent intégrer cette action et ne doivent pas être remplacées par les conditions nulles ci-dessus.
+
+## 6. Cas analytiques de référence
+
+Les cas ci-dessous servent de références indépendantes pour le solveur et les tests. `P>0`, `w>0`, `L>0`, `E>0`, `I>0`.
+
+### SS-01 — Poutre simplement appuyée, force ponctuelle au milieu
+
+- `RA = RB = P/2` ;
+- `V = +P/2` à gauche de la charge et `V = -P/2` à droite ;
+- diagramme de moment triangulaire ;
+- `Mmax = PL/4` ;
+- `vmax = PL³/(48EI)` au milieu, vers le bas.
+
+### SS-02 — Poutre simplement appuyée, charge uniformément répartie
+
+- `RA = RB = wL/2` ;
+- `V(x) = wL/2 - wx` ;
+- `M(x) = wLx/2 - wx²/2` ;
+- `Mmax = wL²/8` ;
+- `vmax = 5wL⁴/(384EI)` au milieu, vers le bas.
+
+### C-01 — Console, force ponctuelle descendante à l'extrémité libre
+
+- réaction verticale d'encastrement : `P` vers le haut ;
+- moment fléchissant : `M(x) = -P(L-x)` ;
+- effort tranchant : `V(x) = P` pour `0 ≤ x < L` ;
+- flèche maximale à l'extrémité libre : `vmax = PL³/(3EI)` vers le bas.
+
+### C-02 — Console, charge uniformément répartie descendante
+
+- réaction verticale d'encastrement : `wL` vers le haut ;
+- moment fléchissant : `M(x) = -w(L-x)²/2` ;
+- effort tranchant : `V(x) = w(L-x)` ;
+- flèche maximale à l'extrémité libre : `vmax = wL⁴/(8EI)` vers le bas.
+
+## 7. Contrôles scientifiques obligatoires
+
+Le solveur doit vérifier et exposer au minimum :
+1. équilibre global des forces verticales ;
+2. équilibre global des moments ;
+3. cohérence entre charge répartie et pente de l'effort tranchant ;
+4. cohérence entre effort tranchant et pente du moment ;
+5. sauts d'effort tranchant aux forces ponctuelles ;
+6. continuité du moment en l'absence de couple ponctuel ;
+7. respect des conditions aux limites ;
+8. comparaison aux solutions analytiques de référence.
+
+Pour les cas analytiques, la tolérance relative cible est `1e-6`. Une tolérance absolue doit être définie et documentée pour les références nulles ou proches de zéro. Le rapport de validation doit préciser les grandeurs comparées, les unités et les erreurs observées.
+
+## 8. Entrées invalides et limites
+
+Le système doit refuser ou signaler explicitement :
+- `L ≤ 0`, `E ≤ 0` ou `I ≤ 0` ;
+- charge ou force non finie ;
+- unités absentes ou incompatibles ;
+- position de charge hors de `[0,L]` ;
+- configuration d'appuis non prise en charge ;
+- modèle ne respectant pas les hypothèses annoncées.
+
+Statuts suggérés : `valid`, `invalid_input`, `unsupported_model`, `numerical_warning`.
+
+## 9. Restitution minimale
+
+Un résultat de simulation doit exposer :
+- le type de modèle et ses hypothèses ;
+- la géométrie, les propriétés et les unités ;
+- les charges et leurs positions ;
+- les réactions d'appui ;
+- les diagrammes `V(x)` et `M(x)` ;
+- la déformée `v(x)` ;
+- les valeurs maximales et leurs positions ;
+- les contrôles d'équilibre et de cohérence ;
+- les avertissements éventuels et la version du solveur.
+
+## 10. Décisions d'implémentation à figer avec le contrat API
+
+Les points suivants doivent être confirmés avant stabilisation du schéma d'entrée/sortie :
+- représentation des charges ponctuelles et réparties ;
+- sérialisation des unités ;
+- représentation des valeurs à gauche et à droite d'une discontinuité ;
+- choix des tolérances absolues ;
+- prise en charge des charges ascendantes et des couples ponctuels.
+
+---
+
+**Statut de validation :** document rédigé, non encore validé par exécution du solveur ni par revue indépendante. Les cas de référence et les conventions doivent être testés avant d'être considérés comme un contrat scientifique définitivement approuvé.
