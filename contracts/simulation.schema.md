@@ -670,9 +670,9 @@ Les points d'échantillonnage ci-dessous sont volontairement réduits pour rendr
     ],
     "deflection": [
       { "x": { "value": 0.0, "unit": "m" }, "value": 0, "unit": "m" },
-      { "x": { "value": 1.5, "unit": "m" }, "value": 0.002109375, "unit": "m" },
+      { "x": { "value": 1.5, "unit": "m" }, "value": 0.0023203125, "unit": "m" },
       { "x": { "value": 3.0, "unit": "m" }, "value": 0.003375, "unit": "m" },
-      { "x": { "value": 4.5, "unit": "m" }, "value": 0.002109375, "unit": "m" },
+      { "x": { "value": 4.5, "unit": "m" }, "value": 0.0023203125, "unit": "m" },
       { "x": { "value": 6.0, "unit": "m" }, "value": 0, "unit": "m" }
     ]
   },
