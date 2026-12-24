@@ -44,12 +44,12 @@ Les décisions ci-dessous sont des propositions cohérentes avec les conventions
 | `schema_version` | Oui | string | Version du contrat, actuellement `1.0`. |
 | `simulation_id` | Non | string | Identifiant fourni par le client ; longueur 1–128. |
 | `model` | Oui | object | Modèle de poutre pris en charge. |
-| `model.type` | Oui | string | `beam_2d_euler_bernoulli` uniquement. |
+| `model.type` | Oui | string | Identifiant de modèle ; `beam_2d_euler_bernoulli` est pris en charge en v0.1, les autres identifiants lisibles renvoient `UNSUPPORTED_MODEL`. |
 | `model.support_configuration` | Oui | string | `simply_supported` ou `cantilever`. |
 | `model.geometry` | Oui | object | Géométrie de la poutre. |
 | `model.geometry.length` | Oui | Quantity[m] | Longueur strictement positive. |
 | `model.material` | Oui | object | Propriétés élastiques du matériau. |
-| `model.material.young_modulus` | Oui | Quantity[Pa] | Module d'Young strictement positif. |
+| `model.material.young_modulus` | Recommandé | Quantity[Pa] | Si absent : `MISSING_MATERIAL` ; si présent, sa valeur doit être strictement positive. |
 | `model.section` | Oui | object | Propriétés de section. |
 | `model.section.second_moment_of_area` | Oui | Quantity[m⁴] | Inertie quadratique strictement positive. |
 | `loads` | Oui | array | Au moins une charge dans la v0.1. |
@@ -106,7 +106,7 @@ Le schéma ci-dessous est normatif pour la structure des données. Les contraint
       "additionalProperties": false,
       "required": ["type", "support_configuration", "geometry", "material", "section"],
       "properties": {
-        "type": { "const": "beam_2d_euler_bernoulli" },
+        "type": { "type": "string", "minLength": 1, "maxLength": 128 },
         "support_configuration": {
           "type": "string",
           "enum": ["simply_supported", "cantilever"]
@@ -122,7 +122,7 @@ Le schéma ci-dessous est normatif pour la structure des données. Les contraint
         "material": {
           "type": "object",
           "additionalProperties": false,
-          "required": ["young_modulus"],
+          "required": [],
           "properties": {
             "young_modulus": { "$ref": "#/$defs/youngModulus" }
           }
@@ -205,19 +205,19 @@ Le schéma ci-dessous est normatif pour la structure des données. Les contraint
     "positiveLength": {
       "allOf": [
         { "$ref": "#/$defs/length" },
-        { "properties": { "value": { "type": "number", "exclusiveMinimum": 0 } } }
+        { "properties": { "value": { "type": "number" } } }
       ]
     },
     "youngModulus": {
       "allOf": [
         { "$ref": "#/$defs/quantity" },
-        { "properties": { "unit": { "const": "Pa" }, "value": { "type": "number", "exclusiveMinimum": 0 } } }
+        { "properties": { "unit": { "const": "Pa" }, "value": { "type": "number" } } }
       ]
     },
     "secondMomentOfArea": {
       "allOf": [
         { "$ref": "#/$defs/quantity" },
-        { "properties": { "unit": { "const": "m^4" }, "value": { "type": "number", "exclusiveMinimum": 0 } } }
+        { "properties": { "unit": { "const": "m^4" }, "value": { "type": "number" } } }
       ]
     },
     "force": {
@@ -295,15 +295,18 @@ Une réponse en erreur ne doit contenir aucun des champs `model`, `units`, `reac
 |---|---|---|
 | `UNSTABLE` | Le système de supports ne garantit pas la stabilité statique du modèle. | Degrés de liberté rigides non bloqués ou configuration instable. |
 | `INSUFFICIENT_SUPPORTS` | Les appuis fournis ne suffisent pas à définir les réactions et conditions aux limites requises. | Appui manquant ou nombre/configuration d'appuis incompatible avec le type de poutre. |
-| `INVALID_GEOMETRY` | La géométrie est incohérente ou hors du domaine pris en charge. | Longueur non positive, positions hors portée, intervalle de charge inversé. |
+| `INVALID_GEOMETRY` | La géométrie ou une propriété géométrique est incohérente ou hors du domaine pris en charge. | Longueur non positive, inertie de section non positive, intervalle de charge inversé. |
 | `SINGULAR` | Le système d'équations à résoudre est singulier ou numériquement non inversible. | Matrice de rigidité singulière, mécanisme détecté par le solveur. |
 | `INVALID_LOAD` | Une charge est mal définie ou incompatible avec le modèle. | Type inconnu, unité incompatible, valeur non finie, propriétés conditionnelles incohérentes. |
 | `MISSING_MATERIAL` | Les propriétés matérielles nécessaires sont absentes. | Module d'Young manquant ou non fourni pour le modèle élastique. |
+| `INVALID_REQUEST` | Requête JSON lisible mais structure/version du contrat non conforme. | Champ inconnu, champ obligatoire absent, mauvais type ou `schema_version` non pris en charge ; HTTP 422. |
+| `UNSUPPORTED_MODEL` | Type de modèle lisible mais non implémenté. | `model.type` différent de `beam_2d_euler_bernoulli` ; HTTP 200 avec `status: error`. |
 
 Règles :
 - Un même cas ne doit pas produire plusieurs codes principaux. Le serveur renvoie le premier code déterminé selon une priorité documentée ; les détails additionnels peuvent être listés dans `error.details`.
 - Une donnée de matériau présente mais non positive relève de la validation des propriétés (et doit être rejetée) ; `MISSING_MATERIAL` est réservé à l'absence d'une propriété requise.
-- Une erreur de géométrie doit être signalée comme `INVALID_GEOMETRY`, plutôt que masquée par un échec numérique ultérieur.
+- Priorité des erreurs métier : `INVALID_GEOMETRY`, `MISSING_MATERIAL`, `INVALID_LOAD`, `INSUFFICIENT_SUPPORTS`, `UNSTABLE`, `SINGULAR`, puis `UNSUPPORTED_MODEL`. Les erreurs structurelles sont interceptées avant cette séquence et renvoient HTTP 422 avec `INVALID_REQUEST`.
+- Une erreur de géométrie doit être signalée comme `INVALID_GEOMETRY`, plutôt que masquée par un échec numérique ultérieur. Les valeurs `L <= 0`, `E <= 0` et `I <= 0` sont des erreurs métier.
 - `UNSTABLE` décrit le diagnostic mécanique ; `SINGULAR` décrit le problème algébrique observé. Si le solveur détecte d'abord une matrice singulière sans diagnostic mécanique concluant, il renvoie `SINGULAR`.
 
 ---
@@ -435,7 +438,7 @@ Le schéma impose l'exclusion des résultats dans la branche `error`. Il garanti
           "properties": {
             "code": {
               "type": "string",
-              "enum": ["UNSTABLE", "INSUFFICIENT_SUPPORTS", "INVALID_GEOMETRY", "SINGULAR", "INVALID_LOAD", "MISSING_MATERIAL"]
+              "enum": ["UNSTABLE", "INSUFFICIENT_SUPPORTS", "INVALID_GEOMETRY", "SINGULAR", "INVALID_LOAD", "MISSING_MATERIAL", "INVALID_REQUEST", "UNSUPPORTED_MODEL"]
             },
             "message": { "type": "string", "minLength": 1 },
             "details": {
@@ -762,4 +765,4 @@ Le client doit afficher le message d'erreur, pas un diagramme ou une valeur calc
 - Les tolérances absolues, la stratégie de priorité des codes d'erreur et la forme exacte des détails d'erreur doivent être fixées par revue technique.
 - Le contrat n'implique pas que les fonctionnalités décrites soient déjà implémentées.
 
-**Statut :** contrat v0.1 rédigé, non encore validé par un validateur JSON Schema, par le solveur ou par une revue indépendante. Il doit être relu conjointement avec `docs/scientific/conventions.md` avant d'être considéré comme stable.
+**Statut :** contrat v0.1 rédigé et décisions provisoires consolidées, non encore validé par un validateur JSON Schema, par le solveur ou par une revue indépendante. Il doit être relu conjointement avec `docs/scientific/conventions.md` avant d'être considéré comme stable.
