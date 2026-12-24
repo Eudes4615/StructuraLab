@@ -21,7 +21,7 @@ Les états scientifiques sont représentés ainsi : `valid` et `numerical_warnin
 - Corps de requête et de réponse en JSON (`application/json`). `NaN` et `Infinity` interdits.
 - Aucun état serveur, aucune session : chaque requête porte tout ce qui est nécessaire.
 - Une erreur métier/scientifique sur une requête structurellement valide renvoie **200** avec `status: "error"`.
-- Un JSON syntaxiquement mal formé renvoie **400**. Un JSON lisible mais non conforme à la structure du contrat (champ inconnu, champ obligatoire absent, `schema_version` incorrect ou type invalide) renvoie **422** avec le code `INVALID_REQUEST` ; aucun résultat de simulation n’est retourné.
+- Un JSON syntaxiquement mal formé renvoie **400**. Un JSON lisible mais non conforme à la structure du contrat (champ inconnu, champ obligatoire absent, `schema_version` incorrect ou type invalide) renvoie **422** avec un `SimulationResult` d’erreur (`error.code = INVALID_REQUEST`) ; aucun résultat de calcul n’est retourné.
 - Les contraintes physiques (`L <= 0`, `E <= 0`, `I <= 0` ou position de charge hors de `[0,L]`) sont contrôlées par la validation métier après validation structurelle et renvoient **200** avec `SimulationResult.status = "error"` et le code métier approprié.
 
 ## 3. POST /simulate
@@ -37,7 +37,7 @@ Les états scientifiques sont représentés ainsi : `valid` et `numerical_warnin
 | 200 | Calcul réussi (`status: "ok"`) |
 | 200 | Erreur de modèle ou de données (`status: "error"`) |
 | 400 | Corps illisible (JSON mal formé) |
-| 422 | JSON lisible mais structure non conforme ; code `INVALID_REQUEST` |
+| 422 | JSON lisible mais structure non conforme ; `SimulationResult` d’erreur avec `INVALID_REQUEST` |
 | 500 | Défaillance interne imprévue (défaut logiciel), jamais une erreur de modèle |
 
 Si `status` vaut `error`, la réponse ne contient aucun résultat : ni `reactions`, ni `diagrams`, ni `extrema` (ni `model`, `units`, `validation`, `warnings`, `solver`). `simulation_id` reste obligatoire : le serveur le génère s'il est absent ou inexploitable.
@@ -55,7 +55,7 @@ Si `status` vaut `error`, la réponse ne contient aucun résultat : ni `reaction
 | `INVALID_REQUEST` | Requête lisible mais structurellement non conforme (HTTP 422) |
 | `UNSUPPORTED_MODEL` | Type de modèle non pris en charge (HTTP 200, `status: "error"`) |
 
-Un seul code principal est renvoyé. Priorité de validation métier : (1) `INVALID_GEOMETRY` ; (2) `MISSING_MATERIAL` ; (3) `INVALID_LOAD` ; (4) `INSUFFICIENT_SUPPORTS` ; (5) `UNSTABLE` ; (6) `SINGULAR` ; (7) `UNSUPPORTED_MODEL`. Les erreurs de structure sont traitées en amont par HTTP 422 / `INVALID_REQUEST`. Une géométrie invalide est signalée avant l’évaluation des charges dépendant de cette géométrie.
+Un seul code principal est renvoyé. Priorité de validation métier : (1) `INVALID_GEOMETRY` ; (2) `MISSING_MATERIAL` ; (3) `INVALID_LOAD` ; (4) `INSUFFICIENT_SUPPORTS` ; (5) `UNSTABLE` ; (6) `SINGULAR` ; (7) `UNSUPPORTED_MODEL`. Les erreurs de structure de `/simulate` sont traitées en amont par HTTP 422 / `INVALID_REQUEST` ; `/tutor/ask` utilise la même sémantique de code dans son enveloppe d’erreur API. Une géométrie invalide est signalée avant l’évaluation des charges dépendant de cette géométrie.
 
 ## 4. POST /tutor/ask
 
@@ -74,7 +74,7 @@ Un seul code principal est renvoyé. Priorité de validation métier : (1) `INVA
 |---|---|
 | 200 | Réponse produite |
 | 400 | Corps illisible (JSON mal formé) |
-| 422 | `question` absente/trop longue ou `result` non conforme ; code `INVALID_REQUEST` |
+| 422 | `question` absente/trop longue ou `result` non conforme ; enveloppe d’erreur API avec `INVALID_REQUEST` |
 | 503 | Service de modèle de langage indisponible ou délai fournisseur dépassé |
 | 500 | Défaillance interne imprévue |
 
