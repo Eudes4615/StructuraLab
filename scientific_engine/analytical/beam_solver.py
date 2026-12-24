@@ -47,17 +47,25 @@ def _finite_optional(value: Any) -> bool:
 def validate_request(request: Mapping[str, Any]) -> Dict[str, Any]:
     """Validate structure and physical data, returning normalized scalar values."""
     if not isinstance(request, Mapping):
-        raise SimulationError("INVALID_LOAD", "SimulationRequest must be an object.")
+        raise SimulationError("INVALID_REQUEST", "SimulationRequest must be an object.")
+    if set(request) - {"schema_version", "simulation_id", "model", "loads", "solver", "metadata"}:
+        unknown = sorted(set(request) - {"schema_version", "simulation_id", "model", "loads", "solver", "metadata"})[0]
+        raise SimulationError("INVALID_REQUEST", "Unknown field in SimulationRequest.", {"field": unknown, "constraint": "additionalProperties: false"})
     if request.get("schema_version") != SCHEMA_VERSION:
-        raise SimulationError("INVALID_LOAD", "schema_version must be exactly 1.0.", {"field": "schema_version", "constraint": "1.0"})
+        raise SimulationError("INVALID_REQUEST", "schema_version must be exactly 1.0.", {"field": "schema_version", "constraint": "1.0"})
 
     model = request.get("model")
     if not isinstance(model, Mapping):
         raise SimulationError("INSUFFICIENT_SUPPORTS", "The beam model is missing.", {"field": "model", "constraint": "required"})
-    if model.get("type") != "beam_2d_euler_bernoulli":
-        raise SimulationError("INVALID_LOAD", "Only beam_2d_euler_bernoulli is supported.", {"field": "model.type"})
+    model_type = model.get("type")
+    if not isinstance(model_type, str) or not model_type:
+        raise SimulationError("INVALID_REQUEST", "model.type must be a non-empty string.", {"field": "model.type"})
+    if model_type != "beam_2d_euler_bernoulli":
+        raise SimulationError("UNSUPPORTED_MODEL", "The requested beam model is not implemented.", {"field": "model.type", "constraint": "beam_2d_euler_bernoulli"})
 
     support = model.get("support_configuration")
+    if support is None:
+        raise SimulationError("INSUFFICIENT_SUPPORTS", "A support configuration is missing.", {"field": "model.support_configuration", "constraint": "required"})
     if support not in ("simply_supported", "cantilever"):
         raise SimulationError("UNSTABLE", "The support configuration is unknown or unstable.", {"field": "model.support_configuration"})
 
@@ -215,9 +223,22 @@ def cantilever_point(length: float, force: float, young_modulus: float, inertia:
     shear = [(x, force) for x in xs]
     moment = [(x, -force * (length - x)) for x in xs]
     deflection = [(x, force * x * x * (3 * length - x) / (6 * EI)) for x in xs]
-    reaction_moment = -force * length
+    reaction_moment = force * length
     return {"reactions": {"A": force, "MA": reaction_moment}, "shear": shear, "moment": moment,
             "deflection": deflection, "EI": EI}
+
+
+def cantilever_udl(length: float, load: float, young_modulus: float, inertia: float,
+                   sample_count: int = 201) -> Dict[str, Any]:
+    """Solve a cantilever beam under a full-span uniformly distributed load."""
+    EI = young_modulus * inertia
+    xs = [length * i / (sample_count - 1) for i in range(sample_count)]
+    shear = [(x, load * (length - x)) for x in xs]
+    moment = [(x, -load * (length - x) ** 2 / 2) for x in xs]
+    deflection = [(x, load * x * x * (6 * length * length - 4 * length * x + x * x) / (24 * EI))
+                  for x in xs]
+    return {"reactions": {"A": load * length, "MA": load * length ** 2 / 2},
+            "shear": shear, "moment": moment, "deflection": deflection, "EI": EI}
 
 
 def _extremum(points: Iterable[Tuple[float, float]]) -> Dict[str, Any]:
@@ -269,9 +290,12 @@ def solve(request: Mapping[str, Any]) -> Dict[str, Any]:
                     raise SimulationError("INVALID_LOAD", "The Phase 1 simply-supported UDL reference requires a full-span load.", {"field": "loads[]"})
                 solution = simply_supported_udl(length, load["magnitude"], E, I, count)
         else:
-            if load["type"] != "point_force":
-                raise SimulationError("INVALID_LOAD", "The Phase 1 cantilever reference requires a point force.", {"field": "loads[].type"})
-            solution = cantilever_point(length, load["magnitude"], E, I, load["position"], count)
+            if load["type"] == "point_force":
+                solution = cantilever_point(length, load["magnitude"], E, I, load["position"], count)
+            else:
+                if load["start"] != 0 or load["end"] != length:
+                    raise SimulationError("INVALID_LOAD", "The Phase 1 cantilever UDL reference requires a full-span load.", {"field": "loads[]"})
+                solution = cantilever_udl(length, load["magnitude"], E, I, count)
     except SimulationError as exc:
         error = {"code": exc.code, "message": exc.message}
         if exc.details:
@@ -315,22 +339,35 @@ def solve(request: Mapping[str, Any]) -> Dict[str, Any]:
     if support == "simply_supported":
         if load["type"] == "point_force":
             total_load = load["magnitude"]
-            force_error = abs((2 * solution["reactions"]["A"] - total_load))
-            moment_error = abs(sum((0.0, )))
+            reaction_moment = solution["reactions"]["B"] * length
+            load_moment = total_load * load["position"]
+        else:
+            total_load = load["magnitude"] * (load["end"] - load["start"])
+            start = load["start"]
+            end = load["end"]
+            load_moment = load["magnitude"] * (end * end - start * start) / 2
+            reaction_moment = solution["reactions"]["B"] * length
+        force_error = abs(solution["reactions"]["A"] + solution["reactions"]["B"] - total_load)
+        moment_error = abs(reaction_moment - load_moment)
+        if load["type"] == "point_force":
             reference_m = abs(load["magnitude"] * length / 4)
             reference_w = abs(load["magnitude"] * length ** 3 / (48 * E * I))
         else:
-            total_load = load["magnitude"] * length
-            force_error = abs(2 * solution["reactions"]["A"] - total_load)
-            moment_error = 0.0
             reference_m = abs(load["magnitude"] * length ** 2 / 8)
             reference_w = abs(5 * load["magnitude"] * length ** 4 / (384 * E * I))
     else:
-        total_load = load["magnitude"]
+        if load["type"] == "point_force":
+            total_load = load["magnitude"]
+            load_moment = total_load * length
+            reference_m = abs(total_load * length)
+            reference_w = abs(total_load * length ** 3 / (3 * E * I))
+        else:
+            total_load = load["magnitude"] * length
+            load_moment = load["magnitude"] * length ** 2 / 2
+            reference_m = abs(load_moment)
+            reference_w = abs(load["magnitude"] * length ** 4 / (8 * E * I))
         force_error = abs(solution["reactions"]["A"] - total_load)
-        moment_error = abs(solution["reactions"]["MA"] + total_load * length)
-        reference_m = abs(total_load * length)
-        reference_w = abs(total_load * length ** 3 / (3 * E * I))
+        moment_error = abs(solution["reactions"]["MA"] - load_moment)
 
     moment_calc = max(abs(v) for _, v in solution["moment"])
     deflection_calc = max(abs(v) for _, v in solution["deflection"])
