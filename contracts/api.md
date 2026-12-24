@@ -1,7 +1,7 @@
 # StructuraLab — Contrat d'API (Phase 1)
 
 **Fichier :** `contracts/api.md`  
-**Version :** 0.1 — brouillon, en attente de relecture croisée  
+**Version :** 0.1 — décisions provisoires consolidées, en attente de validation  
 **Références :** `docs/scientific/conventions.md` (unités, signes, hypothèses) ; `contracts/simulation.schema.md` (types `SimulationRequest`, `SimulationResult`, `Quantity`)
 
 Les champs des types ne sont pas répétés ici : le schéma fait foi.
@@ -14,14 +14,15 @@ Les champs des types ne sont pas répétés ici : le schéma fait foi.
 | Statuts | `status: "ok" \| "error"` + `error.code` ; `valid` / `numerical_warning` dans `validation.state` (schéma §1 et §4) | Retenu pour v0.1 |
 | Cas « P excentrée » | P2, hors références obligatoires (schéma §1 et §10) | Retenu pour v0.1 |
 
-Les états `invalid_input` et `unsupported_model` (conventions §8) n'ont pas de place dans le schéma v0.1 : `validation` est absent d'une réponse en erreur. [À TRANCHER] : correspondance avec `error.code`, en particulier pour un modèle non pris en charge.
+Les états scientifiques sont représentés ainsi : `valid` et `numerical_warning` dans `validation.state` lorsque `status` vaut `ok` ; une entrée invalide ou un modèle non pris en charge produit `status: "error"` avec un code métier adapté ou `UNSUPPORTED_MODEL`. `invalid_input` est un diagnostic d’entrée, pas une valeur de `validation.state` dans une réponse en erreur.
 
 ## 2. Règles générales
 
 - Corps de requête et de réponse en JSON (`application/json`). `NaN` et `Infinity` interdits.
 - Aucun état serveur, aucune session : chaque requête porte tout ce qui est nécessaire.
-- Une erreur de modèle renvoie **200** avec `status: "error"`, **jamais 500**. Cela vaut aussi pour une requête JSON bien formée rejetée par la validation du schéma.
-- Avec FastAPI, la réponse 422 par défaut doit donc être interceptée sur `/simulate` et convertie en `SimulationResult` d'erreur.
+- Une erreur métier/scientifique sur une requête structurellement valide renvoie **200** avec `status: "error"`.
+- Un JSON syntaxiquement mal formé renvoie **400**. Un JSON lisible mais non conforme à la structure du contrat (champ inconnu, champ obligatoire absent, `schema_version` incorrect ou type invalide) renvoie **422** avec le code `INVALID_REQUEST` ; aucun résultat de simulation n’est retourné.
+- Les contraintes physiques (`L <= 0`, `E <= 0`, `I <= 0` ou position de charge hors de `[0,L]`) sont contrôlées par la validation métier après validation structurelle et renvoient **200** avec `SimulationResult.status = "error"` et le code métier approprié.
 
 ## 3. POST /simulate
 
@@ -35,7 +36,8 @@ Les états `invalid_input` et `unsupported_model` (conventions §8) n'ont pas de
 |---|---|
 | 200 | Calcul réussi (`status: "ok"`) |
 | 200 | Erreur de modèle ou de données (`status: "error"`) |
-| 400 | Corps illisible (JSON mal formé) [À TRANCHER] |
+| 400 | Corps illisible (JSON mal formé) |
+| 422 | JSON lisible mais structure non conforme ; code `INVALID_REQUEST` |
 | 500 | Défaillance interne imprévue (défaut logiciel), jamais une erreur de modèle |
 
 Si `status` vaut `error`, la réponse ne contient aucun résultat : ni `reactions`, ni `diagrams`, ni `extrema` (ni `model`, `units`, `validation`, `warnings`, `solver`). `simulation_id` reste obligatoire : le serveur le génère s'il est absent ou inexploitable.
@@ -50,8 +52,10 @@ Si `status` vaut `error`, la réponse ne contient aucun résultat : ni `reaction
 | `SINGULAR` | Système d'équations singulier |
 | `INVALID_LOAD` | Charge mal définie ou incompatible |
 | `MISSING_MATERIAL` | Propriété matérielle requise absente |
+| `INVALID_REQUEST` | Requête lisible mais structurellement non conforme (HTTP 422) |
+| `UNSUPPORTED_MODEL` | Type de modèle non pris en charge (HTTP 200, `status: "error"`) |
 
-Un seul code principal par réponse. [À TRANCHER] : ordre de priorité lorsqu'il y a plusieurs erreurs ; code à renvoyer pour un champ inconnu ou un `schema_version` incorrect (aucun des six codes ne convient clairement).
+Un seul code principal est renvoyé. Priorité de validation métier : (1) `INVALID_GEOMETRY` ; (2) `MISSING_MATERIAL` ; (3) `INVALID_LOAD` ; (4) `INSUFFICIENT_SUPPORTS` ; (5) `UNSTABLE` ; (6) `SINGULAR` ; (7) `UNSUPPORTED_MODEL`. Les erreurs de structure sont traitées en amont par HTTP 422 / `INVALID_REQUEST`. Une géométrie invalide est signalée avant l’évaluation des charges dépendant de cette géométrie.
 
 ## 4. POST /tutor/ask
 
@@ -69,11 +73,12 @@ Un seul code principal par réponse. [À TRANCHER] : ordre de priorité lorsqu'i
 | Code HTTP | Cas |
 |---|---|
 | 200 | Réponse produite |
-| 400 | Corps illisible, `question` absente ou `result` non conforme [À TRANCHER : 400 ou 422] |
-| 503 | Service de modèle de langage indisponible [À TRANCHER] |
+| 400 | Corps illisible (JSON mal formé) |
+| 422 | `question` absente/trop longue ou `result` non conforme ; code `INVALID_REQUEST` |
+| 503 | Service de modèle de langage indisponible ou délai fournisseur dépassé |
 | 500 | Défaillance interne imprévue |
 
-[À TRANCHER] : format d'une citation (nom de fiche, ancre, URL) et longueur maximale de `question`.
+La longueur maximale de `question` est fixée à **2 000 caractères**. Chaque élément de `citations` est un identifiant stable au format `document_id#anchor` (ex. `beam_basics#bending_moment`) ; il doit référencer une fiche effectivement récupérée/utilisée. Une citation absente ou non vérifiable ne doit pas être inventée.
 
 ## 5. GET /health
 
