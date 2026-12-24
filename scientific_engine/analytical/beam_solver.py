@@ -48,8 +48,10 @@ def validate_request(request: Mapping[str, Any]) -> Dict[str, Any]:
     """Validate structure and physical data, returning normalized scalar values."""
     if not isinstance(request, Mapping):
         raise SimulationError("INVALID_REQUEST", "SimulationRequest must be an object.")
-    if set(request) - {"schema_version", "simulation_id", "model", "loads", "solver", "metadata"}:
-        unknown = sorted(set(request) - {"schema_version", "simulation_id", "model", "loads", "solver", "metadata"})[0]
+
+    known_top_level = {"schema_version", "simulation_id", "model", "loads", "solver", "metadata"}
+    if set(request) - known_top_level:
+        unknown = sorted(set(request) - known_top_level)[0]
         raise SimulationError("INVALID_REQUEST", "Unknown field in SimulationRequest.", {"field": unknown, "constraint": "additionalProperties: false"})
     if request.get("schema_version") != SCHEMA_VERSION:
         raise SimulationError("INVALID_REQUEST", "schema_version must be exactly 1.0.", {"field": "schema_version", "constraint": "1.0"})
@@ -57,6 +59,12 @@ def validate_request(request: Mapping[str, Any]) -> Dict[str, Any]:
     model = request.get("model")
     if not isinstance(model, Mapping):
         raise SimulationError("INSUFFICIENT_SUPPORTS", "The beam model is missing.", {"field": "model", "constraint": "required"})
+
+    known_model_fields = {"type", "support_configuration", "geometry", "material", "section"}
+    if set(model) - known_model_fields:
+        unknown = sorted(set(model) - known_model_fields)[0]
+        raise SimulationError("INVALID_REQUEST", "Unknown field in model.", {"field": unknown, "constraint": "additionalProperties: false"})
+
     model_type = model.get("type")
     if not isinstance(model_type, str) or not model_type:
         raise SimulationError("INVALID_REQUEST", "model.type must be a non-empty string.", {"field": "model.type"})
@@ -70,7 +78,11 @@ def validate_request(request: Mapping[str, Any]) -> Dict[str, Any]:
         raise SimulationError("UNSTABLE", "The support configuration is unknown or unstable.", {"field": "model.support_configuration"})
 
     geometry = model.get("geometry")
-    if not isinstance(geometry, Mapping) or "length" not in geometry:
+    if not isinstance(geometry, Mapping):
+        raise SimulationError("INVALID_GEOMETRY", "Beam geometry is missing.", {"field": "model.geometry"})
+    if set(geometry) - {"length"}:
+        raise SimulationError("INVALID_REQUEST", "Unknown field in model.geometry.", {"field": sorted(set(geometry) - {"length"})[0], "constraint": "additionalProperties: false"})
+    if "length" not in geometry:
         raise SimulationError("INVALID_GEOMETRY", "Beam length is missing.", {"field": "model.geometry.length"})
     try:
         length = _quantity(request, ("model", "geometry", "length"), "m")
@@ -80,7 +92,11 @@ def validate_request(request: Mapping[str, Any]) -> Dict[str, Any]:
         raise SimulationError("INVALID_GEOMETRY", "Beam length must be strictly positive.", {"field": "model.geometry.length.value", "constraint": "> 0"})
 
     material = model.get("material")
-    if not isinstance(material, Mapping) or "young_modulus" not in material:
+    if not isinstance(material, Mapping):
+        raise SimulationError("MISSING_MATERIAL", "The Young modulus is required.", {"field": "model.material.young_modulus", "constraint": "required"})
+    if set(material) - {"young_modulus"}:
+        raise SimulationError("INVALID_REQUEST", "Unknown field in model.material.", {"field": sorted(set(material) - {"young_modulus"})[0], "constraint": "additionalProperties: false"})
+    if "young_modulus" not in material:
         raise SimulationError("MISSING_MATERIAL", "The Young modulus is required.", {"field": "model.material.young_modulus", "constraint": "required"})
     try:
         young_modulus = _quantity(request, ("model", "material", "young_modulus"), "Pa")
@@ -90,7 +106,11 @@ def validate_request(request: Mapping[str, Any]) -> Dict[str, Any]:
         raise SimulationError("INVALID_GEOMETRY", "Young modulus must be strictly positive.", {"field": "model.material.young_modulus.value", "constraint": "> 0"})
 
     section = model.get("section")
-    if not isinstance(section, Mapping) or "second_moment_of_area" not in section:
+    if not isinstance(section, Mapping):
+        raise SimulationError("MISSING_MATERIAL", "The second moment of area is required.", {"field": "model.section.second_moment_of_area", "constraint": "required"})
+    if set(section) - {"second_moment_of_area"}:
+        raise SimulationError("INVALID_REQUEST", "Unknown field in model.section.", {"field": sorted(set(section) - {"second_moment_of_area"})[0], "constraint": "additionalProperties: false"})
+    if "second_moment_of_area" not in section:
         raise SimulationError("MISSING_MATERIAL", "The second moment of area is required.", {"field": "model.section.second_moment_of_area", "constraint": "required"})
     try:
         inertia = _quantity(request, ("model", "section", "second_moment_of_area"), "m^4")
@@ -109,6 +129,16 @@ def validate_request(request: Mapping[str, Any]) -> Dict[str, Any]:
     for load in loads:
         if not isinstance(load, Mapping):
             raise SimulationError("INVALID_LOAD", "Each load must be an object.")
+        load_type = load.get("type")
+        if load_type == "point_force":
+            known_load_fields = {"id", "type", "magnitude", "position"}
+        elif load_type == "uniformly_distributed_load":
+            known_load_fields = {"id", "type", "magnitude", "start_position", "end_position"}
+        else:
+            raise SimulationError("INVALID_LOAD", "Unknown load type.", {"field": "loads[].type"})
+        if set(load) - known_load_fields:
+            raise SimulationError("INVALID_REQUEST", "Unknown field in load.", {"field": sorted(set(load) - known_load_fields)[0], "constraint": "additionalProperties: false"})
+
         load_id = load.get("id")
         if not isinstance(load_id, str) or not load_id or load_id in ids:
             raise SimulationError("INVALID_LOAD", "Load identifiers must be unique non-empty strings.", {"field": "loads[].id"})
@@ -148,7 +178,9 @@ def validate_request(request: Mapping[str, Any]) -> Dict[str, Any]:
 
     solver = request.get("solver") or {}
     if not isinstance(solver, Mapping):
-        raise SimulationError("INVALID_LOAD", "Solver settings must be an object.", {"field": "solver"})
+        raise SimulationError("INVALID_REQUEST", "Solver settings must be an object.", {"field": "solver"})
+    if set(solver) - {"method", "sample_count", "relative_tolerance"}:
+        raise SimulationError("INVALID_REQUEST", "Unknown field in solver.", {"field": sorted(set(solver) - {"method", "sample_count", "relative_tolerance"})[0], "constraint": "additionalProperties: false"})
     if solver.get("method", "analytical") != "analytical":
         raise SimulationError("INVALID_LOAD", "Only the analytical method is supported.", {"field": "solver.method"})
     sample_count = solver.get("sample_count", 201)
@@ -167,6 +199,26 @@ def validate_request(request: Mapping[str, Any]) -> Dict[str, Any]:
     return {"length": length, "young_modulus": young_modulus, "inertia": inertia, "support": support,
             "loads": normalized_loads, "sample_count": sample_count,
             "relative_tolerance": float(relative_tolerance)}
+
+
+def _rotation_from_deflection(deflection: List[Tuple[float, float]]) -> List[Tuple[float, float]]:
+    """Compute the slope theta=dv/dx from an analytical deflection series."""
+    if len(deflection) < 2:
+        return []
+    rotations: List[Tuple[float, float]] = []
+    for i, (x, value) in enumerate(deflection):
+        if i == 0:
+            next_x, next_value = deflection[i + 1]
+            theta = (next_value - value) / (next_x - x)
+        elif i == len(deflection) - 1:
+            prev_x, prev_value = deflection[i - 1]
+            theta = (value - prev_value) / (x - prev_x)
+        else:
+            prev_x, prev_value = deflection[i - 1]
+            next_x, next_value = deflection[i + 1]
+            theta = (next_value - prev_value) / (next_x - prev_x)
+        rotations.append((x, theta))
+    return rotations
 
 
 def simply_supported_point(length: float, force: float, young_modulus: float, inertia: float,
@@ -380,7 +432,9 @@ def solve(request: Mapping[str, Any]) -> Dict[str, Any]:
                tolerance, force_error),
         _check("moment_equilibrium", moment_error <= max(ABS_TOLERANCE, tolerance * max(reference_m, 1.0)),
                tolerance, moment_error),
-        _check("support_boundary_conditions", all(abs(value) <= ABS_TOLERANCE for x, value in solution["deflection"] if x in (0.0, length)),
+            _check("support_boundary_conditions",
+               all(abs(value) <= ABS_TOLERANCE for x, value in solution["deflection"] if x in (0.0, length))
+               and (support != "cantilever" or abs(_rotation_from_deflection(solution["deflection"])[0][1]) <= 1e-6),
                tolerance, 0.0),
         _check("analytical_reference_Mmax", relative_error(moment_calc, reference_m) <= tolerance,
                tolerance, relative_error=relative_error(moment_calc, reference_m)),

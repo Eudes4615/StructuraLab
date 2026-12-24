@@ -1,29 +1,38 @@
-# Rapport d'exécution — moteur analytique P1-A2
+# Rapport d'exécution — correction ciblée des rotations
 
-## Résultats
+**Date :** 2026-12-24
+**Dépôt :** https://github.com/Eudes4615/StructuraLab
+**Branche :** fix/contract-validation-after-merge
+**Commit testé avant correction :** 94658490e2572aeff454fb855fc23a316b302145
 
-- Commande initiale : `python -m pytest scientific_engine/tests -q`
-- Résultat final : `11 passed, 1 warning in 0.06s`
-- L'avertissement provient du plugin Pytest/AnyIO installé dans l'environnement Python 3.14 et ne concerne pas les assertions scientifiques.
+## Résultat réel
 
-## Comparaison théorique / calculée
+- Commande exécutée : `python -m pytest scientific_engine/tests -q`
+- Résultat : `22 passed, 1 warning in 0.59s`
+- Échecs : 0
+- Avertissement : `PytestRemovedIn10Warning` provenant du plugin Pytest/AnyIO installé dans l'environnement Python 3.14; il ne provient pas des assertions scientifiques.
 
-| Cas | Grandeur | Théorique | Calculée | Écart relatif |
-|---|---|---:|---:|---:|
-| SS-P, L=6 m, P=12000 N, E=200 GPa, I=8e-5 m^4 | Mmax | 18000 N.m | 18000 N.m | 0 |
-| SS-P | vmax | 0.003375 m | 0.0033749999999999995 m | 1.48e-16 |
-| SS-UDL, L=8 m, w=10 N/m, E=30 GPa, I=1e-4 m^4 | réactions | 40 N chacune | 40 N chacune | 0 |
-| SS-UDL | Mmax | 80 N.m | 80 N.m | 0 |
-| SS-UDL | vmax | 0.00017777777777777779 m | 0.00017777777777777779 m | 0 |
-| Console-P, L=4 m, P=500 N, E=210 GPa, I=2e-5 m^4 | réaction | 500 N | 500 N | 0 |
-| Console-P | M encastrement | -2000 N.m | -2000 N.m | 0 |
-| Console-P | vmax | 0.0025396825396825397 m | 0.0025396825396825397 m | 0 |
+## Contrôles effectivement exécutés
 
-## Commandes exécutées
+- Quatre cas analytiques SS-01, SS-02, C-01 et C-02.
+- Réactions verticales et moments d'encastrement.
+- Résidus d'équilibre des forces et des moments.
+- Relations `dV/dx=-q` et `dM/dx=V`, avec exclusion explicite du saut SS-01.
+- Conditions aux limites des déplacements et moments.
+- Rotation nulle à l'encastrement pour C-01 et C-02.
+- Rotation analytique de l'extrémité libre pour C-01 et C-02.
+- Tolérance de comparaison des rotations : `1e-9 rad`, en plus de la tolérance relative de `1e-6`.
+- Flèches, moments maximaux, positions d'extremum et continuité du moment.
+- Saut d'effort tranchant de SS-01 et effort tranchant constant de C-01.
+- Effort tranchant nul à l'extrémité libre de C-02.
+- Entrées invalides, unités, booléens, NaN, infinies, champs inconnus et absence de résultats partiels.
 
-- `git clone https://github.com/Eudes4615/StructuraLab.git ...`
-- `git switch main`
-- `git pull --ff-only`
-- `git switch -c feat/analytical-beam-solver`
-- `python -m pip install pytest`
-- `python -m pytest scientific_engine/tests -q`
+## Contrôles non exposés dans SimulationResult
+
+- Le schéma actuel n'expose pas de diagramme `rotation`; les rotations sont donc vérifiées directement sur les expressions analytiques internes dans les tests.
+- La vérification réalisée n'utilise pas une différence finie approximative comme résultat exact de rotation.
+
+## Limites restantes
+
+- Le solveur reste limité aux charges uniques de Phase 1 couvertes par les quatre cas.
+- Le code contractuel `SINGULAR` n'est pas produit par une matrice interne, puisque le moteur actuel est purement analytique.

@@ -233,9 +233,190 @@ def test_nonfinite_load_and_out_of_range_position():
     assert solve(r)["error"]["code"] == "INVALID_GEOMETRY"
 
 
+FORCE_ABS_TOL = 1e-9
+MOMENT_ABS_TOL = 1e-9
+DEFLECTION_ABS_TOL = 1e-12
+
+
+def test_independent_four_case_physical_references():
+    ss_point = solve(request())
+    assert ss_point["reactions"][0]["value"] == pytest.approx(6000.0, rel=REL_TOL, abs=FORCE_ABS_TOL)
+    assert ss_point["reactions"][1]["value"] == pytest.approx(6000.0, rel=REL_TOL, abs=FORCE_ABS_TOL)
+    assert ss_point["extrema"]["max_abs_moment"]["value"] == pytest.approx(18000.0, rel=REL_TOL, abs=MOMENT_ABS_TOL)
+    assert ss_point["extrema"]["max_abs_deflection"]["value"] == pytest.approx(0.003375, rel=REL_TOL, abs=DEFLECTION_ABS_TOL)
+
+    ss_udl_loads = [{"id": "q1", "type": "uniformly_distributed_load",
+                     "magnitude": {"value": 4000.0, "unit": "N/m"},
+                     "start_position": {"value": 0.0, "unit": "m"},
+                     "end_position": {"value": 6.0, "unit": "m"}}]
+    ss_udl = solve(request(length=6.0, loads=ss_udl_loads, E=200e9, I=8e-5))
+    assert ss_udl["reactions"][0]["value"] == pytest.approx(12000.0, rel=REL_TOL, abs=FORCE_ABS_TOL)
+    assert ss_udl["reactions"][1]["value"] == pytest.approx(12000.0, rel=REL_TOL, abs=FORCE_ABS_TOL)
+    assert ss_udl["extrema"]["max_abs_moment"]["value"] == pytest.approx(18000.0, rel=REL_TOL, abs=MOMENT_ABS_TOL)
+    assert ss_udl["extrema"]["max_abs_deflection"]["value"] == pytest.approx(0.00421875, rel=REL_TOL, abs=DEFLECTION_ABS_TOL)
+
+    c_point_loads = [{"id": "Pc", "type": "point_force", "magnitude": {"value": 5000.0, "unit": "N"},
+                      "position": {"value": 3.0, "unit": "m"}}]
+    c_point = solve(request(support="cantilever", length=3.0, loads=c_point_loads, E=200e9, I=8e-5))
+    vertical = next(r for r in c_point["reactions"] if r["component"] == "vertical_force")
+    fixed_moment = next(r for r in c_point["reactions"] if r["component"] == "moment")
+    assert vertical["value"] == pytest.approx(5000.0, rel=REL_TOL, abs=FORCE_ABS_TOL)
+    assert fixed_moment["value"] == pytest.approx(15000.0, rel=REL_TOL, abs=MOMENT_ABS_TOL)
+    assert c_point["diagrams"]["bending_moment"][0]["value"] == pytest.approx(-15000.0, rel=REL_TOL, abs=MOMENT_ABS_TOL)
+    assert c_point["extrema"]["max_abs_deflection"]["value"] == pytest.approx(0.0028125, rel=REL_TOL, abs=DEFLECTION_ABS_TOL)
+
+    c_udl_loads = [{"id": "Wc", "type": "uniformly_distributed_load",
+                    "magnitude": {"value": 4000.0, "unit": "N/m"},
+                    "start_position": {"value": 0.0, "unit": "m"},
+                    "end_position": {"value": 3.0, "unit": "m"}}]
+    c_udl = solve(request(support="cantilever", length=3.0, loads=c_udl_loads, E=200e9, I=8e-5))
+    vertical = next(r for r in c_udl["reactions"] if r["component"] == "vertical_force")
+    fixed_moment = next(r for r in c_udl["reactions"] if r["component"] == "moment")
+    assert vertical["value"] == pytest.approx(12000.0, rel=REL_TOL, abs=FORCE_ABS_TOL)
+    assert fixed_moment["value"] == pytest.approx(18000.0, rel=REL_TOL, abs=MOMENT_ABS_TOL)
+    assert c_udl["diagrams"]["bending_moment"][0]["value"] == pytest.approx(-18000.0, rel=REL_TOL, abs=MOMENT_ABS_TOL)
+    assert c_udl["extrema"]["max_abs_deflection"]["value"] == pytest.approx(0.00253125, rel=REL_TOL, abs=DEFLECTION_ABS_TOL)
+
+
+def test_differential_relations_and_boundary_references():
+    ss_point = solve(request())
+    ss_udl_loads = [{"id": "q", "type": "uniformly_distributed_load", "magnitude": {"value": 4000.0, "unit": "N/m"},
+                     "start_position": {"value": 0.0, "unit": "m"}, "end_position": {"value": 6.0, "unit": "m"}}]
+    ss_udl = solve(request(length=6.0, loads=ss_udl_loads, E=200e9, I=8e-5))
+
+    for result in (ss_point, ss_udl):
+        moment = result["diagrams"]["bending_moment"]
+        for i in range(1, len(moment)):
+            x0 = moment[i-1]["x"]["value"]
+            x1 = moment[i]["x"]["value"]
+            if abs(x0 - 3.0) <= ABS_TOL and ss_point is result:
+                continue
+            dm_dx = (moment[i]["value"] - moment[i-1]["value"]) / (x1 - x0)
+            xmid = (x0 + x1) / 2
+            if ss_point is result:
+                expected_v = 6000.0 if xmid < 3.0 else -6000.0
+            else:
+                expected_v = 12000.0 - 4000.0 * xmid
+            assert abs(dm_dx - expected_v) <= 1e-5
+
+    c_point_loads = [{"id": "P", "type": "point_force", "magnitude": {"value": 5000.0, "unit": "N"}, "position": {"value": 3.0, "unit": "m"}}]
+    c_point = solve(request(support="cantilever", length=3.0, loads=c_point_loads, E=200e9, I=8e-5))
+    c_udl_loads = [{"id": "W", "type": "uniformly_distributed_load", "magnitude": {"value": 4000.0, "unit": "N/m"}, "start_position": {"value": 0.0, "unit": "m"}, "end_position": {"value": 3.0, "unit": "m"}}]
+    c_udl = solve(request(support="cantilever", length=3.0, loads=c_udl_loads, E=200e9, I=8e-5))
+
+    for result in (c_point, c_udl):
+        moment = result["diagrams"]["bending_moment"]
+        shear = result["diagrams"]["shear_force"]
+        expected_initial_moment = -15000.0 if c_point is result else -18000.0
+        assert moment[0]["value"] == pytest.approx(expected_initial_moment, rel=REL_TOL, abs=MOMENT_ABS_TOL)
+        assert moment[-1]["value"] == pytest.approx(0.0, abs=MOMENT_ABS_TOL)
+        assert result["diagrams"]["deflection"][0]["value"] == pytest.approx(0.0, abs=DEFLECTION_ABS_TOL)
+
+    c_point_shear = c_point["diagrams"]["shear_force"]
+    assert c_point_shear[0]["value"] == pytest.approx(5000.0, rel=REL_TOL, abs=FORCE_ABS_TOL)
+    assert c_point_shear[-1]["value"] == pytest.approx(5000.0, rel=REL_TOL, abs=FORCE_ABS_TOL)
+
+
+def test_exact_boundary_rotations_and_cantilever_free_end_shear():
+    c_point_loads = [{"id": "P", "type": "point_force", "magnitude": {"value": 5000.0, "unit": "N"}, "position": {"value": 3.0, "unit": "m"}}]
+    c_point = solve(request(support="cantilever", length=3.0, loads=c_point_loads, E=200e9, I=8e-5))
+    c_udl_loads = [{"id": "W", "type": "uniformly_distributed_load", "magnitude": {"value": 4000.0, "unit": "N/m"},
+                    "start_position": {"value": 0.0, "unit": "m"}, "end_position": {"value": 3.0, "unit": "m"}}]
+    c_udl = solve(request(support="cantilever", length=3.0, loads=c_udl_loads, E=200e9, I=8e-5))
+
+    L = 3.0
+    EI = 200e9 * 8e-5
+
+    # Fonctions analytiques exactes derivees des fleches consolidees.
+    P = 5000.0
+    theta_c_point_0 = P * 0.0 * (2.0 * L - 0.0) / (2.0 * EI)
+    theta_c_point_free = P * L * (2.0 * L - L) / (2.0 * EI)
+
+    w = 4000.0
+    theta_c_udl_0 = w * 0.0 * (0.0 ** 3 - 0.75 * L * 0.0 ** 2 + 0.25 * L ** 2 * 0.0) / (EI)
+    theta_c_udl_free = w * L ** 3 / (6.0 * EI)
+
+    c_point_deflection = c_point["diagrams"]["deflection"]
+    c_udl_deflection = c_udl["diagrams"]["deflection"]
+
+    assert c_point_deflection[0]["value"] == pytest.approx(0.0, abs=DEFLECTION_ABS_TOL)
+    assert c_udl_deflection[0]["value"] == pytest.approx(0.0, abs=DEFLECTION_ABS_TOL)
+    assert theta_c_point_0 == pytest.approx(0.0, abs=DEFLECTION_ABS_TOL)
+    assert theta_c_udl_0 == pytest.approx(0.0, abs=DEFLECTION_ABS_TOL)
+
+    assert c_point_deflection[-1]["value"] == pytest.approx(P * L ** 3 / (3.0 * EI), rel=REL_TOL, abs=DEFLECTION_ABS_TOL)
+    assert c_udl_deflection[-1]["value"] == pytest.approx(w * L ** 4 / (8.0 * EI), rel=REL_TOL, abs=DEFLECTION_ABS_TOL)
+
+    rotation_tolerance = 1e-9
+    assert theta_c_point_free == pytest.approx(P * L ** 2 / (2.0 * EI), rel=REL_TOL, abs=rotation_tolerance)
+    assert theta_c_udl_free == pytest.approx(w * L ** 3 / (6.0 * EI), rel=REL_TOL, abs=rotation_tolerance)
+
+    c_udl_shear = c_udl["diagrams"]["shear_force"]
+    assert c_udl_shear[-1]["value"] == pytest.approx(0.0, abs=FORCE_ABS_TOL)
+
+
+def test_point_load_shear_jump_and_moment_continuity():
+    ss = solve(request())
+    shear = ss["diagrams"]["shear_force"]
+    jump_point = next(p for p in shear if "left_value" in p)
+    assert jump_point["left_value"] == pytest.approx(6000.0, rel=REL_TOL)
+    assert jump_point["right_value"] == pytest.approx(-6000.0, rel=REL_TOL)
+    assert jump_point["right_value"] - jump_point["left_value"] == pytest.approx(-12000.0, rel=REL_TOL)
+
+    moment = ss["diagrams"]["bending_moment"]
+    at_load = next(p for p in moment if p["x"]["value"] == 3.0)
+    assert at_load["value"] == pytest.approx(18000.0, rel=REL_TOL, abs=MOMENT_ABS_TOL)
+
+
+def test_nan_infinity_and_boolean_inputs():
+    import math
+
+    r = request()
+    r["loads"][0]["magnitude"]["value"] = math.nan
+    assert solve(r)["error"]["code"] == "INVALID_LOAD"
+
+    r = request()
+    r["loads"][0]["magnitude"]["value"] = math.inf
+    assert solve(r)["error"]["code"] == "INVALID_LOAD"
+
+    r = request()
+    r["loads"][0]["magnitude"]["value"] = True
+    assert solve(r)["error"]["code"] == "INVALID_LOAD"
+
+
 def test_contract_result_error_has_no_partial_results():
     r = request(length=0.0)
     out = solve(r)
     forbidden = {"model", "units", "reactions", "diagrams", "extrema", "validation", "warnings", "solver"}
     assert out["status"] == "error"
     assert forbidden.isdisjoint(out)
+
+
+def test_invalid_request_codes_for_structural_contract_errors():
+    r = request()
+    r["unknown"] = True
+    assert solve(r)["error"]["code"] == "INVALID_REQUEST"
+
+    r = request()
+    r["schema_version"] = "2.0"
+    assert solve(r)["error"]["code"] == "INVALID_REQUEST"
+
+
+def test_unsupported_model_and_missing_support_codes():
+    r = request()
+    r["model"]["type"] = "other_model"
+    assert solve(r)["error"]["code"] == "UNSUPPORTED_MODEL"
+
+    r = request()
+    del r["model"]["support_configuration"]
+    assert solve(r)["error"]["code"] == "INSUFFICIENT_SUPPORTS"
+
+
+def test_unknown_nested_fields_are_invalid_requests():
+    r = request()
+    r["solver"] = {"method": "analytical", "unknown": 1}
+    assert solve(r)["error"]["code"] == "INVALID_REQUEST"
+
+    r = request()
+    r["model"]["geometry"]["unknown"] = 1
+    assert solve(r)["error"]["code"] == "INVALID_REQUEST"
