@@ -116,7 +116,7 @@ Le schéma ci-dessous est normatif pour la structure des données. Les contraint
           "additionalProperties": false,
           "required": ["length"],
           "properties": {
-            "length": { "$ref": "#/$defs/length" }
+            "length": { "$ref": "#/$defs/positiveLength" }
           }
         },
         "material": {
@@ -199,7 +199,13 @@ Le schéma ci-dessous est normatif pour la structure des données. Les contraint
     "length": {
       "allOf": [
         { "$ref": "#/$defs/quantity" },
-        { "properties": { "unit": { "const": "m" }, "value": { "type": "number", "exclusiveMinimum": 0 } } }
+        { "properties": { "unit": { "const": "m" }, "value": { "type": "number", "minimum": 0 } } }
+      ]
+    },
+    "positiveLength": {
+      "allOf": [
+        { "$ref": "#/$defs/length" },
+        { "properties": { "value": { "type": "number", "exclusiveMinimum": 0 } } }
       ]
     },
     "youngModulus": {
@@ -458,7 +464,7 @@ Le schéma impose l'exclusion des résultats dans la branche `error`. Il garanti
     "length": {
       "allOf": [
         { "$ref": "#/$defs/quantity" },
-        { "properties": { "unit": { "const": "m" } } }
+        { "properties": { "unit": { "const": "m" }, "value": { "type": "number", "minimum": 0 } } }
       ]
     },
     "seriesPoint": {
