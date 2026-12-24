@@ -144,7 +144,7 @@ def test_units_and_invalid_properties():
 
 @pytest.mark.parametrize("mutate, code", [
     (lambda r: r["model"].update(support_configuration="unknown"), "UNSTABLE"),
-    (lambda r: r["model"].update(support_configuration=None), "UNSTABLE"),
+    (lambda r: r["model"].update(support_configuration=None), "INSUFFICIENT_SUPPORTS"),
 ])
 def test_unstable_and_support_refusal(mutate, code):
     r = request()
@@ -159,7 +159,7 @@ def test_insufficient_supports():
     r = request()
     del r["model"]["support_configuration"]
     out = solve(r)
-    assert out["error"]["code"] == "UNSTABLE"
+    assert out["error"]["code"] == "INSUFFICIENT_SUPPORTS"
 
 
 def test_singular_and_invalid_load():
@@ -186,3 +186,33 @@ def test_contract_result_error_has_no_partial_results():
     forbidden = {"model", "units", "reactions", "diagrams", "extrema", "validation", "warnings", "solver"}
     assert out["status"] == "error"
     assert forbidden.isdisjoint(out)
+
+
+def test_invalid_request_codes_for_structural_contract_errors():
+    r = request()
+    r["unknown"] = True
+    assert solve(r)["error"]["code"] == "INVALID_REQUEST"
+
+    r = request()
+    r["schema_version"] = "2.0"
+    assert solve(r)["error"]["code"] == "INVALID_REQUEST"
+
+
+def test_unsupported_model_and_missing_support_codes():
+    r = request()
+    r["model"]["type"] = "other_model"
+    assert solve(r)["error"]["code"] == "UNSUPPORTED_MODEL"
+
+    r = request()
+    del r["model"]["support_configuration"]
+    assert solve(r)["error"]["code"] == "INSUFFICIENT_SUPPORTS"
+
+
+def test_unknown_nested_fields_are_invalid_requests():
+    r = request()
+    r["solver"] = {"method": "analytical", "unknown": 1}
+    assert solve(r)["error"]["code"] == "INVALID_REQUEST"
+
+    r = request()
+    r["model"]["geometry"]["unknown"] = 1
+    assert solve(r)["error"]["code"] == "INVALID_REQUEST"
