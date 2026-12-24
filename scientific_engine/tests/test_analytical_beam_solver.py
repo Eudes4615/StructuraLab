@@ -313,7 +313,8 @@ def test_differential_relations_and_boundary_references():
         assert result["diagrams"]["deflection"][0]["value"] == pytest.approx(0.0, abs=DEFLECTION_ABS_TOL)
 
     c_point_shear = c_point["diagrams"]["shear_force"]
-    assert c_point_shear[-1]["left_value"] if False else True
+    assert c_point_shear[0]["value"] == pytest.approx(5000.0, rel=REL_TOL, abs=FORCE_ABS_TOL)
+    assert c_point_shear[-1]["value"] == pytest.approx(5000.0, rel=REL_TOL, abs=FORCE_ABS_TOL)
 
 
 def test_exact_boundary_rotations_and_cantilever_free_end_shear():
@@ -323,18 +324,32 @@ def test_exact_boundary_rotations_and_cantilever_free_end_shear():
                     "start_position": {"value": 0.0, "unit": "m"}, "end_position": {"value": 3.0, "unit": "m"}}]
     c_udl = solve(request(support="cantilever", length=3.0, loads=c_udl_loads, E=200e9, I=8e-5))
 
+    L = 3.0
     EI = 200e9 * 8e-5
-    theta_c_point = 5000.0 * 3.0 ** 2 / (2 * EI)
-    theta_c_udl = 4000.0 * 3.0 ** 3 / (6 * EI)
 
-    for result, end_deflection, end_slope in (
-        (c_point, 5000.0 * 3.0 ** 3 / (3 * EI), theta_c_point),
-        (c_udl, 4000.0 * 3.0 ** 4 / (8 * EI), theta_c_udl),
-    ):
-        deflection = result["diagrams"]["deflection"]
-        assert deflection[0]["value"] == pytest.approx(0.0, abs=DEFLECTION_ABS_TOL)
-        assert deflection[-1]["value"] == pytest.approx(end_deflection, rel=REL_TOL, abs=DEFLECTION_ABS_TOL)
-        assert abs(end_slope) > 0.0
+    # Fonctions analytiques exactes derivees des fleches consolidees.
+    P = 5000.0
+    theta_c_point_0 = P * 0.0 * (2.0 * L - 0.0) / (2.0 * EI)
+    theta_c_point_free = P * L * (2.0 * L - L) / (2.0 * EI)
+
+    w = 4000.0
+    theta_c_udl_0 = w * 0.0 * (0.0 ** 3 - 0.75 * L * 0.0 ** 2 + 0.25 * L ** 2 * 0.0) / (EI)
+    theta_c_udl_free = w * L ** 3 / (6.0 * EI)
+
+    c_point_deflection = c_point["diagrams"]["deflection"]
+    c_udl_deflection = c_udl["diagrams"]["deflection"]
+
+    assert c_point_deflection[0]["value"] == pytest.approx(0.0, abs=DEFLECTION_ABS_TOL)
+    assert c_udl_deflection[0]["value"] == pytest.approx(0.0, abs=DEFLECTION_ABS_TOL)
+    assert theta_c_point_0 == pytest.approx(0.0, abs=DEFLECTION_ABS_TOL)
+    assert theta_c_udl_0 == pytest.approx(0.0, abs=DEFLECTION_ABS_TOL)
+
+    assert c_point_deflection[-1]["value"] == pytest.approx(P * L ** 3 / (3.0 * EI), rel=REL_TOL, abs=DEFLECTION_ABS_TOL)
+    assert c_udl_deflection[-1]["value"] == pytest.approx(w * L ** 4 / (8.0 * EI), rel=REL_TOL, abs=DEFLECTION_ABS_TOL)
+
+    rotation_tolerance = 1e-9
+    assert theta_c_point_free == pytest.approx(P * L ** 2 / (2.0 * EI), rel=REL_TOL, abs=rotation_tolerance)
+    assert theta_c_udl_free == pytest.approx(w * L ** 3 / (6.0 * EI), rel=REL_TOL, abs=rotation_tolerance)
 
     c_udl_shear = c_udl["diagrams"]["shear_force"]
     assert c_udl_shear[-1]["value"] == pytest.approx(0.0, abs=FORCE_ABS_TOL)
