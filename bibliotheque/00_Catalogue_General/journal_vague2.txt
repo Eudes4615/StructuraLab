@@ -1,0 +1,9 @@
+TELECHARGE_VERIFIE | Scipy Lecture Notes (édition 2022.1) | 674 p
+TELECHARGE_VERIFIE | SymPy 1.14 documentation (PDF officiel) | 3622 p
+TELECHARGE_VERIFIE | Physics Informed Deep Learning Part I (arXiv:1711.10561) | 22 p
+TELECHARGE_VERIFIE | Physics Informed Deep Learning Part II (arXiv:1711.10566) | 19 p
+TELECHARGE_VERIFIE | University Physics Volume 1 | 998 p
+ECHEC: 403 Client Error: Forbidden for url: https://www.researchgate.net/profile/Belhi-Guerira/publication/344490936_COURS_RDM/links/5f7c3285a6fdccfd7b4a879a/COURS-RDM.pdf | Résistance des matériaux II (Univ. Biskra) |  p
+TELECHARGE_VERIFIE | Dynamique des structures — notes (Univ. Batna 2) | 53 p
+TELECHARGE_VERIFIE | Dynamique des solides et des structures (EMSE) | 195 p
+OK vague2: 7 / 8

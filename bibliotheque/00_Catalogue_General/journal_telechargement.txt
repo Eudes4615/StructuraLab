@@ -1,0 +1,33 @@
+TELECHARGE_VERIFIE | Calculus Volume 1 | 769 p | 52104540
+TELECHARGE_VERIFIE | Calculus Volume 2 | 737 p | 47350759
+TELECHARGE_VERIFIE | Calculus Volume 3 | 913 p | 79186757
+TELECHARGE_VERIFIE | Introductory Statistics 2e | 847 p | 23503369
+TELECHARGE_VERIFIE | MIT 18.06 Linear Algebra — Lecture notes (G. Strang) | 126 p | 1000968
+ECHEC: Not a PDF (content-type=text/html; charset=utf-8, first bytes=b'<!doctype html><html', final_url=https://cel.hal.science/cel-00594957v1/file/RDM.pdf?download=1) | Introduction à la résistance des matériaux (HAL) |  p | 0
+TELECHARGE_VERIFIE | Résistance des matériaux — Cours et exercices corrigés (USTO) | 109 p | 24393371
+TELECHARGE_VERIFIE | Résistance des matériaux (Univ. Biskra) | 259 p | 6320080
+TELECHARGE_VERIFIE | Calcul des structures hyperstatiques — Cours et exercices (USTO) | 91 p | 3644954
+TELECHARGE_VERIFIE | Dynamique des structures 1 — Cours et exercices corrigés | 65 p | 2829860
+ECHEC: Not a PDF (content-type=text/html; charset=utf-8, first bytes=b'<!doctype html><html', final_url=https://cel.hal.science/cel-00763690v6/file/livre_v6.pdf?download=1) | Méthode des Éléments Finis (HAL) |  p | 0
+TELECHARGE_VERIFIE | Méthode des éléments finis : élasticité plane | 36 p | 893661
+TELECHARGE_VERIFIE | Introduction à la méthode des Éléments Finis (CMAP) | 32 p | 1340280
+TELECHARGE_VERIFIE | Méthode des éléments finis — cadre général (Toulouse) | 112 p | 1659046
+ECHEC: Not a PDF (content-type=text/html, first bytes=b'<!doctype html>\n<htm', final_url=https://ocw.mit.edu/courses/2-080j-structural-mechanics-fall-2013/resources/mit2_080jf13_lecture2/?download=1) | MIT OCW 2.080J Structural Mechanics — Lecture 2: The Concept of Strain |  p | 0
+ECHEC: Not a PDF (content-type=text/html, first bytes=b'<!doctype html>\n<htm', final_url=https://ocw.mit.edu/courses/2-080j-structural-mechanics-fall-2013/resources/mit2_080jf13_lecture3/?download=1) | MIT OCW 2.080J Structural Mechanics — Lecture 3: Concept of Stress and |  p | 0
+ECHEC: Not a PDF (content-type=text/html, first bytes=b'<!doctype html>\n<htm', final_url=https://ocw.mit.edu/courses/2-080j-structural-mechanics-fall-2013/resources/mit2_080jf13_lecture4/?download=1) | MIT OCW 2.080J Structural Mechanics — Lecture 4: Constitutive Equation |  p | 0
+ECHEC: Not a PDF (content-type=text/html, first bytes=b'<!doctype html>\n<htm', final_url=https://ocw.mit.edu/courses/2-080j-structural-mechanics-fall-2013/resources/mit2_080jf13_lecture5/?download=1) | MIT OCW 2.080J Structural Mechanics — Lecture 5: Solution Method for B |  p | 0
+ECHEC: Not a PDF (content-type=text/html, first bytes=b'<!doctype html>\n<htm', final_url=https://ocw.mit.edu/courses/2-080j-structural-mechanics-fall-2013/resources/mit2_080jf13_lecture8/?download=1) | MIT OCW 2.080J Structural Mechanics — Lecture 8: Energy Methods in Ela |  p | 0
+ECHEC: Not a PDF (content-type=text/html, first bytes=b'<!doctype html>\n<htm', final_url=https://ocw.mit.edu/courses/2-080j-structural-mechanics-fall-2013/resources/mit2_080jf13_lecture9/?download=1) | MIT OCW 2.080J Structural Mechanics — Lecture 9: Stability of Elastic  |  p | 0
+ECHEC: Not a PDF (content-type=text/html, first bytes=b'<!doctype html>\n<htm', final_url=https://ocw.mit.edu/courses/2-080j-structural-mechanics-fall-2013/resources/mit2_080jf13_lecture10/?download=1) | MIT OCW 2.080J Structural Mechanics — Lecture 10: Advanced Column Buck |  p | 0
+ECHEC: Not a PDF (content-type=text/html, first bytes=b'<!doctype html>\n<htm', final_url=https://ocw.mit.edu/courses/2-080j-structural-mechanics-fall-2013/resources/mit2_080jf13_lecture12/?download=1) | MIT OCW 2.080J Structural Mechanics — Lecture 12: Structural Plasticit |  p | 0
+ECHEC: Not a PDF (content-type=text/html, first bytes=b'<!doctype html>\n<htm', final_url=https://ocw.mit.edu/courses/2-092-finite-element-analysis-of-solids-and-fluids-i-fall-2009/resources/mit2_092f09_lec01/?download=1) | MIT OCW 2.092 Finite Element Analysis I — Lecture 1: Introduction to F |  p | 0
+ECHEC: Not a PDF (content-type=text/html, first bytes=b'<!doctype html>\n<htm', final_url=https://ocw.mit.edu/courses/2-092-finite-element-analysis-of-solids-and-fluids-i-fall-2009/resources/mit2_092f09_lec02/?download=1) | MIT OCW 2.092 Finite Element Analysis I — Lecture 2: The FEA Process |  p | 0
+ECHEC: Not a PDF (content-type=text/html, first bytes=b'<!doctype html>\n<htm', final_url=https://ocw.mit.edu/courses/2-092-finite-element-analysis-of-solids-and-fluids-i-fall-2009/resources/mit2_092f09_lec04/?download=1) | MIT OCW 2.092 Finite Element Analysis I — Lecture 4: Principle of Virt |  p | 0
+ECHEC: Not a PDF (content-type=text/html, first bytes=b'<!doctype html>\n<htm', final_url=https://ocw.mit.edu/courses/2-092-finite-element-analysis-of-solids-and-fluids-i-fall-2009/resources/mit2_092f09_lec05/?download=1) | MIT OCW 2.092 Finite Element Analysis I — Lecture 5: Finite Element Fo |  p | 0
+ECHEC: Not a PDF (content-type=text/html, first bytes=b'<!doctype html>\n<htm', final_url=https://ocw.mit.edu/courses/2-092-finite-element-analysis-of-solids-and-fluids-i-fall-2009/resources/mit2_092f09_lec06/?download=1) | MIT OCW 2.092 Finite Element Analysis I — Lecture 6: FE Solution Proce |  p | 0
+ECHEC: Not a PDF (content-type=text/html, first bytes=b'<!doctype html>\n<htm', final_url=https://ocw.mit.edu/courses/2-092-finite-element-analysis-of-solids-and-fluids-i-fall-2009/resources/mit2_092f09_lec10/?download=1) | MIT OCW 2.092 Finite Element Analysis I — Lecture 10: Nonlinear FEA |  p | 0
+ECHEC: Not a PDF (content-type=text/html, first bytes=b'<!doctype html>\n<htm', final_url=https://ocw.mit.edu/courses/2-092-finite-element-analysis-of-solids-and-fluids-i-fall-2009/resources/mit2_092f09_lec13/?download=1) | MIT OCW 2.092 Finite Element Analysis I — Lecture 13: Gauss Eliminatio |  p | 0
+ECHEC: Not a PDF (content-type=text/html, first bytes=b'<!doctype html>\n<htm', final_url=https://ocw.mit.edu/courses/2-092-finite-element-analysis-of-solids-and-fluids-i-fall-2009/resources/mit2_092f09_lec15/?download=1) | MIT OCW 2.092 Finite Element Analysis I — Lecture 15: Dynamic Equilibr |  p | 0
+ECHEC: Not a PDF (content-type=text/html, first bytes=b'<!doctype html>\n<htm', final_url=https://ocw.mit.edu/courses/2-092-finite-element-analysis-of-solids-and-fluids-i-fall-2009/resources/mit2_092f09_lec21/?download=1) | MIT OCW 2.092 Finite Element Analysis I — Lecture 21: Generalized Eige |  p | 0
+
+TOTAL: 31 tentatives, 12 téléchargés vérifiés. Catalogue: /home/ubuntu/StructuraLab_Library/00_Catalogue_General/catalogue_brut.csv
