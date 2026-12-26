@@ -1,0 +1,65 @@
+Départ (hors 00_Catalogue): 98 / cible 150
+
+== MIT OCW 18.01 Single Variable Calculus: 22 ressources candidates
+  TELECHARGE_VERIFIE | MIT OCW 18.01 Single Variable Calculus — lec3 | 5 p | total: 99
+  TELECHARGE_VERIFIE | MIT OCW 18.01 Single Variable Calculus — lec4 | 4 p | total: 100
+  TELECHARGE_VERIFIE | MIT OCW 18.01 Single Variable Calculus — lec5 | 5 p | total: 101
+  TELECHARGE_VERIFIE | MIT OCW 18.01 Single Variable Calculus — mit18_01_f06_lec06_v3_pdf | 8 p | total: 102
+  TELECHARGE_VERIFIE | MIT OCW 18.01 Single Variable Calculus — lec7 | 5 p | total: 103
+  TELECHARGE_VERIFIE | MIT OCW 18.01 Single Variable Calculus — lec9 | 7 p | total: 104
+  TELECHARGE_VERIFIE | MIT OCW 18.01 Single Variable Calculus — lec14 | 5 p | total: 105
+  TELECHARGE_VERIFIE | MIT OCW 18.01 Single Variable Calculus — lec15 | 5 p | total: 106
+  TELECHARGE_VERIFIE | MIT OCW 18.01 Single Variable Calculus — lec16 | 5 p | total: 107
+  TELECHARGE_VERIFIE | MIT OCW 18.01 Single Variable Calculus — lec18 | 6 p | total: 108
+  TELECHARGE_VERIFIE | MIT OCW 18.01 Single Variable Calculus — lec19 | 5 p | total: 109
+  TELECHARGE_VERIFIE | MIT OCW 18.01 Single Variable Calculus — lec20 | 5 p | total: 110
+  TELECHARGE_VERIFIE | MIT OCW 18.01 Single Variable Calculus — lec25 | 4 p | total: 111
+  TELECHARGE_VERIFIE | MIT OCW 18.01 Single Variable Calculus — lec26 | 6 p | total: 112
+  TELECHARGE_VERIFIE | MIT OCW 18.01 Single Variable Calculus — lec28 | 6 p | total: 113
+  TELECHARGE_VERIFIE | MIT OCW 18.01 Single Variable Calculus — lec29 | 4 p | total: 114
+  TELECHARGE_VERIFIE | MIT OCW 18.01 Single Variable Calculus — lec31 | 5 p | total: 115
+  TELECHARGE_VERIFIE | MIT OCW 18.01 Single Variable Calculus — PDF - 2.0 MB ) (<a | 7 p | total: 116
+  TELECHARGE_VERIFIE | MIT OCW 18.01 Single Variable Calculus — lec34 | 5 p | total: 117
+  TELECHARGE_VERIFIE | MIT OCW 18.01 Single Variable Calculus — lec35 | 7 p | total: 118
+
+== MIT OCW 6.006 Introduction to Algorithms: 0 ressources candidates
+
+== MIT OCW 2.094 Assignments: 20 ressources candidates
+  TELECHARGE_VERIFIE | MIT OCW 2.094 Assignments — Homework 1 (<a | 3 p | total: 119
+  TELECHARGE_VERIFIE | MIT OCW 2.094 Assignments — mit2_094s11_hw_1_sol | 6 p | total: 120
+  TELECHARGE_VERIFIE | MIT OCW 2.094 Assignments — Homework 2 (<a | 2 p | total: 121
+  TELECHARGE_VERIFIE | MIT OCW 2.094 Assignments — mit2_094s11_hw_2_sol | 4 p | total: 122
+  TELECHARGE_VERIFIE | MIT OCW 2.094 Assignments — Homework 3 (<a | 3 p | total: 123
+  TELECHARGE_VERIFIE | MIT OCW 2.094 Assignments — mit2_094s11_hw_3_sol | 5 p | total: 124
+  TELECHARGE_VERIFIE | MIT OCW 2.094 Assignments — Homework 4 (<a | 2 p | total: 125
+  TELECHARGE_VERIFIE | MIT OCW 2.094 Assignments — mit2_094s11_hw_4_sol | 5 p | total: 126
+  TELECHARGE_VERIFIE | MIT OCW 2.094 Assignments — Homework 5 (<a | 3 p | total: 127
+  TELECHARGE_VERIFIE | MIT OCW 2.094 Assignments — mit2_094s11_hw_5_sol | 7 p | total: 128
+  TELECHARGE_VERIFIE | MIT OCW 2.094 Assignments — Homework 6 (<a | 2 p | total: 129
+  TELECHARGE_VERIFIE | MIT OCW 2.094 Assignments — mit2_094s11_hw_6_sol | 4 p | total: 130
+
+== MIT OCW 16.07 Assignments: 14 ressources candidates
+  TELECHARGE_VERIFIE | MIT OCW 16.07 Assignments — mit16_07f09_hw01 | 5 p | total: 131
+  TELECHARGE_VERIFIE | MIT OCW 16.07 Assignments — mit16_07f09_hw02 | 7 p | total: 132
+  TELECHARGE_VERIFIE | MIT OCW 16.07 Assignments — mit16_07f09_hw03 | 7 p | total: 133
+  TELECHARGE_VERIFIE | MIT OCW 16.07 Assignments — mit16_07f09_hw04 | 7 p | total: 134
+  TELECHARGE_VERIFIE | MIT OCW 16.07 Assignments — mit16_07f09_hw05 | 5 p | total: 135
+  TELECHARGE_VERIFIE | MIT OCW 16.07 Assignments — mit16_07f09_hw06 | 6 p | total: 136
+  TELECHARGE_VERIFIE | MIT OCW 16.07 Assignments — mit16_07f09_hw07 | 6 p | total: 137
+  TELECHARGE_VERIFIE | MIT OCW 16.07 Assignments — mit16_07f09_hw08 | 9 p | total: 138
+  TELECHARGE_VERIFIE | MIT OCW 16.07 Assignments — mit16_07f09_hw09 | 6 p | total: 139
+  TELECHARGE_VERIFIE | MIT OCW 16.07 Assignments — mit16_07f09_hw10 | 6 p | total: 140
+  TELECHARGE_VERIFIE | MIT OCW 16.07 Assignments — mit16_07f09_hw11 | 8 p | total: 141
+  TELECHARGE_VERIFIE | MIT OCW 16.07 Assignments — mit16_07f09_hw12 | 6 p | total: 142
+
+== MIT OCW 18.03 Assignments: 21 ressources candidates
+  TELECHARGE_VERIFIE | MIT OCW 18.03 Assignments — Problem set 1 (<a | 4 p | total: 143
+  TELECHARGE_VERIFIE | MIT OCW 18.03 Assignments — Problem set 1: Part II solutions (<a | 4 p | total: 144
+  TELECHARGE_VERIFIE | MIT OCW 18.03 Assignments — Problem set 2 (<a | 4 p | total: 145
+  TELECHARGE_VERIFIE | MIT OCW 18.03 Assignments — Problem set 2: Part II solutions (<a | 3 p | total: 146
+  TELECHARGE_VERIFIE | MIT OCW 18.03 Assignments — Problem set 3: First half (<a | 3 p | total: 147
+  TELECHARGE_VERIFIE | MIT OCW 18.03 Assignments — Problem set 3: First half ( PDF ) Related Mathl | 3 p | total: 148
+  TELECHARGE_VERIFIE | MIT OCW 18.03 Assignments — Problem set 3: Part II solutions (<a | 3 p | total: 149
+  TELECHARGE_VERIFIE | MIT OCW 18.03 Assignments — Problem set 4 (<a | 4 p | total: 150
+
+MIT vague3b: 52 nouveaux vérifiés. Total: 150 / 150

@@ -1,0 +1,29 @@
+Ignoring wrong pointing object 69 0 (offset 0)
+Ignoring wrong pointing object 123 0 (offset 0)
+Multiple definitions in dictionary at byte 0xf0 for key /PageLabels
+Départ: 83 | cible: 150
+TELECHARGE_VERIFIE | University Physics Volume 2 | 820 p | total: 84
+TELECHARGE_VERIFIE | University Physics Volume 3 | 618 p | total: 85
+TELECHARGE_VERIFIE | Algebra and Trigonometry 2e | 1467 p | total: 86
+TELECHARGE_VERIFIE | Precalculus 2e | 1411 p | total: 87
+TELECHARGE_VERIFIE | College Algebra 2e | 1073 p | total: 88
+TELECHARGE_VERIFIE | Mécanique des fluides I — Cours et applications (USTO) | 44 p | total: 89
+TELECHARGE_VERIFIE | Mécanique des fluides — Cours et exercices corrigés (Batna 2) | 140 p | total: 90
+TELECHARGE_VERIFIE | Cours de mécanique des fluides (femto-physique.fr) | 97 p | total: 91
+TELECHARGE_VERIFIE | Mécanique des fluides — Théorie et applications (Mostaganem) | 66 p | total: 92
+ECHEC | Cours de mécanique des fluides (École Centrale, HAL) | No PDF link found in HTML page https://cel.hal.science/cel-00356205/file/Mecanique_des_Fluides_ECN_2008.pdf
+TELECHARGE_VERIFIE | Cours de mécanique des fluides (EPFL) | 292 p | total: 93
+TELECHARGE_VERIFIE | Transferts thermiques — Cours en ligne (USTO) | 168 p | total: 94
+TELECHARGE_VERIFIE | Transfert de chaleur (Univ. Biskra) | 112 p | total: 95
+TELECHARGE_VERIFIE | Vibrations — Oscillateurs harmoniques (Univ. Le Mans) | 29 p | total: 96
+ECHEC | Cours de mécanique analytique et vibratoire (HAL) | No PDF link found in HTML page https://cel.hal.science/hal-04553630v1/file/Cours%20de%20M%C3%A9canique%20Analytique%20et
+TELECHARGE_VERIFIE | Analyse numérique (Univ. Lyon 1) | 48 p | total: 97
+ECHEC | Cours d'analyse numérique (HAL) | No PDF link found in HTML page https://cel.hal.science/cel-00092967v2/file/anamat.pdf
+TELECHARGE_VERIFIE | Analyse numérique — Cours et exercices (Bechar) | 162 p | total: 98
+TELECHARGE_VERIFIE | Algèbre — Cours de première année (Exo7) | 246 p | total: 99
+TELECHARGE_VERIFIE | L'algèbre linéaire pour tous | 274 p | total: 100
+TELECHARGE_VERIFIE | Cours d'algèbre linéaire (Univ. Toulouse) | 148 p | total: 101
+ECHEC | Équations différentielles — Cours (Univ. Paris-Saclay) | ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+TELECHARGE_VERIFIE | Équations différentielles ordinaires et partielles (Lyon 1) | 49 p | total: 102
+TELECHARGE_VERIFIE | Cours d'équations différentielles (Univ. Angers) | 47 p | total: 103
+Nouveaux vérifiés (directs): 20 | Total: 103 / 150

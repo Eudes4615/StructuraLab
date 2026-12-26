@@ -1,0 +1,120 @@
+Départ: 36 PDF vérifiés existants
+
+== MIT OCW 2.094 Finite Element Analysis II (2-094-finite-element-analysis-of-solids-and-fluids-ii-spring-2011): 21 ressources candidates
+  TELECHARGE_VERIFIE | MIT OCW 2.094 Finite Element Analysis II — <a | 5 p | total: 37
+  déjà présent: a.pdf
+  déjà présent: a.pdf
+  déjà présent: a.pdf
+  déjà présent: a.pdf
+  déjà présent: a.pdf
+  déjà présent: a.pdf
+  déjà présent: a.pdf
+  déjà présent: a.pdf
+  déjà présent: a.pdf
+  déjà présent: a.pdf
+  déjà présent: a.pdf
+  déjà présent: a.pdf
+  déjà présent: a.pdf
+  déjà présent: a.pdf
+  déjà présent: a.pdf
+  déjà présent: a.pdf
+  déjà présent: a.pdf
+  déjà présent: a.pdf
+  déjà présent: a.pdf
+  déjà présent: a.pdf
+
+== MIT OCW 18.03 Differential Equations (18-03-differential-equations-spring-2010): 36 ressources candidates
+  TELECHARGE_VERIFIE | MIT OCW 18.03 Differential Equations — Direction fields, existence and uniq | 7 p | total: 38
+  TELECHARGE_VERIFIE | MIT OCW 18.03 Differential Equations — Numerical methods (<a | 6 p | total: 39
+  TELECHARGE_VERIFIE | MIT OCW 18.03 Differential Equations — Linear equations, models (<a | 7 p | total: 40
+  TELECHARGE_VERIFIE | MIT OCW 18.03 Differential Equations — Solution of linear equations, integr | 6 p | total: 41
+  TELECHARGE_VERIFIE | MIT OCW 18.03 Differential Equations — Complex numbers, roots of unity (<a | 5 p | total: 42
+  TELECHARGE_VERIFIE | MIT OCW 18.03 Differential Equations — Complex exponentials; sinusoidal fun | 5 p | total: 43
+  TELECHARGE_VERIFIE | MIT OCW 18.03 Differential Equations — Linear system response to exponentia | 5 p | total: 44
+  TELECHARGE_VERIFIE | MIT OCW 18.03 Differential Equations — Autonomous equations; the phase line | 5 p | total: 45
+  TELECHARGE_VERIFIE | MIT OCW 18.03 Differential Equations — Linear vs. nonlinear (<a | 5 p | total: 46
+  TELECHARGE_VERIFIE | MIT OCW 18.03 Differential Equations — Modes and the characteristic polynom | 7 p | total: 47
+  TELECHARGE_VERIFIE | MIT OCW 18.03 Differential Equations — Good vibrations, damping conditions  | 6 p | total: 48
+  TELECHARGE_VERIFIE | MIT OCW 18.03 Differential Equations — Exponential response formula, spring | 6 p | total: 49
+  TELECHARGE_VERIFIE | MIT OCW 18.03 Differential Equations — Complex gain, dashpot drive (<a | 6 p | total: 50
+  TELECHARGE_VERIFIE | MIT OCW 18.03 Differential Equations — Operators, undetermined coefficients | 6 p | total: 51
+  TELECHARGE_VERIFIE | MIT OCW 18.03 Differential Equations — Frequency response (<a | 7 p | total: 52
+  TELECHARGE_VERIFIE | MIT OCW 18.03 Differential Equations — LTI systems, superposition, RLC circ | 6 p | total: 53
+
+== MIT OCW 18.02 Multivariable Calculus (18-02-multivariable-calculus-fall-2007): 14 ressources candidates
+  TELECHARGE_VERIFIE | MIT OCW 18.02 Multivariable Calculus — Week 1 summary (<a | 3 p | total: 54
+  TELECHARGE_VERIFIE | MIT OCW 18.02 Multivariable Calculus — Week 2 summary (<a | 5 p | total: 55
+  TELECHARGE_VERIFIE | MIT OCW 18.02 Multivariable Calculus — Week 3 summary (<a | 3 p | total: 56
+  TELECHARGE_VERIFIE | MIT OCW 18.02 Multivariable Calculus — Week 4 summary (<a | 4 p | total: 57
+  TELECHARGE_VERIFIE | MIT OCW 18.02 Multivariable Calculus — Week 5 summary (<a | 4 p | total: 58
+  TELECHARGE_VERIFIE | MIT OCW 18.02 Multivariable Calculus — Week 6 summary (<a | 3 p | total: 59
+  TELECHARGE_VERIFIE | MIT OCW 18.02 Multivariable Calculus — Week 7 summary (<a | 4 p | total: 60
+  TELECHARGE_VERIFIE | MIT OCW 18.02 Multivariable Calculus — Week 8 summary (<a | 5 p | total: 61
+  TELECHARGE_VERIFIE | MIT OCW 18.02 Multivariable Calculus — Week 9 summary (<a | 5 p | total: 62
+  TELECHARGE_VERIFIE | MIT OCW 18.02 Multivariable Calculus — Week 10 summary (<a | 4 p | total: 63
+  TELECHARGE_VERIFIE | MIT OCW 18.02 Multivariable Calculus — Week 11 summary (<a | 5 p | total: 64
+  TELECHARGE_VERIFIE | MIT OCW 18.02 Multivariable Calculus — Week 12 summary (<a | 2 p | total: 65
+
+== MIT OCW 16.07 Dynamics (16-07-dynamics-fall-2009): 32 ressources candidates
+  TELECHARGE_VERIFIE | MIT OCW 16.07 Dynamics — <a | 9 p | total: 66
+  déjà présent: a.pdf
+  déjà présent: a.pdf
+  déjà présent: a.pdf
+  déjà présent: a.pdf
+  déjà présent: a.pdf
+  déjà présent: a.pdf
+  déjà présent: a.pdf
+  déjà présent: a.pdf
+  déjà présent: a.pdf
+  déjà présent: a.pdf
+  déjà présent: a.pdf
+  déjà présent: a.pdf
+  déjà présent: a.pdf
+  déjà présent: a.pdf
+  déjà présent: a.pdf
+  déjà présent: a.pdf
+  déjà présent: a.pdf
+  déjà présent: a.pdf
+  déjà présent: a.pdf
+  déjà présent: a.pdf
+  déjà présent: a.pdf
+  déjà présent: a.pdf
+  déjà présent: a.pdf
+  déjà présent: a.pdf
+  déjà présent: a.pdf
+  déjà présent: a.pdf
+  déjà présent: a.pdf
+  déjà présent: a.pdf
+  déjà présent: a.pdf
+  déjà présent: a.pdf
+  déjà présent: a.pdf
+
+== MIT OCW 2.080J Assignments (2-080j-structural-mechanics-fall-2013): 0 ressources candidates
+
+== MIT OCW 2.092 Assignments (2-092-finite-element-analysis-of-solids-and-fluids-i-fall-2009): 14 ressources candidates
+  TELECHARGE_VERIFIE | MIT OCW 2.092 Assignments — Homework 1 (<a | 3 p | total: 67
+  TELECHARGE_VERIFIE | MIT OCW 2.092 Assignments — <a | 7 p | total: 68
+  TELECHARGE_VERIFIE | MIT OCW 2.092 Assignments — Homework 2 (<a | 2 p | total: 69
+  déjà présent: a.pdf
+  TELECHARGE_VERIFIE | MIT OCW 2.092 Assignments — Homework 3 (<a | 2 p | total: 70
+  déjà présent: a.pdf
+  TELECHARGE_VERIFIE | MIT OCW 2.092 Assignments — Homework 4 (<a | 3 p | total: 71
+  TELECHARGE_VERIFIE | MIT OCW 2.092 Assignments — Homework 5 (<a | 2 p | total: 72
+  déjà présent: a.pdf
+  TELECHARGE_VERIFIE | MIT OCW 2.092 Assignments — Homework 6 (<a | 3 p | total: 73
+  TELECHARGE_VERIFIE | MIT OCW 2.092 Assignments — Homework 7 (<a | 3 p | total: 74
+  déjà présent: a.pdf
+  TELECHARGE_VERIFIE | MIT OCW 2.092 Assignments — Homework 8 (<a | 3 p | total: 75
+  déjà présent: a.pdf
+
+== MIT OCW 16.20 Structural Mechanics (16-20-structural-mechanics-fall-2002): 9 ressources candidates
+  TELECHARGE_VERIFIE | MIT OCW 16.20 Structural Mechanics — be posted on the day that the handout  | 2 p | total: 76
+  TELECHARGE_VERIFIE | MIT OCW 16.20 Structural Mechanics — e Administrative Assistant of the cour | 12 p | total: 77
+  TELECHARGE_VERIFIE | MIT OCW 16.20 Structural Mechanics — of the student. Handouts for Unit 1 To | 3 p | total: 78
+  TELECHARGE_VERIFIE | MIT OCW 16.20 Structural Mechanics — ces/ho1/">PDF ) Handouts for Unit 3 Su | 9 p | total: 79
+  TELECHARGE_VERIFIE | MIT OCW 16.20 Structural Mechanics — PDF ) Handouts for Unit 10 Summary of  | 2 p | total: 80
+  TELECHARGE_VERIFIE | MIT OCW 16.20 Structural Mechanics — III &ndash; Review of Basic Torsion Th | 2 p | total: 81
+  TELECHARGE_VERIFIE | MIT OCW 16.20 Structural Mechanics — /h3> Summary of Section IV &ndash; Gen | 14 p | total: 82
+  TELECHARGE_VERIFIE | MIT OCW 16.20 Structural Mechanics — tia ( PDF ) Handouts for Unit 15 Shell | 8 p | total: 83
+
+MIT vague3: 47 nouveaux vérifiés. Total bibliothèque: 83 / cible 150
