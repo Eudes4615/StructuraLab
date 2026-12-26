@@ -1,0 +1,1433 @@
+{
+ "nb_pdf_scannes": 172,
+ "pages_totales": 15391,
+ "taille_totale_octets": 664348958,
+ "anomalies_bloquantes": [],
+ "avertissements": [
+  "NOM_GENERIQUE: bibliotheque/01_Mathematiques/Algebre_Lineaire/MIT_1806_Linear_Algebra_Lecture_notes_G_Strang.pdf",
+  "SANS_TEXTE_PAGE1 (scanné?): bibliotheque/01_Mathematiques/Algebre_Trigonometrie/College_Algebra_2e.pdf",
+  "NOM_GENERIQUE: bibliotheque/01_Mathematiques/Analyse_Calculus_MIT_18.01/lec14.pdf",
+  "NOM_GENERIQUE: bibliotheque/01_Mathematiques/Analyse_Calculus_MIT_18.01/lec15.pdf",
+  "NOM_GENERIQUE: bibliotheque/01_Mathematiques/Analyse_Calculus_MIT_18.01/lec16.pdf",
+  "NOM_GENERIQUE: bibliotheque/01_Mathematiques/Analyse_Calculus_MIT_18.01/lec18.pdf",
+  "NOM_GENERIQUE: bibliotheque/01_Mathematiques/Analyse_Calculus_MIT_18.01/lec19.pdf",
+  "NOM_GENERIQUE: bibliotheque/01_Mathematiques/Analyse_Calculus_MIT_18.01/lec20.pdf",
+  "NOM_GENERIQUE: bibliotheque/01_Mathematiques/Analyse_Calculus_MIT_18.01/lec25.pdf",
+  "NOM_GENERIQUE: bibliotheque/01_Mathematiques/Analyse_Calculus_MIT_18.01/lec26.pdf",
+  "NOM_GENERIQUE: bibliotheque/01_Mathematiques/Analyse_Calculus_MIT_18.01/lec28.pdf",
+  "NOM_GENERIQUE: bibliotheque/01_Mathematiques/Analyse_Calculus_MIT_18.01/lec29.pdf",
+  "NOM_GENERIQUE: bibliotheque/01_Mathematiques/Analyse_Calculus_MIT_18.01/lec3.pdf",
+  "NOM_GENERIQUE: bibliotheque/01_Mathematiques/Analyse_Calculus_MIT_18.01/lec31.pdf",
+  "NOM_GENERIQUE: bibliotheque/01_Mathematiques/Analyse_Calculus_MIT_18.01/lec34.pdf",
+  "NOM_GENERIQUE: bibliotheque/01_Mathematiques/Analyse_Calculus_MIT_18.01/lec35.pdf",
+  "NOM_GENERIQUE: bibliotheque/01_Mathematiques/Analyse_Calculus_MIT_18.01/lec4.pdf",
+  "NOM_GENERIQUE: bibliotheque/01_Mathematiques/Analyse_Calculus_MIT_18.01/lec5.pdf",
+  "NOM_GENERIQUE: bibliotheque/01_Mathematiques/Analyse_Calculus_MIT_18.01/lec7.pdf",
+  "NOM_GENERIQUE: bibliotheque/01_Mathematiques/Analyse_Calculus_MIT_18.01/lec9.pdf",
+  "NOM_GENERIQUE: bibliotheque/01_Mathematiques/Analyse_Calculus_MIT_18.01/mit1801f06lec06v3pdf.pdf",
+  "SANS_TEXTE_PAGE1 (scanné?): bibliotheque/01_Mathematiques/Probabilites_Statistiques/Introductory_Statistics_2e.pdf",
+  "SANS_TEXTE_PAGE1 (scanné?): bibliotheque/02_Statique_Mecanique_RDM/Mecanique_Structures_MIT_16.20/h3_Summary_of_Section_IV_ndash_General_Beam_Theory_PDF_Summary_of_Section_IV_ndash_Common_.pdf",
+  "SANS_TEXTE_PAGE1 (scanné?): bibliotheque/08_Dynamique_Physique/Physique_Generale/University_Physics_Volume_1.pdf",
+  "SANS_TEXTE_PAGE1 (scanné?): bibliotheque/08_Dynamique_Physique/Physique_Generale/University_Physics_Volume_2.pdf",
+  "SANS_TEXTE_PAGE1 (scanné?): bibliotheque/08_Dynamique_Physique/Physique_Generale/University_Physics_Volume_3.pdf",
+  "NOM_GENERIQUE: bibliotheque/12_TD_Exercices_Corriges/Problem_Sets_MIT_16.07/mit1607f09hw01.pdf",
+  "NOM_GENERIQUE: bibliotheque/12_TD_Exercices_Corriges/Problem_Sets_MIT_16.07/mit1607f09hw02.pdf",
+  "NOM_GENERIQUE: bibliotheque/12_TD_Exercices_Corriges/Problem_Sets_MIT_16.07/mit1607f09hw03.pdf",
+  "NOM_GENERIQUE: bibliotheque/12_TD_Exercices_Corriges/Problem_Sets_MIT_16.07/mit1607f09hw04.pdf",
+  "NOM_GENERIQUE: bibliotheque/12_TD_Exercices_Corriges/Problem_Sets_MIT_16.07/mit1607f09hw05.pdf",
+  "NOM_GENERIQUE: bibliotheque/12_TD_Exercices_Corriges/Problem_Sets_MIT_16.07/mit1607f09hw06.pdf",
+  "NOM_GENERIQUE: bibliotheque/12_TD_Exercices_Corriges/Problem_Sets_MIT_16.07/mit1607f09hw07.pdf",
+  "NOM_GENERIQUE: bibliotheque/12_TD_Exercices_Corriges/Problem_Sets_MIT_16.07/mit1607f09hw08.pdf",
+  "NOM_GENERIQUE: bibliotheque/12_TD_Exercices_Corriges/Problem_Sets_MIT_16.07/mit1607f09hw09.pdf",
+  "NOM_GENERIQUE: bibliotheque/12_TD_Exercices_Corriges/Problem_Sets_MIT_16.07/mit1607f09hw10.pdf",
+  "NOM_GENERIQUE: bibliotheque/12_TD_Exercices_Corriges/Problem_Sets_MIT_16.07/mit1607f09hw11.pdf",
+  "NOM_GENERIQUE: bibliotheque/12_TD_Exercices_Corriges/Problem_Sets_MIT_16.07/mit1607f09hw12.pdf",
+  "SANS_TEXTE_PAGE1 (scanné?): bibliotheque/12_TD_Exercices_Corriges/Problem_Sets_MIT_16.20/Warm-Up_Exercises_PDF_Practice_Problems_a.pdf",
+  "NOM_GENERIQUE: bibliotheque/12_TD_Exercices_Corriges/Problem_Sets_MIT_2.094/mit2094s11hw1sol.pdf",
+  "NOM_GENERIQUE: bibliotheque/12_TD_Exercices_Corriges/Problem_Sets_MIT_2.094/mit2094s11hw2sol.pdf",
+  "NOM_GENERIQUE: bibliotheque/12_TD_Exercices_Corriges/Problem_Sets_MIT_2.094/mit2094s11hw3sol.pdf",
+  "NOM_GENERIQUE: bibliotheque/12_TD_Exercices_Corriges/Problem_Sets_MIT_2.094/mit2094s11hw4sol.pdf",
+  "NOM_GENERIQUE: bibliotheque/12_TD_Exercices_Corriges/Problem_Sets_MIT_2.094/mit2094s11hw5sol.pdf",
+  "NOM_GENERIQUE: bibliotheque/12_TD_Exercices_Corriges/Problem_Sets_MIT_2.094/mit2094s11hw6sol.pdf"
+ ],
+ "doublons_exacts": {},
+ "problemes_catalogue": [],
+ "documents": [
+  {
+   "chemin_relatif": "bibliotheque/01_Mathematiques/Algebre_Lineaire/Algèbre_Cours_de_première_année_Exo7.pdf",
+   "taille_octets": 1371180,
+   "pages": 246,
+   "texte_page1_chars": 76,
+   "hash_md5": "a2e9c94eaf9407657b2600fe6f66e526",
+   "titre_metadonnee": "Exo7 - Cours de mathématiques"
+  },
+  {
+   "chemin_relatif": "bibliotheque/01_Mathematiques/Algebre_Lineaire/Cours_dalgèbre_linéaire_Univ_Toulouse.pdf",
+   "taille_octets": 1061077,
+   "pages": 148,
+   "texte_page1_chars": 160,
+   "hash_md5": "0246b9b6a98b49ccdc329b535be3bbc7",
+   "titre_metadonnee": null
+  },
+  {
+   "chemin_relatif": "bibliotheque/01_Mathematiques/Algebre_Lineaire/Lalgèbre_linéaire_pour_tous.pdf",
+   "taille_octets": 34910704,
+   "pages": 274,
+   "texte_page1_chars": 43,
+   "hash_md5": "dad5e59e9fb1a46dfe4058bc828cc9e2",
+   "titre_metadonnee": ""
+  },
+  {
+   "chemin_relatif": "bibliotheque/01_Mathematiques/Algebre_Lineaire/MIT_1806_Linear_Algebra_Lecture_notes_G_Strang.pdf",
+   "taille_octets": 1000968,
+   "pages": 126,
+   "texte_page1_chars": 379,
+   "hash_md5": "ac5c4b700be7d318d286caf95529da1d",
+   "titre_metadonnee": ""
+  },
+  {
+   "chemin_relatif": "bibliotheque/01_Mathematiques/Algebre_Trigonometrie/College_Algebra_2e.pdf",
+   "taille_octets": 84220165,
+   "pages": 1073,
+   "texte_page1_chars": 0,
+   "hash_md5": "89bf2e016596532208c44e7257111ef4",
+   "titre_metadonnee": "College Algebra 2e"
+  },
+  {
+   "chemin_relatif": "bibliotheque/01_Mathematiques/Analyse_Calculus/Calculus_Volume_1.pdf",
+   "taille_octets": 52104540,
+   "pages": 769,
+   "texte_page1_chars": 8,
+   "hash_md5": "6e7ca6cac2747f72044bb879383a6f79",
+   "titre_metadonnee": "Calculus Volume 1"
+  },
+  {
+   "chemin_relatif": "bibliotheque/01_Mathematiques/Analyse_Calculus/Calculus_Volume_2.pdf",
+   "taille_octets": 47350759,
+   "pages": 737,
+   "texte_page1_chars": 8,
+   "hash_md5": "0bcad954009e6a4bc119abbd838428cc",
+   "titre_metadonnee": "Calculus Volume 2"
+  },
+  {
+   "chemin_relatif": "bibliotheque/01_Mathematiques/Analyse_Calculus/Calculus_Volume_3.pdf",
+   "taille_octets": 79186757,
+   "pages": 913,
+   "texte_page1_chars": 8,
+   "hash_md5": "f03c399a0ab0599d5fd0cc8cb0616846",
+   "titre_metadonnee": "Calculus Volume 3"
+  },
+  {
+   "chemin_relatif": "bibliotheque/01_Mathematiques/Analyse_Calculus_MIT_18.01/PDF_-_20_MB_a.pdf",
+   "taille_octets": 240309,
+   "pages": 7,
+   "texte_page1_chars": 181,
+   "hash_md5": "517bc1a86595191ef5d4e9b9f9b32747",
+   "titre_metadonnee": ""
+  },
+  {
+   "chemin_relatif": "bibliotheque/01_Mathematiques/Analyse_Calculus_MIT_18.01/lec14.pdf",
+   "taille_octets": 634448,
+   "pages": 5,
+   "texte_page1_chars": 181,
+   "hash_md5": "d993ec736920dc22dc00d90c47a6301a",
+   "titre_metadonnee": ""
+  },
+  {
+   "chemin_relatif": "bibliotheque/01_Mathematiques/Analyse_Calculus_MIT_18.01/lec15.pdf",
+   "taille_octets": 130496,
+   "pages": 5,
+   "texte_page1_chars": 181,
+   "hash_md5": "e08870a8a382cfd7994feee7040e0456",
+   "titre_metadonnee": ""
+  },
+  {
+   "chemin_relatif": "bibliotheque/01_Mathematiques/Analyse_Calculus_MIT_18.01/lec16.pdf",
+   "taille_octets": 645960,
+   "pages": 5,
+   "texte_page1_chars": 181,
+   "hash_md5": "248c4670b06486329137f34c1b23903d",
+   "titre_metadonnee": ""
+  },
+  {
+   "chemin_relatif": "bibliotheque/01_Mathematiques/Analyse_Calculus_MIT_18.01/lec18.pdf",
+   "taille_octets": 985183,
+   "pages": 6,
+   "texte_page1_chars": 181,
+   "hash_md5": "bf427742d2e20bcba89b83dc131640d1",
+   "titre_metadonnee": ""
+  },
+  {
+   "chemin_relatif": "bibliotheque/01_Mathematiques/Analyse_Calculus_MIT_18.01/lec19.pdf",
+   "taille_octets": 695345,
+   "pages": 5,
+   "texte_page1_chars": 181,
+   "hash_md5": "d9d36f0bfb909980a314e582d45052c3",
+   "titre_metadonnee": ""
+  },
+  {
+   "chemin_relatif": "bibliotheque/01_Mathematiques/Analyse_Calculus_MIT_18.01/lec20.pdf",
+   "taille_octets": 388432,
+   "pages": 5,
+   "texte_page1_chars": 181,
+   "hash_md5": "c579b3c2f92c0a19e2b056aefec5ccaa",
+   "titre_metadonnee": ""
+  },
+  {
+   "chemin_relatif": "bibliotheque/01_Mathematiques/Analyse_Calculus_MIT_18.01/lec25.pdf",
+   "taille_octets": 607859,
+   "pages": 4,
+   "texte_page1_chars": 181,
+   "hash_md5": "35e351a1728df552d5f25701b32cc92f",
+   "titre_metadonnee": ""
+  },
+  {
+   "chemin_relatif": "bibliotheque/01_Mathematiques/Analyse_Calculus_MIT_18.01/lec26.pdf",
+   "taille_octets": 517179,
+   "pages": 6,
+   "texte_page1_chars": 181,
+   "hash_md5": "bbd86e7f9536d57559854249e2058d89",
+   "titre_metadonnee": ""
+  },
+  {
+   "chemin_relatif": "bibliotheque/01_Mathematiques/Analyse_Calculus_MIT_18.01/lec28.pdf",
+   "taille_octets": 874671,
+   "pages": 6,
+   "texte_page1_chars": 181,
+   "hash_md5": "b39e8195630ceb7bee9acad188fa5a87",
+   "titre_metadonnee": ""
+  },
+  {
+   "chemin_relatif": "bibliotheque/01_Mathematiques/Analyse_Calculus_MIT_18.01/lec29.pdf",
+   "taille_octets": 149696,
+   "pages": 4,
+   "texte_page1_chars": 181,
+   "hash_md5": "e54b8e8a803c44d264a0dc91ba964b7a",
+   "titre_metadonnee": ""
+  },
+  {
+   "chemin_relatif": "bibliotheque/01_Mathematiques/Analyse_Calculus_MIT_18.01/lec3.pdf",
+   "taille_octets": 519779,
+   "pages": 5,
+   "texte_page1_chars": 181,
+   "hash_md5": "cb58a51e7f78c7b7671faaf0854f471f",
+   "titre_metadonnee": null
+  },
+  {
+   "chemin_relatif": "bibliotheque/01_Mathematiques/Analyse_Calculus_MIT_18.01/lec31.pdf",
+   "taille_octets": 980981,
+   "pages": 5,
+   "texte_page1_chars": 181,
+   "hash_md5": "ee1b5ebbaf5503b5044d8a1a2806a999",
+   "titre_metadonnee": ""
+  },
+  {
+   "chemin_relatif": "bibliotheque/01_Mathematiques/Analyse_Calculus_MIT_18.01/lec34.pdf",
+   "taille_octets": 221757,
+   "pages": 5,
+   "texte_page1_chars": 181,
+   "hash_md5": "d9b10f5497fc26173c1952b56e604d25",
+   "titre_metadonnee": ""
+  },
+  {
+   "chemin_relatif": "bibliotheque/01_Mathematiques/Analyse_Calculus_MIT_18.01/lec35.pdf",
+   "taille_octets": 863826,
+   "pages": 7,
+   "texte_page1_chars": 181,
+   "hash_md5": "0eb01b77bb8ab921a56f2847fb95615b",
+   "titre_metadonnee": ""
+  },
+  {
+   "chemin_relatif": "bibliotheque/01_Mathematiques/Analyse_Calculus_MIT_18.01/lec4.pdf",
+   "taille_octets": 308895,
+   "pages": 4,
+   "texte_page1_chars": 181,
+   "hash_md5": "cca7716c07b5b6adb54b10d6a2f2f9bf",
+   "titre_metadonnee": ""
+  },
+  {
+   "chemin_relatif": "bibliotheque/01_Mathematiques/Analyse_Calculus_MIT_18.01/lec5.pdf",
+   "taille_octets": 481797,
+   "pages": 5,
+   "texte_page1_chars": 181,
+   "hash_md5": "b649222a380d2b613a622528e636d382",
+   "titre_metadonnee": ""
+  },
+  {
+   "chemin_relatif": "bibliotheque/01_Mathematiques/Analyse_Calculus_MIT_18.01/lec7.pdf",
+   "taille_octets": 113363,
+   "pages": 5,
+   "texte_page1_chars": 181,
+   "hash_md5": "da8d53c6b9e1e3d7dbbea422e7c76ce7",
+   "titre_metadonnee": ""
+  },
+  {
+   "chemin_relatif": "bibliotheque/01_Mathematiques/Analyse_Calculus_MIT_18.01/lec9.pdf",
+   "taille_octets": 880629,
+   "pages": 7,
+   "texte_page1_chars": 181,
+   "hash_md5": "a78104d9ffd5bd2fbd9190457a4d4f3e",
+   "titre_metadonnee": ""
+  },
+  {
+   "chemin_relatif": "bibliotheque/01_Mathematiques/Analyse_Calculus_MIT_18.01/mit1801f06lec06v3pdf.pdf",
+   "taille_octets": 667774,
+   "pages": 8,
+   "texte_page1_chars": 181,
+   "hash_md5": "635e7a8ef71d15560ad974206685fea9",
+   "titre_metadonnee": ""
+  },
+  {
+   "chemin_relatif": "bibliotheque/01_Mathematiques/Analyse_Vectorielle_MIT_18.02/Week_10_summary_a.pdf",
+   "taille_octets": 202651,
+   "pages": 4,
+   "texte_page1_chars": 188,
+   "hash_md5": "06aaf78a9d6183220512df40942c994d",
+   "titre_metadonnee": null
+  },
+  {
+   "chemin_relatif": "bibliotheque/01_Mathematiques/Analyse_Vectorielle_MIT_18.02/Week_11_summary_a.pdf",
+   "taille_octets": 222636,
+   "pages": 5,
+   "texte_page1_chars": 188,
+   "hash_md5": "a3bd660898459d57e77772eabdceb1aa",
+   "titre_metadonnee": null
+  },
+  {
+   "chemin_relatif": "bibliotheque/01_Mathematiques/Analyse_Vectorielle_MIT_18.02/Week_12_summary_a.pdf",
+   "taille_octets": 155466,
+   "pages": 2,
+   "texte_page1_chars": 188,
+   "hash_md5": "ecf44e3c488345dbc8f3e439808ba304",
+   "titre_metadonnee": null
+  },
+  {
+   "chemin_relatif": "bibliotheque/01_Mathematiques/Analyse_Vectorielle_MIT_18.02/Week_1_summary_a.pdf",
+   "taille_octets": 185966,
+   "pages": 3,
+   "texte_page1_chars": 188,
+   "hash_md5": "0a022dd14b231524d2fd9d4becbd48c9",
+   "titre_metadonnee": null
+  },
+  {
+   "chemin_relatif": "bibliotheque/01_Mathematiques/Analyse_Vectorielle_MIT_18.02/Week_2_summary_a.pdf",
+   "taille_octets": 201661,
+   "pages": 5,
+   "texte_page1_chars": 188,
+   "hash_md5": "efa49c44087d941b9787b3512a118934",
+   "titre_metadonnee": null
+  },
+  {
+   "chemin_relatif": "bibliotheque/01_Mathematiques/Analyse_Vectorielle_MIT_18.02/Week_3_summary_a.pdf",
+   "taille_octets": 159734,
+   "pages": 3,
+   "texte_page1_chars": 188,
+   "hash_md5": "319b371e8ce562e09a4ed8a94c79f093",
+   "titre_metadonnee": null
+  },
+  {
+   "chemin_relatif": "bibliotheque/01_Mathematiques/Analyse_Vectorielle_MIT_18.02/Week_4_summary_a.pdf",
+   "taille_octets": 184704,
+   "pages": 4,
+   "texte_page1_chars": 188,
+   "hash_md5": "b8114359eb9fc0dcaa460cfda3c3aff1",
+   "titre_metadonnee": null
+  },
+  {
+   "chemin_relatif": "bibliotheque/01_Mathematiques/Analyse_Vectorielle_MIT_18.02/Week_5_summary_a.pdf",
+   "taille_octets": 188116,
+   "pages": 4,
+   "texte_page1_chars": 188,
+   "hash_md5": "0f99957d2e4b840e706aad8bb6313e52",
+   "titre_metadonnee": null
+  },
+  {
+   "chemin_relatif": "bibliotheque/01_Mathematiques/Analyse_Vectorielle_MIT_18.02/Week_6_summary_a.pdf",
+   "taille_octets": 168175,
+   "pages": 3,
+   "texte_page1_chars": 188,
+   "hash_md5": "763c9541f80717142264ad60e90275ed",
+   "titre_metadonnee": null
+  },
+  {
+   "chemin_relatif": "bibliotheque/01_Mathematiques/Analyse_Vectorielle_MIT_18.02/Week_7_summary_a.pdf",
+   "taille_octets": 192855,
+   "pages": 4,
+   "texte_page1_chars": 188,
+   "hash_md5": "53dcca8ee4eb0d7e7267f3f0b904795a",
+   "titre_metadonnee": null
+  },
+  {
+   "chemin_relatif": "bibliotheque/01_Mathematiques/Analyse_Vectorielle_MIT_18.02/Week_8_summary_a.pdf",
+   "taille_octets": 222048,
+   "pages": 5,
+   "texte_page1_chars": 188,
+   "hash_md5": "752756c1f4935265edd0ee6c07335f52",
+   "titre_metadonnee": null
+  },
+  {
+   "chemin_relatif": "bibliotheque/01_Mathematiques/Analyse_Vectorielle_MIT_18.02/Week_9_summary_a.pdf",
+   "taille_octets": 214804,
+   "pages": 5,
+   "texte_page1_chars": 188,
+   "hash_md5": "1a2b89e0df9ea85172c9321718499189",
+   "titre_metadonnee": null
+  },
+  {
+   "chemin_relatif": "bibliotheque/01_Mathematiques/Equations_Differentielles/Cours_déquations_différentielles_Univ_Angers.pdf",
+   "taille_octets": 374468,
+   "pages": 47,
+   "texte_page1_chars": 100,
+   "hash_md5": "37fcb6c33b0d27ea60f82eca6463ffcd",
+   "titre_metadonnee": ""
+  },
+  {
+   "chemin_relatif": "bibliotheque/01_Mathematiques/Equations_Differentielles/Équations_différentielles_ordinaires_et_partielles_Lyon_1.pdf",
+   "taille_octets": 663034,
+   "pages": 49,
+   "texte_page1_chars": 255,
+   "hash_md5": "90350365b917b98f8c9285fddd89f7e3",
+   "titre_metadonnee": null
+  },
+  {
+   "chemin_relatif": "bibliotheque/01_Mathematiques/Equations_Differentielles_MIT_18.03/Autonomous_equations_the_phase_line_stability_a.pdf",
+   "taille_octets": 33256,
+   "pages": 5,
+   "texte_page1_chars": 1745,
+   "hash_md5": "0707b721395c4cd8e31a296c95446ecd",
+   "titre_metadonnee": "18.03 Differential Equations, Lecture Note 8"
+  },
+  {
+   "chemin_relatif": "bibliotheque/01_Mathematiques/Equations_Differentielles_MIT_18.03/Complex_exponentials_sinusoidal_functions_a.pdf",
+   "taille_octets": 31314,
+   "pages": 5,
+   "texte_page1_chars": 1829,
+   "hash_md5": "cbc9d84c0000c13ab9c65ae71a8a8fe7",
+   "titre_metadonnee": "18.03 Differential Equations, Lecture Note 6"
+  },
+  {
+   "chemin_relatif": "bibliotheque/01_Mathematiques/Equations_Differentielles_MIT_18.03/Complex_gain_dashpot_drive_a.pdf",
+   "taille_octets": 34706,
+   "pages": 6,
+   "texte_page1_chars": 1828,
+   "hash_md5": "0dda4cf277b98fcb4b980c492f75d020",
+   "titre_metadonnee": "18.03 Differential Equations, Lecture Note 14"
+  },
+  {
+   "chemin_relatif": "bibliotheque/01_Mathematiques/Equations_Differentielles_MIT_18.03/Complex_numbers_roots_of_unity_a.pdf",
+   "taille_octets": 31454,
+   "pages": 5,
+   "texte_page1_chars": 1737,
+   "hash_md5": "014869b10f2125a2109b62c7351b38e2",
+   "titre_metadonnee": "18.03 Differential Equations, Lecture Note 5"
+  },
+  {
+   "chemin_relatif": "bibliotheque/01_Mathematiques/Equations_Differentielles_MIT_18.03/Direction_fields_existence_and_uniqueness_of_solutions_a.pdf",
+   "taille_octets": 40116,
+   "pages": 7,
+   "texte_page1_chars": 2094,
+   "hash_md5": "0b9d8103f0d6910a1ef47ae80e2b10f6",
+   "titre_metadonnee": "18.03 Differential Equations, Lecture Note 1"
+  },
+  {
+   "chemin_relatif": "bibliotheque/01_Mathematiques/Equations_Differentielles_MIT_18.03/Exponential_response_formula_spring_drive_a.pdf",
+   "taille_octets": 35001,
+   "pages": 6,
+   "texte_page1_chars": 1777,
+   "hash_md5": "ac2253e1f56a5b133b257e1943e608a8",
+   "titre_metadonnee": "18.03 Differential Equations, Lecture Note 13"
+  },
+  {
+   "chemin_relatif": "bibliotheque/01_Mathematiques/Equations_Differentielles_MIT_18.03/Frequency_response_a.pdf",
+   "taille_octets": 39252,
+   "pages": 7,
+   "texte_page1_chars": 1782,
+   "hash_md5": "fa819a092a1ca861817f43f8f26a1c04",
+   "titre_metadonnee": "18.03 Differential Equations, Lecture Note 16"
+  },
+  {
+   "chemin_relatif": "bibliotheque/01_Mathematiques/Equations_Differentielles_MIT_18.03/Good_vibrations_damping_conditions_a.pdf",
+   "taille_octets": 34508,
+   "pages": 6,
+   "texte_page1_chars": 1958,
+   "hash_md5": "0982c33940c0e27314fa7123d3686284",
+   "titre_metadonnee": "18.03 Differential Equations, Lecture Note 12"
+  },
+  {
+   "chemin_relatif": "bibliotheque/01_Mathematiques/Equations_Differentielles_MIT_18.03/LTI_systems_superposition_RLC_circuits_a.pdf",
+   "taille_octets": 36180,
+   "pages": 6,
+   "texte_page1_chars": 1775,
+   "hash_md5": "f15035716a8a480beb87da05c3a3ad47",
+   "titre_metadonnee": "18.03 Differential Equations, Lecture Note 17"
+  },
+  {
+   "chemin_relatif": "bibliotheque/01_Mathematiques/Equations_Differentielles_MIT_18.03/Linear_equations_models_a.pdf",
+   "taille_octets": 40919,
+   "pages": 7,
+   "texte_page1_chars": 2137,
+   "hash_md5": "1ed24b3c26c498ddda2663b354bbef90",
+   "titre_metadonnee": "18.03 Differential Equations, Lecture Note 3"
+  },
+  {
+   "chemin_relatif": "bibliotheque/01_Mathematiques/Equations_Differentielles_MIT_18.03/Linear_system_response_to_exponential_and_sinusoidal_input_gain_phase_lag_a.pdf",
+   "taille_octets": 33335,
+   "pages": 5,
+   "texte_page1_chars": 1815,
+   "hash_md5": "3bdf5ad42371239904a2d4ea8f3922f3",
+   "titre_metadonnee": "18.03 Differential Equations, Lecture Note 7"
+  },
+  {
+   "chemin_relatif": "bibliotheque/01_Mathematiques/Equations_Differentielles_MIT_18.03/Linear_vs_nonlinear_a.pdf",
+   "taille_octets": 35933,
+   "pages": 5,
+   "texte_page1_chars": 1930,
+   "hash_md5": "a812074b3286a96ac7cb58cc97ca0e8e",
+   "titre_metadonnee": "18.03 Differential Equations, Lecture Note 9"
+  },
+  {
+   "chemin_relatif": "bibliotheque/01_Mathematiques/Equations_Differentielles_MIT_18.03/Modes_and_the_characteristic_polynomial_a.pdf",
+   "taille_octets": 40226,
+   "pages": 7,
+   "texte_page1_chars": 1761,
+   "hash_md5": "cb3d1bd407fdc82ceada58b3029dd116",
+   "titre_metadonnee": "18.03 Differential Equations, Lecture Note 11"
+  },
+  {
+   "chemin_relatif": "bibliotheque/01_Mathematiques/Equations_Differentielles_MIT_18.03/Numerical_methods_a.pdf",
+   "taille_octets": 37996,
+   "pages": 6,
+   "texte_page1_chars": 1765,
+   "hash_md5": "7cb87410ced2c8cac012d9a9c69ffdc8",
+   "titre_metadonnee": "18.03 Differential Equations, Lecture Note 2"
+  },
+  {
+   "chemin_relatif": "bibliotheque/01_Mathematiques/Equations_Differentielles_MIT_18.03/Operators_undetermined_coefficients_resonance_a.pdf",
+   "taille_octets": 36772,
+   "pages": 6,
+   "texte_page1_chars": 1346,
+   "hash_md5": "9cf19481a893ea955f75574669823247",
+   "titre_metadonnee": "18.03 Differential Equations, Lecture Note 15"
+  },
+  {
+   "chemin_relatif": "bibliotheque/01_Mathematiques/Equations_Differentielles_MIT_18.03/Solution_of_linear_equations_integrating_factors_a.pdf",
+   "taille_octets": 37707,
+   "pages": 6,
+   "texte_page1_chars": 1950,
+   "hash_md5": "9afb87edb23aa879475f82fc5d0d38a6",
+   "titre_metadonnee": "18.03 Differential Equations, Lecture Note 4"
+  },
+  {
+   "chemin_relatif": "bibliotheque/01_Mathematiques/Probabilites_Statistiques/Introductory_Statistics_2e.pdf",
+   "taille_octets": 23503369,
+   "pages": 847,
+   "texte_page1_chars": 0,
+   "hash_md5": "e5173a373e044e4e57bf353ba57e936f",
+   "titre_metadonnee": "Introductory Statistics 2e"
+  },
+  {
+   "chemin_relatif": "bibliotheque/02_Statique_Mecanique_RDM/Mecanique_Structures_MIT_16.20/III_ndash_Review_of_Basic_Torsion_Theory_PDF_Handouts_for_Unit_13_Summary_of_Section_IV_nd.pdf",
+   "taille_octets": 83566,
+   "pages": 2,
+   "texte_page1_chars": 639,
+   "hash_md5": "a07c871cd84e4e5b2644c40c27d3b989",
+   "titre_metadonnee": "HO--4b"
+  },
+  {
+   "chemin_relatif": "bibliotheque/02_Statique_Mecanique_RDM/Mecanique_Structures_MIT_16.20/PDF_Handouts_for_Unit_10_Summary_of_Section_III_ndash_Review_of_Basic_Torsion_Theory_PDF_H.pdf",
+   "taille_octets": 52282,
+   "pages": 2,
+   "texte_page1_chars": 284,
+   "hash_md5": "92cd5698673f99b3027a46f7f9a2fdd7",
+   "titre_metadonnee": "HO--4a"
+  },
+  {
+   "chemin_relatif": "bibliotheque/02_Statique_Mecanique_RDM/Mecanique_Structures_MIT_16.20/be_posted_on_the_day_that_the_handout_is_distributed_in_class_Handouts_will_be_listed_here.pdf",
+   "taille_octets": 37030,
+   "pages": 2,
+   "texte_page1_chars": 567,
+   "hash_md5": "042285ceea3ed5f4ef65404edabf432c",
+   "titre_metadonnee": "Microsoft Word - HO-1"
+  },
+  {
+   "chemin_relatif": "bibliotheque/02_Statique_Mecanique_RDM/Mecanique_Structures_MIT_16.20/cesho1PDF_Handouts_for_Unit_3_Summary_of_Section_II_ndash_Review_of_General_Elasticity_PDF.pdf",
+   "taille_octets": 393188,
+   "pages": 9,
+   "texte_page1_chars": 453,
+   "hash_md5": "b03a7bc8b1c9ffcfbee332278b3cc103",
+   "titre_metadonnee": "HO--4"
+  },
+  {
+   "chemin_relatif": "bibliotheque/02_Statique_Mecanique_RDM/Mecanique_Structures_MIT_16.20/e_Administrative_Assistant_of_the_course_for_one_week_after_the_date_of_the_handout_Only_s.pdf",
+   "taille_octets": 429679,
+   "pages": 12,
+   "texte_page1_chars": 628,
+   "hash_md5": "6c2283767f828d0ea86a3ee9e02dc69c",
+   "titre_metadonnee": "HO--2"
+  },
+  {
+   "chemin_relatif": "bibliotheque/02_Statique_Mecanique_RDM/Mecanique_Structures_MIT_16.20/h3_Summary_of_Section_IV_ndash_General_Beam_Theory_PDF_Summary_of_Section_IV_ndash_Common_.pdf",
+   "taille_octets": 2300750,
+   "pages": 14,
+   "texte_page1_chars": 0,
+   "hash_md5": "c71c3843815dfd4610fc5f8a36f27821",
+   "titre_metadonnee": "Microsoft Word - HO--4c"
+  },
+  {
+   "chemin_relatif": "bibliotheque/02_Statique_Mecanique_RDM/Mecanique_Structures_MIT_16.20/of_the_student_Handouts_for_Unit_1_Topics_Covered_Materials_amp_Structures_Section_of_Unif.pdf",
+   "taille_octets": 163349,
+   "pages": 3,
+   "texte_page1_chars": 586,
+   "hash_md5": "ca4d5da51685ef22541a699974995630",
+   "titre_metadonnee": "HO--3"
+  },
+  {
+   "chemin_relatif": "bibliotheque/02_Statique_Mecanique_RDM/Mecanique_Structures_MIT_16.20/tia_PDF_Handouts_for_Unit_15_Shell_Beam_Theory_PDF_Handouts_for_Unit_15_Single_Cell_Beam_E.pdf",
+   "taille_octets": 320879,
+   "pages": 8,
+   "texte_page1_chars": 341,
+   "hash_md5": "3a7b4b27e7c2a4e9a3b2f3567ccb52b7",
+   "titre_metadonnee": "HO-5"
+  },
+  {
+   "chemin_relatif": "bibliotheque/02_Statique_Mecanique_RDM/Mecanique_Structures_MIT_2.080J/Lecture_10_Advanced_Column_Buckling.pdf",
+   "taille_octets": 853385,
+   "pages": 16,
+   "texte_page1_chars": 1653,
+   "hash_md5": "4e1bd1087826684340b05c6ba623e76e",
+   "titre_metadonnee": "2.080 Structural Mechanics Lecture 10: Advanced Topic in Column Buckling"
+  },
+  {
+   "chemin_relatif": "bibliotheque/02_Statique_Mecanique_RDM/Mecanique_Structures_MIT_2.080J/Lecture_12_Structural_Plasticity.pdf",
+   "taille_octets": 1696521,
+   "pages": 20,
+   "texte_page1_chars": 2001,
+   "hash_md5": "a51a3f44184286fbd880cf92ea1bce99",
+   "titre_metadonnee": "2.080 Structural Mechanics Fundamental Concepts in Structural Plasticity"
+  },
+  {
+   "chemin_relatif": "bibliotheque/02_Statique_Mecanique_RDM/Mecanique_Structures_MIT_2.080J/Lecture_2_The_Concept_of_Strain.pdf",
+   "taille_octets": 1026177,
+   "pages": 26,
+   "texte_page1_chars": 2785,
+   "hash_md5": "c6934f262dadc90c6763491cbcb85aa5",
+   "titre_metadonnee": "2.080 Structural Mechanics Lecture 2: The Concept of Strain"
+  },
+  {
+   "chemin_relatif": "bibliotheque/02_Statique_Mecanique_RDM/Mecanique_Structures_MIT_2.080J/Lecture_3_Concept_of_Stress_and_Equilibrium.pdf",
+   "taille_octets": 1099089,
+   "pages": 29,
+   "texte_page1_chars": 1826,
+   "hash_md5": "11238aee94dd98b1933ea9d2131c3890",
+   "titre_metadonnee": "2.080 Structural Mechanics Lecture 3: The Concept of Stress, Generalized Stresses and Equilibrium"
+  },
+  {
+   "chemin_relatif": "bibliotheque/02_Statique_Mecanique_RDM/Mecanique_Structures_MIT_2.080J/Lecture_4_Constitutive_Equations_Continuum_Beams_and_Plates.pdf",
+   "taille_octets": 723926,
+   "pages": 19,
+   "texte_page1_chars": 1698,
+   "hash_md5": "2fe89f24daf8a9db54d2f91b5d6394b6",
+   "titre_metadonnee": "2.080 Structural Mechanics Lecture 4: Development of Constitutive Equations of Continuum, Beams and Plates"
+  },
+  {
+   "chemin_relatif": "bibliotheque/02_Statique_Mecanique_RDM/Mecanique_Structures_MIT_2.080J/Lecture_5_Solution_Method_for_Beam_Deflections.pdf",
+   "taille_octets": 552710,
+   "pages": 14,
+   "texte_page1_chars": 1653,
+   "hash_md5": "09cdd23ccc0e0779f3fea0512bb65d19",
+   "titre_metadonnee": "2.080 Structural Mechanics Lecture 5: Solution Method for Beam Deflections"
+  },
+  {
+   "chemin_relatif": "bibliotheque/02_Statique_Mecanique_RDM/Mecanique_Structures_MIT_2.080J/Lecture_8_Energy_Methods_in_Elasticity.pdf",
+   "taille_octets": 661144,
+   "pages": 15,
+   "texte_page1_chars": 1399,
+   "hash_md5": "e0b7abd143aeb6032188f367bfd441f0",
+   "titre_metadonnee": "2.080 Structural Mechanics Energy Methods in Elasticity"
+  },
+  {
+   "chemin_relatif": "bibliotheque/02_Statique_Mecanique_RDM/Mecanique_Structures_MIT_2.080J/Lecture_9_Stability_of_Elastic_Structures.pdf",
+   "taille_octets": 926625,
+   "pages": 22,
+   "texte_page1_chars": 2096,
+   "hash_md5": "d5a51c830a083be114b2e51cdb33983f",
+   "titre_metadonnee": "2.080 Structural Mechanics Stability of Elastic Structures"
+  },
+  {
+   "chemin_relatif": "bibliotheque/02_Statique_Mecanique_RDM/RDM_Cours/Résistance_des_matériaux_Cours_et_exercices_corrigés_USTO.pdf",
+   "taille_octets": 24393371,
+   "pages": 109,
+   "texte_page1_chars": 678,
+   "hash_md5": "c22aec69aad28d97193ae5b3c2db2f6f",
+   "titre_metadonnee": null
+  },
+  {
+   "chemin_relatif": "bibliotheque/02_Statique_Mecanique_RDM/RDM_Cours/Résistance_des_matériaux_Univ_Biskra.pdf",
+   "taille_octets": 6320080,
+   "pages": 259,
+   "texte_page1_chars": 137,
+   "hash_md5": "636d1b513c2f8f6ebf5d1a8011b8e4e5",
+   "titre_metadonnee": "Microsoft Word - rdm juste.doc"
+  },
+  {
+   "chemin_relatif": "bibliotheque/03_Analyse_Structures/Structures_Hyperstatiques/Calcul_des_structures_hyperstatiques_Cours_et_exercices_USTO.pdf",
+   "taille_octets": 3644954,
+   "pages": 91,
+   "texte_page1_chars": 643,
+   "hash_md5": "58744eff08cc069268b5d7493c179394",
+   "titre_metadonnee": null
+  },
+  {
+   "chemin_relatif": "bibliotheque/04_Methode_Elements_Finis/MEF_Cours_FR/Introduction_à_la_méthode_des_Éléments_Finis_CMAP.pdf",
+   "taille_octets": 1340280,
+   "pages": 32,
+   "texte_page1_chars": 2504,
+   "hash_md5": "ab073c15df04db50ca33d8c190289567",
+   "titre_metadonnee": ""
+  },
+  {
+   "chemin_relatif": "bibliotheque/04_Methode_Elements_Finis/MEF_Cours_FR/Méthode_des_éléments_finis_cadre_général_Toulouse.pdf",
+   "taille_octets": 1659046,
+   "pages": 112,
+   "texte_page1_chars": 107,
+   "hash_md5": "b0ea7bebe91882cf67112457ef03961b",
+   "titre_metadonnee": "swp0000.dvi"
+  },
+  {
+   "chemin_relatif": "bibliotheque/04_Methode_Elements_Finis/MEF_Cours_FR/Méthode_des_éléments_finis_élasticité_plane.pdf",
+   "taille_octets": 893661,
+   "pages": 36,
+   "texte_page1_chars": 208,
+   "hash_md5": "3587958ccb41b2cfe2c7a505e9c5e9ed",
+   "titre_metadonnee": ""
+  },
+  {
+   "chemin_relatif": "bibliotheque/04_Methode_Elements_Finis/MEF_MIT_2.092/Lecture_10_Nonlinear_FEA.pdf",
+   "taille_octets": 337132,
+   "pages": 5,
+   "texte_page1_chars": 972,
+   "hash_md5": "b8e4df5cac7480a59c9fbed244d19768",
+   "titre_metadonnee": "Nonlinear Finite Element Analysis of Solids & Structures"
+  },
+  {
+   "chemin_relatif": "bibliotheque/04_Methode_Elements_Finis/MEF_MIT_2.092/Lecture_13_Gauss_Elimination.pdf",
+   "taille_octets": 221683,
+   "pages": 5,
+   "texte_page1_chars": 1073,
+   "hash_md5": "dd344e6aa007e3af204639e0a640bdfb",
+   "titre_metadonnee": "Physical Explanation of Gauss Elimination"
+  },
+  {
+   "chemin_relatif": "bibliotheque/04_Methode_Elements_Finis/MEF_MIT_2.092/Lecture_15_Dynamic_Equilibrium_Equations.pdf",
+   "taille_octets": 194787,
+   "pages": 5,
+   "texte_page1_chars": 864,
+   "hash_md5": "84f74d0257b8c3314654b965598d58b8",
+   "titre_metadonnee": "Solution of Dynamic Equilibrium Equations"
+  },
+  {
+   "chemin_relatif": "bibliotheque/04_Methode_Elements_Finis/MEF_MIT_2.092/Lecture_1_Introduction_to_FEA.pdf",
+   "taille_octets": 7697759,
+   "pages": 86,
+   "texte_page1_chars": 90,
+   "hash_md5": "23f86c0780aef79a15613fe9fb320a9a",
+   "titre_metadonnee": "Why To Study Finite Element Analysis"
+  },
+  {
+   "chemin_relatif": "bibliotheque/04_Methode_Elements_Finis/MEF_MIT_2.092/Lecture_21_Generalized_Eigenvalue_Problem.pdf",
+   "taille_octets": 120911,
+   "pages": 4,
+   "texte_page1_chars": 1802,
+   "hash_md5": "2b91abd9fcbe1e76fa53367b711d4824",
+   "titre_metadonnee": "Solution of the Generalized Eigenvalue Problem"
+  },
+  {
+   "chemin_relatif": "bibliotheque/04_Methode_Elements_Finis/MEF_MIT_2.092/Lecture_2_The_FEA_Process.pdf",
+   "taille_octets": 346475,
+   "pages": 5,
+   "texte_page1_chars": 1055,
+   "hash_md5": "0f59621f060a9870d441788dbfda88fb",
+   "titre_metadonnee": "The Finite Elemen tAnalysis Process"
+  },
+  {
+   "chemin_relatif": "bibliotheque/04_Methode_Elements_Finis/MEF_MIT_2.092/Lecture_4_Principle_of_Virtual_Work.pdf",
+   "taille_octets": 357837,
+   "pages": 6,
+   "texte_page1_chars": 644,
+   "hash_md5": "1b14882931f5d6796edd3ef1dea39141",
+   "titre_metadonnee": "The Principle of Virtual Work"
+  },
+  {
+   "chemin_relatif": "bibliotheque/04_Methode_Elements_Finis/MEF_MIT_2.092/Lecture_5_Finite_Element_Formulation.pdf",
+   "taille_octets": 174299,
+   "pages": 4,
+   "texte_page1_chars": 955,
+   "hash_md5": "070e2d780c71efcd7ed30aba293a0865",
+   "titre_metadonnee": "The Finite Element Formulation"
+  },
+  {
+   "chemin_relatif": "bibliotheque/04_Methode_Elements_Finis/MEF_MIT_2.092/Lecture_6_FE_Solution_Process.pdf",
+   "taille_octets": 243347,
+   "pages": 5,
+   "texte_page1_chars": 648,
+   "hash_md5": "f739ff7fd398558a36a72eaf35b591a5",
+   "titre_metadonnee": "Finite Element Solution Process"
+  },
+  {
+   "chemin_relatif": "bibliotheque/05_Methodes_Numeriques/Analyse_Numerique/Analyse_numérique_Cours_et_exercices_Bechar.pdf",
+   "taille_octets": 697775,
+   "pages": 162,
+   "texte_page1_chars": 313,
+   "hash_md5": "b15e93db56457d8e9891e3afed8a61e0",
+   "titre_metadonnee": null
+  },
+  {
+   "chemin_relatif": "bibliotheque/05_Methodes_Numeriques/Analyse_Numerique/Analyse_numérique_Univ_Lyon_1.pdf",
+   "taille_octets": 4723819,
+   "pages": 48,
+   "texte_page1_chars": 249,
+   "hash_md5": "1d6a73a0a560a4c89dfa799dd4ed3d99",
+   "titre_metadonnee": null
+  },
+  {
+   "chemin_relatif": "bibliotheque/06_Genie_Civil_Materiaux/Beton_Arme/Cours_de_béton_armé_USTO.pdf",
+   "taille_octets": 5968935,
+   "pages": 74,
+   "texte_page1_chars": 535,
+   "hash_md5": "4c32f6864a26489e98847cfb70b66eea",
+   "titre_metadonnee": ""
+  },
+  {
+   "chemin_relatif": "bibliotheque/06_Genie_Civil_Materiaux/Construction_Metallique/Construction_métallique_Tome_1_Généralités_Univ_Pau.pdf",
+   "taille_octets": 27245088,
+   "pages": 143,
+   "texte_page1_chars": 152,
+   "hash_md5": "8166869fb98554f5bccd4c7656f23cae",
+   "titre_metadonnee": null
+  },
+  {
+   "chemin_relatif": "bibliotheque/06_Genie_Civil_Materiaux/Construction_Metallique/Cours_de_charpente_métallique_Univ_Béjaïa.pdf",
+   "taille_octets": 8700603,
+   "pages": 117,
+   "texte_page1_chars": 154,
+   "hash_md5": "521708731181f18266ef91182fba5ddd",
+   "titre_metadonnee": null
+  },
+  {
+   "chemin_relatif": "bibliotheque/06_Genie_Civil_Materiaux/Geotechnique_Mecanique_Sols/Mécanique_des_sols_2e_année_Univ_Constantine.pdf",
+   "taille_octets": 7760045,
+   "pages": 115,
+   "texte_page1_chars": 58,
+   "hash_md5": "47e249e12667ed9265cc4dc786826e27",
+   "titre_metadonnee": ""
+  },
+  {
+   "chemin_relatif": "bibliotheque/08_Dynamique_Physique/Dynamique_Structures/Dynamique_des_solides_et_des_structures_EMSE.pdf",
+   "taille_octets": 2400519,
+   "pages": 195,
+   "texte_page1_chars": 334,
+   "hash_md5": "7227bc95fea1c58f123a0cb7d7e2ef2a",
+   "titre_metadonnee": ""
+  },
+  {
+   "chemin_relatif": "bibliotheque/08_Dynamique_Physique/Dynamique_Structures/Dynamique_des_structures_1_Cours_et_exercices_corrigés.pdf",
+   "taille_octets": 2829860,
+   "pages": 65,
+   "texte_page1_chars": 604,
+   "hash_md5": "91bd1c48110276c0d6a35ed5cd041150",
+   "titre_metadonnee": null
+  },
+  {
+   "chemin_relatif": "bibliotheque/08_Dynamique_Physique/Dynamique_Structures/Dynamique_des_structures_notes_Univ_Batna_2.pdf",
+   "taille_octets": 2115422,
+   "pages": 53,
+   "texte_page1_chars": 184,
+   "hash_md5": "6eafbfd496f68e549e7503432a203b21",
+   "titre_metadonnee": null
+  },
+  {
+   "chemin_relatif": "bibliotheque/08_Dynamique_Physique/Mecanique_Fluides/Cours_de_mécanique_des_fluides_EPFL.pdf",
+   "taille_octets": 58516845,
+   "pages": 292,
+   "texte_page1_chars": 92,
+   "hash_md5": "938fd64650aa2bd84d559c2bb339d352",
+   "titre_metadonnee": " "
+  },
+  {
+   "chemin_relatif": "bibliotheque/08_Dynamique_Physique/Mecanique_Fluides/Cours_de_mécanique_des_fluides_femto-physiquefr.pdf",
+   "taille_octets": 8660318,
+   "pages": 97,
+   "texte_page1_chars": 98,
+   "hash_md5": "ab419ce0b60b913ab68dbe73dc2e315b",
+   "titre_metadonnee": "Cours de mécanique des fluides – femto-physique.fr"
+  },
+  {
+   "chemin_relatif": "bibliotheque/08_Dynamique_Physique/Mecanique_Fluides/Mécanique_des_fluides_Cours_et_exercices_corrigés_Batna_2.pdf",
+   "taille_octets": 2073268,
+   "pages": 140,
+   "texte_page1_chars": 196,
+   "hash_md5": "05551848b575fbf31987b59536e5e290",
+   "titre_metadonnee": "MECANIQUE DES FLUIDES. Cours et exercices corrigés"
+  },
+  {
+   "chemin_relatif": "bibliotheque/08_Dynamique_Physique/Mecanique_Fluides/Mécanique_des_fluides_I_Cours_et_applications_USTO.pdf",
+   "taille_octets": 1403147,
+   "pages": 44,
+   "texte_page1_chars": 569,
+   "hash_md5": "bcae540f8056ccd80bb3e871e999c505",
+   "titre_metadonnee": null
+  },
+  {
+   "chemin_relatif": "bibliotheque/08_Dynamique_Physique/Mecanique_Fluides/Mécanique_des_fluides_Théorie_et_applications_Mostaganem.pdf",
+   "taille_octets": 1574330,
+   "pages": 66,
+   "texte_page1_chars": 597,
+   "hash_md5": "51b3eea22f84cb754e8bc09383ac95ec",
+   "titre_metadonnee": ""
+  },
+  {
+   "chemin_relatif": "bibliotheque/08_Dynamique_Physique/Physique_Generale/University_Physics_Volume_1.pdf",
+   "taille_octets": 18516944,
+   "pages": 998,
+   "texte_page1_chars": 0,
+   "hash_md5": "267632916641d9d3be0a960bc65f50db",
+   "titre_metadonnee": "University Physics Volume 1"
+  },
+  {
+   "chemin_relatif": "bibliotheque/08_Dynamique_Physique/Physique_Generale/University_Physics_Volume_2.pdf",
+   "taille_octets": 15031452,
+   "pages": 820,
+   "texte_page1_chars": 0,
+   "hash_md5": "a4175dc1c7dc6aa1bb981143828edbe3",
+   "titre_metadonnee": "University Physics Volume 2"
+  },
+  {
+   "chemin_relatif": "bibliotheque/08_Dynamique_Physique/Physique_Generale/University_Physics_Volume_3.pdf",
+   "taille_octets": 12361696,
+   "pages": 618,
+   "texte_page1_chars": 0,
+   "hash_md5": "983d9d9c91ec46bae37cd857e1bb27aa",
+   "titre_metadonnee": "University Physics Volume 3"
+  },
+  {
+   "chemin_relatif": "bibliotheque/08_Dynamique_Physique/Transferts_Thermiques/Transfert_de_chaleur_Univ_Biskra.pdf",
+   "taille_octets": 4650852,
+   "pages": 112,
+   "texte_page1_chars": 84,
+   "hash_md5": "21f6add7b015c584677a5268cac40d6d",
+   "titre_metadonnee": "MECANIQUE APPLIQUE PARTIE 2_0001"
+  },
+  {
+   "chemin_relatif": "bibliotheque/08_Dynamique_Physique/Transferts_Thermiques/Transferts_thermiques_Cours_en_ligne_USTO.pdf",
+   "taille_octets": 18611642,
+   "pages": 168,
+   "texte_page1_chars": 646,
+   "hash_md5": "2ed987aac18ccb08f1ec5caea9f434e0",
+   "titre_metadonnee": null
+  },
+  {
+   "chemin_relatif": "bibliotheque/08_Dynamique_Physique/Vibrations_Mecaniques/Vibrations_Oscillateurs_harmoniques_Univ_Le_Mans.pdf",
+   "taille_octets": 3834190,
+   "pages": 29,
+   "texte_page1_chars": 591,
+   "hash_md5": "4206c4dfc68acd5c598adc8c72443c8b",
+   "titre_metadonnee": "Microsoft Word - 1CHAP6.DOC"
+  },
+  {
+   "chemin_relatif": "bibliotheque/12_TD_Exercices_Corriges/Exams_MIT_2.092/Exams_This_page_contains_both_exams_and_their_solutions_Exam_1_PDF_Solutions_a.pdf",
+   "taille_octets": 86681,
+   "pages": 5,
+   "texte_page1_chars": 576,
+   "hash_md5": "a2c40192414ef35169e98b7f94e167bc",
+   "titre_metadonnee": "Quiz #1 Solutions"
+  },
+  {
+   "chemin_relatif": "bibliotheque/12_TD_Exercices_Corriges/Exams_MIT_2.092/b2816524_aria-labelledbynav-buttondesktope4e511ae-242d-73be-e289-5d97b2816524_Exams_This_p.pdf",
+   "taille_octets": 79799,
+   "pages": 3,
+   "texte_page1_chars": 678,
+   "hash_md5": "51c564435a6c11a474513992a482cee3",
+   "titre_metadonnee": "Quiz #1"
+  },
+  {
+   "chemin_relatif": "bibliotheque/12_TD_Exercices_Corriges/Exams_MIT_2.092/card_Exams_This_page_contains_both_exams_and_their_solutions_Exam_1_PDF_Solutions_PDF_Exam.pdf",
+   "taille_octets": 73203,
+   "pages": 4,
+   "texte_page1_chars": 400,
+   "hash_md5": "3917f59302dd2fc285ad4039dc4392d5",
+   "titre_metadonnee": "Quiz #2"
+  },
+  {
+   "chemin_relatif": "bibliotheque/12_TD_Exercices_Corriges/Exams_MIT_2.092/n_Exams_This_page_contains_both_exams_and_their_solutions_Exam_1_PDF_Solutions_PDF_Exam_2_.pdf",
+   "taille_octets": 88901,
+   "pages": 4,
+   "texte_page1_chars": 669,
+   "hash_md5": "1afec3fc04ec0fae0ac487555e7bf4d0",
+   "titre_metadonnee": "Quiz #2 Solutions"
+  },
+  {
+   "chemin_relatif": "bibliotheque/12_TD_Exercices_Corriges/Problem_Sets_MIT_16.07/mit1607f09hw01.pdf",
+   "taille_octets": 139390,
+   "pages": 5,
+   "texte_page1_chars": 303,
+   "hash_md5": "dd288eba8b7877a5258c8de1a59b4635",
+   "titre_metadonnee": "16.07 Homework 1"
+  },
+  {
+   "chemin_relatif": "bibliotheque/12_TD_Exercices_Corriges/Problem_Sets_MIT_16.07/mit1607f09hw02.pdf",
+   "taille_octets": 539940,
+   "pages": 7,
+   "texte_page1_chars": 315,
+   "hash_md5": "2e35206367f7117dcf5b8a0287942a1f",
+   "titre_metadonnee": "16.07 Homework 2"
+  },
+  {
+   "chemin_relatif": "bibliotheque/12_TD_Exercices_Corriges/Problem_Sets_MIT_16.07/mit1607f09hw03.pdf",
+   "taille_octets": 221863,
+   "pages": 7,
+   "texte_page1_chars": 326,
+   "hash_md5": "1424b11587a2d47b269f2bc5055bb44f",
+   "titre_metadonnee": "16.07 Homework 3"
+  },
+  {
+   "chemin_relatif": "bibliotheque/12_TD_Exercices_Corriges/Problem_Sets_MIT_16.07/mit1607f09hw04.pdf",
+   "taille_octets": 227356,
+   "pages": 7,
+   "texte_page1_chars": 324,
+   "hash_md5": "7e0372e3ffdc7514c42d7f34f3d93218",
+   "titre_metadonnee": "16.07 Homework 4"
+  },
+  {
+   "chemin_relatif": "bibliotheque/12_TD_Exercices_Corriges/Problem_Sets_MIT_16.07/mit1607f09hw05.pdf",
+   "taille_octets": 142881,
+   "pages": 5,
+   "texte_page1_chars": 312,
+   "hash_md5": "2ade87251aae3c4237fba2557da87009",
+   "titre_metadonnee": "16.07 Homework 5"
+  },
+  {
+   "chemin_relatif": "bibliotheque/12_TD_Exercices_Corriges/Problem_Sets_MIT_16.07/mit1607f09hw06.pdf",
+   "taille_octets": 259754,
+   "pages": 6,
+   "texte_page1_chars": 324,
+   "hash_md5": "ee9d39a412048f65340d4a23e1de7b32",
+   "titre_metadonnee": "16.07 Homework 6"
+  },
+  {
+   "chemin_relatif": "bibliotheque/12_TD_Exercices_Corriges/Problem_Sets_MIT_16.07/mit1607f09hw07.pdf",
+   "taille_octets": 279848,
+   "pages": 6,
+   "texte_page1_chars": 324,
+   "hash_md5": "75dff0f35bcc0fbe5ce1f96db0121832",
+   "titre_metadonnee": "16.07 Homework 7"
+  },
+  {
+   "chemin_relatif": "bibliotheque/12_TD_Exercices_Corriges/Problem_Sets_MIT_16.07/mit1607f09hw08.pdf",
+   "taille_octets": 261521,
+   "pages": 9,
+   "texte_page1_chars": 324,
+   "hash_md5": "75914116d0e5f5b1ab1b3737c1f649d2",
+   "titre_metadonnee": "16.07 Homework 8"
+  },
+  {
+   "chemin_relatif": "bibliotheque/12_TD_Exercices_Corriges/Problem_Sets_MIT_16.07/mit1607f09hw09.pdf",
+   "taille_octets": 323849,
+   "pages": 6,
+   "texte_page1_chars": 313,
+   "hash_md5": "a711d164ea2a8256b688c62277f5ca9a",
+   "titre_metadonnee": "16.07 Homework 9"
+  },
+  {
+   "chemin_relatif": "bibliotheque/12_TD_Exercices_Corriges/Problem_Sets_MIT_16.07/mit1607f09hw10.pdf",
+   "taille_octets": 256168,
+   "pages": 6,
+   "texte_page1_chars": 324,
+   "hash_md5": "ffc99193636f659dc81d7fdc56089306",
+   "titre_metadonnee": "16.07 Homework 10"
+  },
+  {
+   "chemin_relatif": "bibliotheque/12_TD_Exercices_Corriges/Problem_Sets_MIT_16.07/mit1607f09hw11.pdf",
+   "taille_octets": 313482,
+   "pages": 8,
+   "texte_page1_chars": 325,
+   "hash_md5": "d111d6a393ad73799e2e7b85668e4fb2",
+   "titre_metadonnee": "16.07 Homework 11"
+  },
+  {
+   "chemin_relatif": "bibliotheque/12_TD_Exercices_Corriges/Problem_Sets_MIT_16.07/mit1607f09hw12.pdf",
+   "taille_octets": 280118,
+   "pages": 6,
+   "texte_page1_chars": 303,
+   "hash_md5": "c3d2028ad1c3fc3aed3c5e5978b3eb8a",
+   "titre_metadonnee": "16.07 Homework 12"
+  },
+  {
+   "chemin_relatif": "bibliotheque/12_TD_Exercices_Corriges/Problem_Sets_MIT_16.20/10_a.pdf",
+   "taille_octets": 105939,
+   "pages": 3,
+   "texte_page1_chars": 943,
+   "hash_md5": "1f2a05408280cb26186b50233844e1fa",
+   "titre_metadonnee": "Microsoft Word - HA10-16.20-F02.doc"
+  },
+  {
+   "chemin_relatif": "bibliotheque/12_TD_Exercices_Corriges/Problem_Sets_MIT_16.20/1_a.pdf",
+   "taille_octets": 121099,
+   "pages": 2,
+   "texte_page1_chars": 604,
+   "hash_md5": "8090a82e3d03182864583e5a757c319c",
+   "titre_metadonnee": "Microsoft Word - HA1-16.20-02.doc"
+  },
+  {
+   "chemin_relatif": "bibliotheque/12_TD_Exercices_Corriges/Problem_Sets_MIT_16.20/2_a.pdf",
+   "taille_octets": 105176,
+   "pages": 2,
+   "texte_page1_chars": 1046,
+   "hash_md5": "adf1cf266189db5cd272e65ba56bc6d6",
+   "titre_metadonnee": "Microsoft Word - HA2-16.20-02.doc"
+  },
+  {
+   "chemin_relatif": "bibliotheque/12_TD_Exercices_Corriges/Problem_Sets_MIT_16.20/3_a.pdf",
+   "taille_octets": 129722,
+   "pages": 3,
+   "texte_page1_chars": 1259,
+   "hash_md5": "eb905a070e89ac9f963a4c90ec2f2018",
+   "titre_metadonnee": "Microsoft Word - HA3-16.20-F02.doc"
+  },
+  {
+   "chemin_relatif": "bibliotheque/12_TD_Exercices_Corriges/Problem_Sets_MIT_16.20/4_a.pdf",
+   "taille_octets": 162177,
+   "pages": 4,
+   "texte_page1_chars": 940,
+   "hash_md5": "7ecc85c5b138b51710b3fe258b81e7ec",
+   "titre_metadonnee": "Microsoft Word - HA4-16.20-F02.doc"
+  },
+  {
+   "chemin_relatif": "bibliotheque/12_TD_Exercices_Corriges/Problem_Sets_MIT_16.20/5_a.pdf",
+   "taille_octets": 105733,
+   "pages": 4,
+   "texte_page1_chars": 1031,
+   "hash_md5": "ab701f4d309226f700cf2f49199c8eda",
+   "titre_metadonnee": "Microsoft Word - HA5-16.20-F02.doc 1"
+  },
+  {
+   "chemin_relatif": "bibliotheque/12_TD_Exercices_Corriges/Problem_Sets_MIT_16.20/6_a.pdf",
+   "taille_octets": 60817,
+   "pages": 3,
+   "texte_page1_chars": 900,
+   "hash_md5": "e3ec72a4c907cf38f8bd3191131599b5",
+   "titre_metadonnee": "Microsoft Word - HA6-16.20-F02.doc 1"
+  },
+  {
+   "chemin_relatif": "bibliotheque/12_TD_Exercices_Corriges/Problem_Sets_MIT_16.20/7_a.pdf",
+   "taille_octets": 97648,
+   "pages": 3,
+   "texte_page1_chars": 1041,
+   "hash_md5": "775dbbdb868e64d1fc65f0da036b684d",
+   "titre_metadonnee": "Microsoft Word - HA7-16.20-F02.doc"
+  },
+  {
+   "chemin_relatif": "bibliotheque/12_TD_Exercices_Corriges/Problem_Sets_MIT_16.20/8_Part_A_PDF_Â_Â_Part_B_a.pdf",
+   "taille_octets": 91208,
+   "pages": 2,
+   "texte_page1_chars": 711,
+   "hash_md5": "b06e4f8f7a7663e7813e2059fa7639c4",
+   "titre_metadonnee": "Microsoft Word - HA8b-16.20-F02.doc"
+  },
+  {
+   "chemin_relatif": "bibliotheque/12_TD_Exercices_Corriges/Problem_Sets_MIT_16.20/8_Part_A_a.pdf",
+   "taille_octets": 121576,
+   "pages": 2,
+   "texte_page1_chars": 291,
+   "hash_md5": "d391f29c1dcc9a2111d1909e7b681627",
+   "titre_metadonnee": "Microsoft Word - HA8a-16.20-F02.doc 1"
+  },
+  {
+   "chemin_relatif": "bibliotheque/12_TD_Exercices_Corriges/Problem_Sets_MIT_16.20/9_a.pdf",
+   "taille_octets": 89640,
+   "pages": 2,
+   "texte_page1_chars": 817,
+   "hash_md5": "5f0ffaab8fd85206f430af64546149df",
+   "titre_metadonnee": "Microsoft Word - HA9-16.20-F02.doc"
+  },
+  {
+   "chemin_relatif": "bibliotheque/12_TD_Exercices_Corriges/Problem_Sets_MIT_16.20/Warm-Up_Exercises_PDF_Practice_Problems_a.pdf",
+   "taille_octets": 131393,
+   "pages": 6,
+   "texte_page1_chars": 0,
+   "hash_md5": "13605c90784f3a6567207cc645b2ff2c",
+   "titre_metadonnee": null
+  },
+  {
+   "chemin_relatif": "bibliotheque/12_TD_Exercices_Corriges/Problem_Sets_MIT_16.20/Warm-Up_Exercises_a.pdf",
+   "taille_octets": 204195,
+   "pages": 5,
+   "texte_page1_chars": 57,
+   "hash_md5": "ba1769dedb875338f8ab2987fd2271a5",
+   "titre_metadonnee": "Microsoft Word - sol_to_ha1_we.html"
+  },
+  {
+   "chemin_relatif": "bibliotheque/12_TD_Exercices_Corriges/Problem_Sets_MIT_16.20/d_their_solutions_generally_will_be_posted_on_the_day_that_they_are_handed_out_The_second_.pdf",
+   "taille_octets": 1707233,
+   "pages": 11,
+   "texte_page1_chars": 2403,
+   "hash_md5": "d204531d385727ff998ba8b9fb933c71",
+   "titre_metadonnee": "Microsoft Word - CourseInfo=Policies02--16.20.do"
+  },
+  {
+   "chemin_relatif": "bibliotheque/12_TD_Exercices_Corriges/Problem_Sets_MIT_18.03/Problem_set_1_Part_II_solutions_a.pdf",
+   "taille_octets": 129924,
+   "pages": 4,
+   "texte_page1_chars": 1998,
+   "hash_md5": "eba50c0706a96f97eba2b5d6ffa743a6",
+   "titre_metadonnee": "18.03 Differential Equations, Problem Set Solutions 1"
+  },
+  {
+   "chemin_relatif": "bibliotheque/12_TD_Exercices_Corriges/Problem_Sets_MIT_18.03/Problem_set_1_a.pdf",
+   "taille_octets": 108228,
+   "pages": 4,
+   "texte_page1_chars": 2326,
+   "hash_md5": "2ef45594737c2f2b94a0a63dba59b331",
+   "titre_metadonnee": "18.03 Differential Equations, Problem Set 1"
+  },
+  {
+   "chemin_relatif": "bibliotheque/12_TD_Exercices_Corriges/Problem_Sets_MIT_18.03/Problem_set_2_Part_II_solutions_a.pdf",
+   "taille_octets": 120306,
+   "pages": 3,
+   "texte_page1_chars": 1654,
+   "hash_md5": "02b9f33d66bee5081e79f5ecb283f9bb",
+   "titre_metadonnee": "18.03 Differential Equations, Problem Set Solutions 2"
+  },
+  {
+   "chemin_relatif": "bibliotheque/12_TD_Exercices_Corriges/Problem_Sets_MIT_18.03/Problem_set_2_a.pdf",
+   "taille_octets": 113711,
+   "pages": 4,
+   "texte_page1_chars": 1895,
+   "hash_md5": "8ff5346f51e276fad73341f9c0ba4421",
+   "titre_metadonnee": "18.03 Differential Equations, Problem Set 2"
+  },
+  {
+   "chemin_relatif": "bibliotheque/12_TD_Exercices_Corriges/Problem_Sets_MIT_18.03/Problem_set_3_First_half_PDF_Related_Mathlet_Phase_lines_Problem_set_3_Second_Half_a.pdf",
+   "taille_octets": 126992,
+   "pages": 3,
+   "texte_page1_chars": 1980,
+   "hash_md5": "15d7c16f6fd4035bd3b03430815cfaa0",
+   "titre_metadonnee": "18.03 Differential Equations, Problem Set 3 II"
+  },
+  {
+   "chemin_relatif": "bibliotheque/12_TD_Exercices_Corriges/Problem_Sets_MIT_18.03/Problem_set_3_First_half_a.pdf",
+   "taille_octets": 81887,
+   "pages": 3,
+   "texte_page1_chars": 2000,
+   "hash_md5": "31ff210a401a3c4f127cf305aeaa5b53",
+   "titre_metadonnee": "18.03 Differential Equations, Problem Set 3a"
+  },
+  {
+   "chemin_relatif": "bibliotheque/12_TD_Exercices_Corriges/Problem_Sets_MIT_18.03/Problem_set_3_Part_II_solutions_a.pdf",
+   "taille_octets": 195974,
+   "pages": 3,
+   "texte_page1_chars": 1413,
+   "hash_md5": "8becc14e6d05d8f1e06e2e417cb8801c",
+   "titre_metadonnee": "18.03 Differential Equations, Problem Set Solutions 3"
+  },
+  {
+   "chemin_relatif": "bibliotheque/12_TD_Exercices_Corriges/Problem_Sets_MIT_18.03/Problem_set_4_a.pdf",
+   "taille_octets": 108652,
+   "pages": 4,
+   "texte_page1_chars": 1575,
+   "hash_md5": "9816df43d5d5a13f9cf6ed60b0c547ff",
+   "titre_metadonnee": "18.03 Differential Equations, Problem Set 4"
+  },
+  {
+   "chemin_relatif": "bibliotheque/12_TD_Exercices_Corriges/Problem_Sets_MIT_2.092/Homework_1_a.pdf",
+   "taille_octets": 50720,
+   "pages": 3,
+   "texte_page1_chars": 503,
+   "hash_md5": "3b9b603c2820c0c17f0c64fa21fad7b9",
+   "titre_metadonnee": "Homework #1"
+  },
+  {
+   "chemin_relatif": "bibliotheque/12_TD_Exercices_Corriges/Problem_Sets_MIT_2.092/Homework_2_a.pdf",
+   "taille_octets": 31005,
+   "pages": 2,
+   "texte_page1_chars": 273,
+   "hash_md5": "89221d8feb27c3ab9f1a6f877fb0558f",
+   "titre_metadonnee": "Homework #2"
+  },
+  {
+   "chemin_relatif": "bibliotheque/12_TD_Exercices_Corriges/Problem_Sets_MIT_2.092/Homework_3_a.pdf",
+   "taille_octets": 32015,
+   "pages": 2,
+   "texte_page1_chars": 580,
+   "hash_md5": "d8c8d9c1e4e8788ea18138c15ad95da8",
+   "titre_metadonnee": "Homework #1"
+  },
+  {
+   "chemin_relatif": "bibliotheque/12_TD_Exercices_Corriges/Problem_Sets_MIT_2.092/Homework_4_a.pdf",
+   "taille_octets": 45946,
+   "pages": 3,
+   "texte_page1_chars": 650,
+   "hash_md5": "bfe65de55f7ebad62c8df0c7c483bae4",
+   "titre_metadonnee": "Homework # 4"
+  },
+  {
+   "chemin_relatif": "bibliotheque/12_TD_Exercices_Corriges/Problem_Sets_MIT_2.092/Homework_5_a.pdf",
+   "taille_octets": 42298,
+   "pages": 2,
+   "texte_page1_chars": 483,
+   "hash_md5": "855659f4620e84d3371be2839a9d0117",
+   "titre_metadonnee": "Homework # 5"
+  },
+  {
+   "chemin_relatif": "bibliotheque/12_TD_Exercices_Corriges/Problem_Sets_MIT_2.092/Homework_6_a.pdf",
+   "taille_octets": 60836,
+   "pages": 3,
+   "texte_page1_chars": 1000,
+   "hash_md5": "6b86f59ad2733ecc6918037e4c190cb0",
+   "titre_metadonnee": "Homework # 6"
+  },
+  {
+   "chemin_relatif": "bibliotheque/12_TD_Exercices_Corriges/Problem_Sets_MIT_2.092/Homework_7_a.pdf",
+   "taille_octets": 58341,
+   "pages": 3,
+   "texte_page1_chars": 937,
+   "hash_md5": "fdcdd64a352ae38af1651060c26d3a72",
+   "titre_metadonnee": "Homework # 7"
+  },
+  {
+   "chemin_relatif": "bibliotheque/12_TD_Exercices_Corriges/Problem_Sets_MIT_2.092/Homework_8_a.pdf",
+   "taille_octets": 52338,
+   "pages": 3,
+   "texte_page1_chars": 968,
+   "hash_md5": "557b5ade5a076001dd0dbc85bb155a38",
+   "titre_metadonnee": "Homework # 8"
+  },
+  {
+   "chemin_relatif": "bibliotheque/12_TD_Exercices_Corriges/Problem_Sets_MIT_2.094/Homework_1_a.pdf",
+   "taille_octets": 473387,
+   "pages": 3,
+   "texte_page1_chars": 600,
+   "hash_md5": "2249d7ef362410ddad700af89e84a56e",
+   "titre_metadonnee": "Homework 1"
+  },
+  {
+   "chemin_relatif": "bibliotheque/12_TD_Exercices_Corriges/Problem_Sets_MIT_2.094/Homework_2_a.pdf",
+   "taille_octets": 364928,
+   "pages": 2,
+   "texte_page1_chars": 593,
+   "hash_md5": "0e3c19e8cfa9592c034e77b3d5eb23a8",
+   "titre_metadonnee": "Homework 2"
+  },
+  {
+   "chemin_relatif": "bibliotheque/12_TD_Exercices_Corriges/Problem_Sets_MIT_2.094/Homework_3_a.pdf",
+   "taille_octets": 162957,
+   "pages": 3,
+   "texte_page1_chars": 377,
+   "hash_md5": "59f39d4ccb25ed2318ea8e962a5dcf13",
+   "titre_metadonnee": "Homework 3"
+  },
+  {
+   "chemin_relatif": "bibliotheque/12_TD_Exercices_Corriges/Problem_Sets_MIT_2.094/Homework_4_a.pdf",
+   "taille_octets": 171197,
+   "pages": 2,
+   "texte_page1_chars": 644,
+   "hash_md5": "a16f699f84585b5f0eef593e504e5a4f",
+   "titre_metadonnee": "Homework 4"
+  },
+  {
+   "chemin_relatif": "bibliotheque/12_TD_Exercices_Corriges/Problem_Sets_MIT_2.094/Homework_5_a.pdf",
+   "taille_octets": 182344,
+   "pages": 3,
+   "texte_page1_chars": 369,
+   "hash_md5": "a048b3d8d230203224d4c02c085e0184",
+   "titre_metadonnee": "Homework 5"
+  },
+  {
+   "chemin_relatif": "bibliotheque/12_TD_Exercices_Corriges/Problem_Sets_MIT_2.094/Homework_6_a.pdf",
+   "taille_octets": 167765,
+   "pages": 2,
+   "texte_page1_chars": 861,
+   "hash_md5": "058ace08c195b0d7cf2aa0019a5d5bd1",
+   "titre_metadonnee": "Homework 6"
+  },
+  {
+   "chemin_relatif": "bibliotheque/12_TD_Exercices_Corriges/Problem_Sets_MIT_2.094/mit2094s11hw1sol.pdf",
+   "taille_octets": 715961,
+   "pages": 6,
+   "texte_page1_chars": 564,
+   "hash_md5": "8485a227d100efdd89f2cc2f2080c2a0",
+   "titre_metadonnee": "Homework 1 Solutions"
+  },
+  {
+   "chemin_relatif": "bibliotheque/12_TD_Exercices_Corriges/Problem_Sets_MIT_2.094/mit2094s11hw2sol.pdf",
+   "taille_octets": 457591,
+   "pages": 4,
+   "texte_page1_chars": 535,
+   "hash_md5": "4b32326bd55f39070d65e8ead1754050",
+   "titre_metadonnee": "Homework 2 Solutions"
+  },
+  {
+   "chemin_relatif": "bibliotheque/12_TD_Exercices_Corriges/Problem_Sets_MIT_2.094/mit2094s11hw3sol.pdf",
+   "taille_octets": 536521,
+   "pages": 5,
+   "texte_page1_chars": 1072,
+   "hash_md5": "abe16d6b8ca6f6eefd2dfb2d7299ef50",
+   "titre_metadonnee": "Homework 3 Solutions"
+  },
+  {
+   "chemin_relatif": "bibliotheque/12_TD_Exercices_Corriges/Problem_Sets_MIT_2.094/mit2094s11hw4sol.pdf",
+   "taille_octets": 198077,
+   "pages": 5,
+   "texte_page1_chars": 1028,
+   "hash_md5": "a1d4bc2df519091a707a84d506021dbe",
+   "titre_metadonnee": "Homework 4 Solutions"
+  },
+  {
+   "chemin_relatif": "bibliotheque/12_TD_Exercices_Corriges/Problem_Sets_MIT_2.094/mit2094s11hw5sol.pdf",
+   "taille_octets": 373554,
+   "pages": 7,
+   "texte_page1_chars": 974,
+   "hash_md5": "8559be97c01c24574cc6b3828d9c5c0a",
+   "titre_metadonnee": "Homework 5 Solutions"
+  },
+  {
+   "chemin_relatif": "bibliotheque/12_TD_Exercices_Corriges/Problem_Sets_MIT_2.094/mit2094s11hw6sol.pdf",
+   "taille_octets": 197087,
+   "pages": 4,
+   "texte_page1_chars": 976,
+   "hash_md5": "2bae0861471648f702a3ba041fd840ae",
+   "titre_metadonnee": "Homework 6 Solutions"
+  },
+  {
+   "chemin_relatif": "bibliotheque/15_Articles_Theses/PINNs/Physics_Informed_Deep_Learning_Part_II_arXiv171110566.pdf",
+   "taille_octets": 4085463,
+   "pages": 19,
+   "texte_page1_chars": 1770,
+   "hash_md5": "6848b997987f60efc54f137d9aa15c54",
+   "titre_metadonnee": ""
+  },
+  {
+   "chemin_relatif": "bibliotheque/15_Articles_Theses/PINNs/Physics_Informed_Deep_Learning_Part_I_arXiv171110561.pdf",
+   "taille_octets": 579300,
+   "pages": 22,
+   "texte_page1_chars": 1901,
+   "hash_md5": "4bf2045d23481f9873db28e81164f0bc",
+   "titre_metadonnee": ""
+  },
+  {
+   "chemin_relatif": "bibliotheque/16_Documentations_Logiciels/SciPy_Lectures/Scipy_Lecture_Notes_édition_20221.pdf",
+   "taille_octets": 17809878,
+   "pages": 674,
+   "texte_page1_chars": 621,
+   "hash_md5": "0599ab31d328fa2b4c1e06f432720589",
+   "titre_metadonnee": ""
+  },
+  {
+   "chemin_relatif": "bibliotheque/16_Documentations_Logiciels/SymPy/SymPy_114_documentation_PDF_officiel.pdf",
+   "taille_octets": 23229902,
+   "pages": 3622,
+   "texte_page1_chars": 67,
+   "hash_md5": "7cf320ba382f246c252538689ae21f75",
+   "titre_metadonnee": "SymPy Documentation"
+  }
+ ]
+}
