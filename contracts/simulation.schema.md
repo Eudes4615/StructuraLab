@@ -1,18 +1,18 @@
 # StructuraLab — Contrat de données de simulation
 
 **Fichier :** `contracts/simulation.schema.md`  
-**Version :** 0.1 — Phase 1  
-**Statut :** Proposition d'interface à confirmer par le responsable technique et le responsable scientifique  
+**Version :** 1.0 — Phase 1  
+**Statut :** Contrat MVP approuvé par décision du responsable du projet le 27 décembre 2026 ; implémentation et tests à vérifier séparément  
 **Référence scientifique :** `docs/scientific/conventions.md`  
 **Format de schéma :** JSON Schema Draft 2020-12
 
 ---
 
-## 1. Objet et décisions d'alignement proposées
+## 1. Objet et décisions d'alignement approuvées
 
 Ce document définit les données échangées entre l'interface, l'API et le moteur de simulation pour le périmètre initial des poutres Euler–Bernoulli.
 
-Les décisions ci-dessous sont des propositions cohérentes avec les conventions scientifiques existantes. Elles ne sont pas présentées comme déjà approuvées.
+Le responsable du projet a approuvé le 27 décembre 2026 le maintien du payload détaillé v1.0, des unités SI dans les échanges, du déplacement `v` positif vers le bas, du résultat détaillé et des deux configurations canoniques d'appuis. Les conversions d'affichage doivent être explicites. L'extension `supports[]` reste hors du contrat v1.0.
 
 | Point à trancher | Proposition pour la v0.1 | Justification / portée |
 |---|---|---|
@@ -20,7 +20,7 @@ Les décisions ci-dessous sont des propositions cohérentes avec les conventions
 | Statuts | Enveloppe : `status: "ok"\|"error"`, avec `error.code` en cas d'échec | Sépare le succès de l'échec technique/scientifique. Les états du §8 du document scientifique sont conservés dans `validation.state`. |
 | Cinquième cas « P excentrée » | P2 : hors des cas de référence obligatoires de la v0.1 | Les charges ponctuelles peuvent déjà être positionnées à une abscisse quelconque dans le modèle si le solveur le prend en charge. Le benchmark dédié « P excentrée » ne devient pas un critère P0 tant qu'il n'est pas validé. |
 
-**Décision requise :** le responsable doit confirmer ou modifier ces trois propositions avant gel du contrat. En attendant, les implémenteurs doivent les traiter comme des choix provisoires de version 0.1.
+**Décision :** le responsable doit confirmer ou modifier ces trois propositions avant gel du contrat. En attendant, les implémenteurs doivent les traiter comme des choix provisoires de version 0.1.
 
 ### 1.1 Principes de sérialisation
 
