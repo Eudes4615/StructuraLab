@@ -5,7 +5,7 @@
 
 ## 1. Périmètre réel observé
 
-Le dépôt contient un moteur analytique Python et des tests scientifiques. La branche de documentation associée à la PR #7 décrit également les contrats et la situation du dépôt. À la date de rédaction, la PR #7 est ouverte et non fusionnée ; ses changements ne sont donc pas considérés comme intégrés à `main`.
+Le dépôt contient un moteur analytique Python et des tests scientifiques. La PR de documentation #7 a été fusionnée dans `main`. Ses changements sont donc intégrés à la branche de référence, sous réserve de vérifier le commit exact utilisé pour une livraison.
 
 Aucun backend HTTP, frontend, service de tuteur IA, RAG opérationnel, compte utilisateur ou persistance applicative n'est attesté dans l'arbre `main` inspecté pour cette mission. L'absence de base de données et de comptes doit être réévaluée si ces composants sont ajoutés.
 
@@ -48,7 +48,8 @@ Les journaux et exemples de démonstration ne doivent pas contenir de secrets, j
 
 ## 7. Gouvernance
 
-- Les conventions et contrats restent soumis à validation humaine.
+- Les décisions de contrat v1.0 approuvées le 27 décembre 2026 sont consignées dans `shared/contracts/DECISIONS_PENDING.md` (journal de décision) et les documents contractuels ; elles ne valident pas l'extension candidate v2.0 des appuis individuels.
+- Toute évolution des conventions scientifiques au-delà des décisions explicitement approuvées reste soumise à validation humaine.
 - Un agent ne modifie pas les fichiers attribués à un autre responsable sans accord.
 - Les changements passent par branche et Pull Request ; aucune fusion automatique n'est autorisée par cette mission.
 - Les tests doivent être décrits avec commande, environnement et résultat réellement observé.
