@@ -5,7 +5,7 @@
 
 ## 1. Hypothèses physiques du modèle
 
-Le modèle MVP ne représente que des poutres droites et élancées, de section constante, constituées d'un matériau homogène, isotrope et élastique linéaire. Le module d'Young (E) et le moment quadratique (I) sont constants sur la portée ; la rigidité de flexion vaut (EI).
+Le modèle MVP ne représente que des poutres droites et élancées, de section constante, constituées d'un matériau homogène, isotrope et élastique linéaire. Le module d'Young \(E\) et le moment quadratique \(I\) sont constants sur la portée ; la rigidité de flexion vaut \(EI\).
 
 Les hypothèses de cinématique et de comportement sont :
 - petites déformations et petites rotations ;
@@ -27,7 +27,7 @@ Les actions prévues sont une force ponctuelle verticale et une charge uniformé
 
 ## 3. Repère, signes et unités — décisions à arbitrer
 
-Le fichier `docs/scientific/conventions.md` et `contracts/simulation.schema.md` sont des propositions v0.1 non validées. Ils utilisent notamment le déplacement `v), des unités SI en N et Pa, et une forme de requête `model/support_configuration`.
+Le fichier `docs/scientific/conventions.md` et `contracts/simulation.schema.md` sont des propositions v0.1 non validées. Ils utilisent notamment le déplacement `v`, des unités SI en N et Pa, et une forme de requête `model/support_configuration`.
 
 Les directives générales de collaboration fournies pour cette mission imposent pour leur part les symboles `w` et les unités de référence `m, kN, kPa`, ainsi qu'une requête compacte `beam` et une liste `supports`. Ces deux descriptions ne sont pas interchangeables sans décision explicite.
 
