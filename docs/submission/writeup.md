@@ -29,7 +29,7 @@ Le MVP du concours est volontairement plus limité : poutres 2D simplement appuy
 
 La cible de référence comprend 26 systèmes (identité et permissions, laboratoire, bibliothèque, modélisation, moteurs, validation, visualisation, orchestration IA, tuteur, RAG, graphe de connaissances, diagnostic, apprentissage adaptatif, exercices, espace enseignant, contenus, recherche, analytique, rapports, plugins, API, données/persistance, infrastructure, observabilité, sécurité/gouvernance et qualité).
 
-Cette architecture décrit la vision, pas l'état livré. La structure effectivement observée sur `main` comprend notamment le moteur analytique Python, les tests, les documents de validation et les propositions de conventions/contrats. La PR de documentation #7 décrit plus largement cet état mais reste ouverte et non fusionnée à la date du brouillon.
+Cette architecture décrit la vision, pas l'état livré. La structure effectivement observée sur `main` comprend notamment le moteur analytique Python, les tests, les documents de validation et les propositions de conventions/contrats. La PR de documentation #7 a été fusionnée dans `main` avant la présente mise à jour. Son contenu fait donc partie de l'état de référence de `main`, sous réserve de vérifier le commit exact de livraison.
 
 ## 6. Moteur scientifique
 
@@ -45,13 +45,13 @@ Le tuteur est prévu pour expliquer les résultats réels de simulation sans les
 
 ## 8. Tests réellement exécutés
 
-Aucun nouveau test n'a été exécuté par cette mission GitHub. La PR #7 rapporte `python -m pytest scientific_engine/tests -q` avec 22 tests réussis et `git diff --check` réussi dans son environnement de travail. Cette preuve concerne la branche de cette PR, qui n'est pas fusionnée ; elle ne constitue pas une exécution indépendante sur la branche de cette mission.
+Aucun nouveau test n'a été exécuté par cette mission GitHub. La PR #7 rapporte `python -m pytest scientific_engine/tests -q` avec 22 tests réussis et `git diff --check` réussi dans son environnement de travail. La PR #7 a depuis été fusionnée dans `main`. Les 22 tests rapportés restent une preuve issue de l'exécution documentée dans cette PR ; ils ne constituent pas une nouvelle exécution par la présente mission.
 
 Les tests unitaires du diagnostic ajoutés dans cette branche sont présents mais restent à exécuter dans un environnement disposant de pytest. La soumission finale doit préciser le commit, la commande, l'environnement et la sortie réellement observée.
 
 ## 9. Limites
 
-Le modèle scientifique est limité aux cas et hypothèses documentés. La MEF, les structures générales, le comportement non linéaire, le dynamique et les fonctions avancées d'apprentissage ne sont pas revendiqués comme livrés. Les contrats et conventions v0.1 restent en attente de validation humaine. L'API, le frontend, le tuteur et le RAG ne sont pas attestés comme opérationnels dans `main` à la date du brouillon.
+Le modèle scientifique est limité aux cas et hypothèses documentés. La MEF, les structures générales, le comportement non linéaire, le dynamique et les fonctions avancées d'apprentissage ne sont pas revendiqués comme livrés. Les choix de contrat v1.0 ont été validés par le responsable du projet le 27 décembre 2026 (commentaire sur la PR #10). La validation ne couvre pas l'extension candidate v2.0 des appuis individuels ni toute évolution future des conventions. L'API, le frontend, le tuteur et le RAG ne sont pas attestés comme opérationnels dans `main` à la date du brouillon.
 
 ## 10. Vision versus MVP
 
