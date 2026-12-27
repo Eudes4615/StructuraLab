@@ -1,7 +1,7 @@
 # StructuraLab — Contrat d'API (Phase 1)
 
 **Fichier :** `contracts/api.md`
-**Version documentaire :** 0.2 — proposition de clarification, en attente de validation
+**Version documentaire :** 0.3 — décisions MVP validées par le responsable humain le 2026-12-27 ; le payload reste `schema_version: "1.0"`
 **Références :** `docs/scientific/conventions.md` (unités, signes, hypothèses) ; `contracts/simulation.schema.md` (types `SimulationRequest`, `SimulationResult`, `Quantity`)
 
 Les champs des types ne sont pas répétés ici : le schéma fait foi.
@@ -10,18 +10,33 @@ Les champs des types ne sont pas répétés ici : le schéma fait foi.
 
 | Sujet | Choix de ce document | État |
 |---|---|---|
-| Unités | SI de base : m, N, N·m, N/m, Pa, m^4, rad (conventions §2.2, schéma §1) | Retenu pour v0.1 |
-| Statuts | `status: "ok" \| "error"` + `error.code` ; `valid` / `numerical_warning` dans `validation.state` (schéma §1 et §4) | Retenu pour v0.1 |
+| Unités | SI interne : m, N, N·m, N/m, Pa, m^4, rad ; conversion explicite à l'affichage (conventions §2.2, schéma §1) | Validé pour le MVP le 2026-12-27 |
+| Statuts et erreurs HTTP | `status: "ok" \| "error"` + `error.code`; erreur métier HTTP 200, JSON mal formé 400, structure invalide 422 | Validé pour le MVP le 2026-12-27 |
+| Forme requête/résultat | `SimulationRequest` v1.0 actuel et réponse détaillée `reactions`/`diagrams`/`extrema`/`validation` | Validé comme contrat canonique MVP le 2026-12-27 |
+| Déplacement transversal | Symbole `v`, positif vers le bas | Validé pour le MVP le 2026-12-27 |
 | Cas « P excentrée » | P2, hors références obligatoires (schéma §1 et §10) | Retenu pour v0.1 |
-| Appuis | Le payload v1.0 accepte `simply_supported` ou `cantilever`, pas des appuis individuels `pin`, `roller`, `fixed` (schéma §2 et §10) | Limite actuelle explicitée ; extension candidate non approuvée au schéma §10 |
+| Appuis | Le payload v1.0 garde `model.support_configuration`; correspondances UI canoniques décrites au §1.1 | Validé pour le MVP le 2026-12-27 ; support arbitraire non pris en charge |
 
 Les états scientifiques sont représentés ainsi : `valid` et `numerical_warning` dans `validation.state` lorsque `status` vaut `ok` ; une entrée invalide ou un modèle non pris en charge produit `status: "error"` avec un code métier adapté ou `UNSUPPORTED_MODEL`. `invalid_input` est un diagnostic d’entrée, pas une valeur de `validation.state` dans une réponse en erreur.
 
-### 1.1 Portée réelle des configurations d'appuis
+### 1.1 Décisions de périmètre MVP validées
 
-Dans le payload `schema_version: "1.0"`, `model.support_configuration` désigne un cas complet de poutre : `simply_supported` ou `cantilever`. Ce champ n'accepte ni `pin`, ni `roller`, ni `fixed`. La présence de ces termes dans l'interface ne doit donc pas être sérialisée sous ce champ ni être considérée comme prise en charge par l'API.
+Le responsable humain a validé le 2026-12-27 les six choix suivants pour débloquer la suite :
 
-La proposition d'extension vers des appuis individuels et son périmètre physique sont décrits comme non normatifs dans `contracts/simulation.schema.md` §10. Elle nécessite une version de schéma distincte et la validation du responsable technique et du responsable scientifique avant implémentation.
+1. Conserver le payload détaillé v1.0, sans basculer vers la forme compacte `beam`/`supports[]`.
+2. Garder les unités SI dans les échanges moteur et effectuer explicitement les conversions d'affichage (par exemple N↔kN, Pa↔kPa) dans le client.
+3. Garder `v` comme symbole du déplacement transversal, positif vers le bas.
+4. Garder la réponse détaillée v1.0 (`reactions`, `diagrams`, `extrema`, `validation`, etc.).
+5. Pour les seuls cas canoniques du MVP, mapper côté interface `pin` à `x=0` + `roller` à `x=L` vers `simply_supported`, et `fixed` à `x=0` avec extrémité libre `x=L` vers `cantilever`. Ne pas envoyer `pin`, `roller` ou `fixed` comme valeur de `support_configuration`; ne pas accepter de combinaisons arbitraires.
+6. Garder les erreurs métier en HTTP 200 avec `status: "error"`, le JSON mal formé en 400, et la requête structurellement invalide en 422 avec `INVALID_REQUEST`.
+
+Cette validation porte sur le contrat de données et les correspondances de l'interface, pas sur l'existence d'une API opérationnelle ni sur une revue indépendante de toutes les équations et tolérances.
+
+### 1.2 Portée réelle des configurations d'appuis
+
+Dans le payload `schema_version: "1.0"`, `model.support_configuration` désigne un cas complet de poutre : `simply_supported` ou `cantilever`. Ce champ n'accepte ni `pin`, ni `roller`, ni `fixed`. La présence de ces termes dans l'interface ne doit donc pas être sérialisée sous ce champ. Le seul mapping approuvé pour le MVP est celui des six décisions ci-dessus; les autres combinaisons ne sont pas prises en charge.
+
+L'extension à un tableau d'appuis individuels `supports[]` demeure différée et non normative dans `contracts/simulation.schema.md` §10.1; elle n'est pas autorisée par le schéma v1.0.
 
 ## 2. Règles générales
 

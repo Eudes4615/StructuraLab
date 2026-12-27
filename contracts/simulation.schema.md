@@ -2,28 +2,30 @@
 
 **Fichier :** `contracts/simulation.schema.md`  
 **Version :** 0.1 — Phase 1  
-**Statut :** Proposition d'interface à confirmer par le responsable technique et le responsable scientifique  
+**Statut :** base v1.0 et six décisions de périmètre MVP approuvées par le responsable humain le 2026-12-27 ; revue scientifique/technique détaillée et implémentation API restent à vérifier
 **Référence scientifique :** `docs/scientific/conventions.md`  
 **Format de schéma :** JSON Schema Draft 2020-12
 
 ---
 
-## 1. Objet et décisions d'alignement proposées
+## 1. Objet et décisions d'alignement
 
 Ce document définit les données échangées entre l'interface, l'API et le moteur de simulation pour le périmètre initial des poutres Euler–Bernoulli.
 
-Les décisions ci-dessous sont des propositions cohérentes avec les conventions scientifiques existantes. Elles ne sont pas présentées comme déjà approuvées.
+Les décisions ci-dessous décrivent la base de contrat v1.0 retenue pour le MVP à la suite de la validation humaine du 2026-12-27. Cette validation n'approuve pas l'extension v2.0 `supports[]`, ne prouve pas l'existence d'un endpoint et ne remplace pas la vérification des conventions scientifiques détaillées.
 
-| Point à trancher | Proposition pour la v0.1 | Justification / portée |
+| Décision / élément | Choix du contrat v1.0 MVP | Justification / portée |
 |---|---|---|
-| Unités | SI exclusivement dans le contrat moteur : m, N, N·m, N/m, Pa, m⁴, rad | Alignement direct avec `docs/scientific/conventions.md`. Toute conversion d'interface doit être faite avant l'appel au moteur. Chaque grandeur reste accompagnée de son unité. |
-| Statuts | Enveloppe : `status: "ok"\|"error"`, avec `error.code` en cas d'échec | Sépare le succès de l'échec technique/scientifique. Les états du §8 du document scientifique sont conservés dans `validation.state`. |
+| Unités | SI exclusivement dans le contrat moteur : m, N, N·m, N/m, Pa, m⁴, rad | Validé pour le MVP ; les conversions d'affichage sont explicites côté client. |
+| Forme API et résultat | Requête v1.0 détaillée; réponse détaillée avec `diagrams`, `extrema` et `validation` | Validé comme forme canonique du MVP le 2026-12-27. |
+| Déplacement | `v` positif vers le bas | Validé pour le MVP le 2026-12-27; les autres conventions de signe restent à vérifier scientifiquement. |
+| Statuts et erreurs HTTP | Enveloppe `status: "ok"\|"error"`; métier 200, JSON mal formé 400, structure invalide 422 | Validé pour le MVP le 2026-12-27; codes métier détaillés au §5. |
 | Cinquième cas « P excentrée » | P2 : hors des cas de référence obligatoires de la v0.1 | Les charges ponctuelles peuvent déjà être positionnées à une abscisse quelconque dans le modèle si le solveur le prend en charge. Le benchmark dédié « P excentrée » ne devient pas un critère P0 tant qu'il n'est pas validé. |
-| Appuis individuels | Non représentés par le payload v1.0 ; une extension candidate est décrite au §10 sans modifier le schéma normatif v1.0 | Évite de confondre une catégorie d'appui d'interface avec les configurations complètes effectivement reconnues par le moteur. |
+| Appuis | Le payload v1.0 conserve `simply_supported` et `cantilever`; mapping UI canonique : pin+roller aux extrémités ou fixed à gauche et extrémité droite libre | Validé pour les cas canoniques du MVP; aucun appui ou assemblage arbitraire n'est accepté par le schéma v1.0. |
 
-**Décision requise :** le responsable doit confirmer ou modifier les propositions du tableau avant gel du contrat. La proposition d'évolution des appuis §10.1 doit aussi être examinée séparément. En attendant, les choix de sérialisation décrits dans le schéma normatif restent ceux de la version 0.1 et toutes les extensions demeurent non approuvées.
+**Décision enregistrée :** les six choix communiqués au responsable humain (forme v1.0, unités SI moteur, symbole `v`, forme détaillée du résultat, mapping canonique des appuis, sémantique HTTP des erreurs) ont été validés le 2026-12-27. Le payload normatif demeure `schema_version: "1.0"`.
 
-La clarification sur les appuis du tableau et la proposition de versionnement du §10 sont également soumises à validation. Elles ne rendent pas l'extension candidate valide dans `schema_version: "1.0"`.
+Les conventions détaillées, tolérances et validations de bout en bout nécessitent encore des preuves et revues appropriées. La proposition d'extension du §10.1 reste différée et non approuvée; elle n'est pas valide dans `schema_version: "1.0"`.
 
 ### 1.1 Principes de sérialisation
 
@@ -765,13 +767,13 @@ Le client doit afficher le message d'erreur, pas un diagramme ou une valeur calc
 - Les supports sont exprimés par une configuration prédéfinie, pas par une liste arbitraire de degrés de liberté.
 - `schema_version: "1.0"` n'accepte que `model.support_configuration = "simply_supported" | "cantilever"`. Il n'accepte pas les mots-clés UI `pin`, `roller` ou `fixed`; les transmettre comme configuration produit une erreur de validation de requête.
 - Le moteur transverse Euler–Bernoulli actuel ne modélise pas le degré de liberté axial. Dans ce modèle, `pin` et `roller` empêchent tous deux la translation verticale et autorisent la rotation; leur différence de retenue horizontale n'est donc pas calculable ou restituable par le contrat courant.
-- Une correspondance pédagogique possible, à valider, est : `simply_supported` ↔ `pin` en `x=0` + `roller` en `x=L`; `cantilever` ↔ `fixed` en `x=0` avec extrémité `x=L` libre. Il s'agit d'une équivalence de réponse en flexion pour les cas canoniques, pas d'une équivalence générale de degrés de liberté.
+- Le mapping UI approuvé pour les cas canoniques est : `simply_supported` ↔ `pin` en `x=0` + `roller` en `x=L`; `cantilever` ↔ `fixed` en `x=0` avec extrémité `x=L` libre. Il s'agit d'une équivalence de réponse en flexion pour ces cas, pas d'une équivalence générale de degrés de liberté.
 - Le cinquième cas de référence « poutre simplement appuyée avec force ponctuelle excentrée » est classé P2. Une charge ponctuelle à position intérieure quelconque ne doit toutefois être acceptée en P0 que si le solveur et ses tests gèrent correctement la discontinuité à cette position.
 - Le champ `solver.method` est limité à `analytical` dans ce contrat initial. Une méthode numérique nécessitera une extension versionnée et des champs de diagnostic adaptés.
 - Les tolérances absolues, la stratégie de priorité des codes d'erreur et la forme exacte des détails d'erreur doivent être fixées par revue technique.
 - Le contrat n'implique pas que les fonctionnalités décrites soient déjà implémentées.
 
-### 10.1 Proposition non normative d'évolution des appuis (candidat v2.0)
+### 10.1 Proposition différée et non approuvée d'évolution des appuis (candidat v2.0)
 
 Pour permettre à un client de décrire des appuis individuels sans surcharger `support_configuration`, proposition de remplacer ce champ dans une future version majeure par `model.supports[]`. Ce changement est incompatible avec v1.0; le payload ci-dessous est illustratif et **ne fait pas partie du JSON Schema normatif ci-dessus** :
 
@@ -788,6 +790,6 @@ Pour permettre à un client de décrire des appuis individuels sans surcharger `
 
 Sémantique candidate dans le seul modèle de flexion transverse : `pin` et `roller` imposent `v=0` et laissent libre la rotation; `fixed` impose `v=0` et `theta=0`. La retenue axiale du `pin` n'est pas représentée, car ce modèle n'a pas de degré de liberté axial. Pour éviter de laisser croire à un solveur général, une première implémentation pourrait limiter v2.0 aux deux configurations canoniques ci-dessus (poutre simplement appuyée et console); positions ou combinaisons arbitraires exigeraient un solveur de supports généraux, un diagnostic de stabilité et des tests dédiés.
 
-La migration, les validations (types, positions, doublons, configurations instables), les réactions à restituer et le numéro de schéma définitif doivent être décidés conjointement par les responsables technique et scientifique. Jusqu'à cette décision, v1.0 reste la seule forme documentée ici comme contrat de données; aucune prise en charge `pin`/`roller`/`fixed` n'est revendiquée.
+La migration, les validations (types, positions, doublons, configurations instables), les réactions à restituer et le numéro de schéma définitif devront être soumis à une nouvelle décision avant tout développement v2.0. La validation du 2026-12-27 retient v1.0 et ne valide pas cette extension. L'API v1.0 n'accepte donc toujours pas les valeurs `pin`/`roller`/`fixed` comme champs de support.
 
-**Statut :** contrat v0.1 et extension candidate d'appuis toujours soumis à validation humaine. Les schémas ont été contrôlés avec un validateur Draft 2020-12; les exemples SS-01 de requête et de réponse valident ces schémas, et la réponse réelle de `scientific_engine.analytical.solve` à la requête SS-01 valide le schéma de résultat. Ces vérifications ne remplacent ni une revue scientifique/technique indépendante, ni des tests d'un endpoint API (aucun backend API n'est actuellement livré). Le document doit être relu conjointement avec `docs/scientific/conventions.md` avant d'être considéré comme stable.
+**Statut :** les six décisions de périmètre MVP sont approuvées par le responsable humain; l'extension v2.0 reste différée. Les schémas ont été contrôlés avec un validateur Draft 2020-12; les exemples SS-01 et la réponse réelle de `scientific_engine.analytical.solve` valident le schéma de résultat. Ces vérifications ne remplacent pas une revue détaillée des conventions/tolérances ni des tests d'endpoint API (aucun backend API n'est actuellement livré).
