@@ -1,0 +1,3089 @@
+{
+  "request": {
+    "schema_version": "1.0",
+    "simulation_id": "C-02",
+    "model": {
+      "type": "beam_2d_euler_bernoulli",
+      "support_configuration": "cantilever",
+      "geometry": {
+        "length": {
+          "value": 6.0,
+          "unit": "m"
+        }
+      },
+      "material": {
+        "young_modulus": {
+          "value": 200000000000.0,
+          "unit": "Pa"
+        }
+      },
+      "section": {
+        "second_moment_of_area": {
+          "value": 8e-05,
+          "unit": "m^4"
+        }
+      }
+    },
+    "loads": [
+      {
+        "id": "q1",
+        "type": "uniformly_distributed_load",
+        "magnitude": {
+          "value": 5000,
+          "unit": "N/m"
+        },
+        "start_position": {
+          "value": 0.0,
+          "unit": "m"
+        },
+        "end_position": {
+          "value": 6.0,
+          "unit": "m"
+        }
+      }
+    ],
+    "solver": {
+      "method": "analytical",
+      "sample_count": 121,
+      "relative_tolerance": 1e-06
+    },
+    "metadata": {
+      "source": "v0-p2-a3-fixture",
+      "client_version": "0.1"
+    }
+  },
+  "result": {
+    "schema_version": "1.0",
+    "simulation_id": "C-02",
+    "status": "ok",
+    "model": {
+      "type": "beam_2d_euler_bernoulli",
+      "assumptions": [
+        "Euler-Bernoulli",
+        "linear_elastic",
+        "small_displacements",
+        "constant_E",
+        "constant_I",
+        "static",
+        "self_weight_excluded"
+      ]
+    },
+    "units": {
+      "length": "m",
+      "force": "N",
+      "moment": "N.m",
+      "distributed_load": "N/m",
+      "stress": "Pa",
+      "deflection": "m",
+      "rotation": "rad"
+    },
+    "reactions": [
+      {
+        "support_id": "A",
+        "position": {
+          "value": 0.0,
+          "unit": "m"
+        },
+        "component": "vertical_force",
+        "value": 30000.0,
+        "unit": "N"
+      },
+      {
+        "support_id": "A",
+        "position": {
+          "value": 0.0,
+          "unit": "m"
+        },
+        "component": "moment",
+        "value": 90000.0,
+        "unit": "N.m"
+      }
+    ],
+    "diagrams": {
+      "shear_force": [
+        {
+          "x": {
+            "value": 0.0,
+            "unit": "m"
+          },
+          "value": 30000.0,
+          "unit": "N"
+        },
+        {
+          "x": {
+            "value": 0.05,
+            "unit": "m"
+          },
+          "value": 29750.0,
+          "unit": "N"
+        },
+        {
+          "x": {
+            "value": 0.1,
+            "unit": "m"
+          },
+          "value": 29500.0,
+          "unit": "N"
+        },
+        {
+          "x": {
+            "value": 0.15,
+            "unit": "m"
+          },
+          "value": 29250.0,
+          "unit": "N"
+        },
+        {
+          "x": {
+            "value": 0.2,
+            "unit": "m"
+          },
+          "value": 29000.0,
+          "unit": "N"
+        },
+        {
+          "x": {
+            "value": 0.25,
+            "unit": "m"
+          },
+          "value": 28750.0,
+          "unit": "N"
+        },
+        {
+          "x": {
+            "value": 0.3,
+            "unit": "m"
+          },
+          "value": 28500.0,
+          "unit": "N"
+        },
+        {
+          "x": {
+            "value": 0.35,
+            "unit": "m"
+          },
+          "value": 28250.0,
+          "unit": "N"
+        },
+        {
+          "x": {
+            "value": 0.4,
+            "unit": "m"
+          },
+          "value": 28000.0,
+          "unit": "N"
+        },
+        {
+          "x": {
+            "value": 0.45,
+            "unit": "m"
+          },
+          "value": 27750.0,
+          "unit": "N"
+        },
+        {
+          "x": {
+            "value": 0.5,
+            "unit": "m"
+          },
+          "value": 27500.0,
+          "unit": "N"
+        },
+        {
+          "x": {
+            "value": 0.55,
+            "unit": "m"
+          },
+          "value": 27250.0,
+          "unit": "N"
+        },
+        {
+          "x": {
+            "value": 0.6,
+            "unit": "m"
+          },
+          "value": 27000.0,
+          "unit": "N"
+        },
+        {
+          "x": {
+            "value": 0.65,
+            "unit": "m"
+          },
+          "value": 26750.0,
+          "unit": "N"
+        },
+        {
+          "x": {
+            "value": 0.7,
+            "unit": "m"
+          },
+          "value": 26500.0,
+          "unit": "N"
+        },
+        {
+          "x": {
+            "value": 0.75,
+            "unit": "m"
+          },
+          "value": 26250.0,
+          "unit": "N"
+        },
+        {
+          "x": {
+            "value": 0.8,
+            "unit": "m"
+          },
+          "value": 26000.0,
+          "unit": "N"
+        },
+        {
+          "x": {
+            "value": 0.85,
+            "unit": "m"
+          },
+          "value": 25750.0,
+          "unit": "N"
+        },
+        {
+          "x": {
+            "value": 0.9,
+            "unit": "m"
+          },
+          "value": 25500.0,
+          "unit": "N"
+        },
+        {
+          "x": {
+            "value": 0.95,
+            "unit": "m"
+          },
+          "value": 25250.0,
+          "unit": "N"
+        },
+        {
+          "x": {
+            "value": 1.0,
+            "unit": "m"
+          },
+          "value": 25000.0,
+          "unit": "N"
+        },
+        {
+          "x": {
+            "value": 1.05,
+            "unit": "m"
+          },
+          "value": 24750.0,
+          "unit": "N"
+        },
+        {
+          "x": {
+            "value": 1.1,
+            "unit": "m"
+          },
+          "value": 24500.0,
+          "unit": "N"
+        },
+        {
+          "x": {
+            "value": 1.15,
+            "unit": "m"
+          },
+          "value": 24250.0,
+          "unit": "N"
+        },
+        {
+          "x": {
+            "value": 1.2,
+            "unit": "m"
+          },
+          "value": 24000.0,
+          "unit": "N"
+        },
+        {
+          "x": {
+            "value": 1.25,
+            "unit": "m"
+          },
+          "value": 23750.0,
+          "unit": "N"
+        },
+        {
+          "x": {
+            "value": 1.3,
+            "unit": "m"
+          },
+          "value": 23500.0,
+          "unit": "N"
+        },
+        {
+          "x": {
+            "value": 1.35,
+            "unit": "m"
+          },
+          "value": 23250.0,
+          "unit": "N"
+        },
+        {
+          "x": {
+            "value": 1.4,
+            "unit": "m"
+          },
+          "value": 23000.0,
+          "unit": "N"
+        },
+        {
+          "x": {
+            "value": 1.45,
+            "unit": "m"
+          },
+          "value": 22750.0,
+          "unit": "N"
+        },
+        {
+          "x": {
+            "value": 1.5,
+            "unit": "m"
+          },
+          "value": 22500.0,
+          "unit": "N"
+        },
+        {
+          "x": {
+            "value": 1.55,
+            "unit": "m"
+          },
+          "value": 22250.0,
+          "unit": "N"
+        },
+        {
+          "x": {
+            "value": 1.6,
+            "unit": "m"
+          },
+          "value": 22000.0,
+          "unit": "N"
+        },
+        {
+          "x": {
+            "value": 1.65,
+            "unit": "m"
+          },
+          "value": 21750.0,
+          "unit": "N"
+        },
+        {
+          "x": {
+            "value": 1.7,
+            "unit": "m"
+          },
+          "value": 21500.0,
+          "unit": "N"
+        },
+        {
+          "x": {
+            "value": 1.75,
+            "unit": "m"
+          },
+          "value": 21250.0,
+          "unit": "N"
+        },
+        {
+          "x": {
+            "value": 1.8,
+            "unit": "m"
+          },
+          "value": 21000.0,
+          "unit": "N"
+        },
+        {
+          "x": {
+            "value": 1.85,
+            "unit": "m"
+          },
+          "value": 20750.0,
+          "unit": "N"
+        },
+        {
+          "x": {
+            "value": 1.9,
+            "unit": "m"
+          },
+          "value": 20500.0,
+          "unit": "N"
+        },
+        {
+          "x": {
+            "value": 1.95,
+            "unit": "m"
+          },
+          "value": 20250.0,
+          "unit": "N"
+        },
+        {
+          "x": {
+            "value": 2.0,
+            "unit": "m"
+          },
+          "value": 20000.0,
+          "unit": "N"
+        },
+        {
+          "x": {
+            "value": 2.05,
+            "unit": "m"
+          },
+          "value": 19750.0,
+          "unit": "N"
+        },
+        {
+          "x": {
+            "value": 2.1,
+            "unit": "m"
+          },
+          "value": 19500.0,
+          "unit": "N"
+        },
+        {
+          "x": {
+            "value": 2.15,
+            "unit": "m"
+          },
+          "value": 19250.0,
+          "unit": "N"
+        },
+        {
+          "x": {
+            "value": 2.2,
+            "unit": "m"
+          },
+          "value": 19000.0,
+          "unit": "N"
+        },
+        {
+          "x": {
+            "value": 2.25,
+            "unit": "m"
+          },
+          "value": 18750.0,
+          "unit": "N"
+        },
+        {
+          "x": {
+            "value": 2.3,
+            "unit": "m"
+          },
+          "value": 18500.0,
+          "unit": "N"
+        },
+        {
+          "x": {
+            "value": 2.35,
+            "unit": "m"
+          },
+          "value": 18250.0,
+          "unit": "N"
+        },
+        {
+          "x": {
+            "value": 2.4,
+            "unit": "m"
+          },
+          "value": 18000.0,
+          "unit": "N"
+        },
+        {
+          "x": {
+            "value": 2.45,
+            "unit": "m"
+          },
+          "value": 17750.0,
+          "unit": "N"
+        },
+        {
+          "x": {
+            "value": 2.5,
+            "unit": "m"
+          },
+          "value": 17500.0,
+          "unit": "N"
+        },
+        {
+          "x": {
+            "value": 2.55,
+            "unit": "m"
+          },
+          "value": 17250.0,
+          "unit": "N"
+        },
+        {
+          "x": {
+            "value": 2.6,
+            "unit": "m"
+          },
+          "value": 17000.0,
+          "unit": "N"
+        },
+        {
+          "x": {
+            "value": 2.65,
+            "unit": "m"
+          },
+          "value": 16750.0,
+          "unit": "N"
+        },
+        {
+          "x": {
+            "value": 2.7,
+            "unit": "m"
+          },
+          "value": 16500.0,
+          "unit": "N"
+        },
+        {
+          "x": {
+            "value": 2.75,
+            "unit": "m"
+          },
+          "value": 16250.0,
+          "unit": "N"
+        },
+        {
+          "x": {
+            "value": 2.8,
+            "unit": "m"
+          },
+          "value": 16000.0,
+          "unit": "N"
+        },
+        {
+          "x": {
+            "value": 2.85,
+            "unit": "m"
+          },
+          "value": 15750.0,
+          "unit": "N"
+        },
+        {
+          "x": {
+            "value": 2.9,
+            "unit": "m"
+          },
+          "value": 15500.0,
+          "unit": "N"
+        },
+        {
+          "x": {
+            "value": 2.95,
+            "unit": "m"
+          },
+          "value": 15250.0,
+          "unit": "N"
+        },
+        {
+          "x": {
+            "value": 3.0,
+            "unit": "m"
+          },
+          "value": 15000.0,
+          "unit": "N"
+        },
+        {
+          "x": {
+            "value": 3.05,
+            "unit": "m"
+          },
+          "value": 14750.0,
+          "unit": "N"
+        },
+        {
+          "x": {
+            "value": 3.1,
+            "unit": "m"
+          },
+          "value": 14500.0,
+          "unit": "N"
+        },
+        {
+          "x": {
+            "value": 3.15,
+            "unit": "m"
+          },
+          "value": 14250.0,
+          "unit": "N"
+        },
+        {
+          "x": {
+            "value": 3.2,
+            "unit": "m"
+          },
+          "value": 14000.0,
+          "unit": "N"
+        },
+        {
+          "x": {
+            "value": 3.25,
+            "unit": "m"
+          },
+          "value": 13750.0,
+          "unit": "N"
+        },
+        {
+          "x": {
+            "value": 3.3,
+            "unit": "m"
+          },
+          "value": 13500.0,
+          "unit": "N"
+        },
+        {
+          "x": {
+            "value": 3.35,
+            "unit": "m"
+          },
+          "value": 13250.0,
+          "unit": "N"
+        },
+        {
+          "x": {
+            "value": 3.4,
+            "unit": "m"
+          },
+          "value": 13000.0,
+          "unit": "N"
+        },
+        {
+          "x": {
+            "value": 3.45,
+            "unit": "m"
+          },
+          "value": 12750.0,
+          "unit": "N"
+        },
+        {
+          "x": {
+            "value": 3.5,
+            "unit": "m"
+          },
+          "value": 12500.0,
+          "unit": "N"
+        },
+        {
+          "x": {
+            "value": 3.55,
+            "unit": "m"
+          },
+          "value": 12250.0,
+          "unit": "N"
+        },
+        {
+          "x": {
+            "value": 3.6,
+            "unit": "m"
+          },
+          "value": 12000.0,
+          "unit": "N"
+        },
+        {
+          "x": {
+            "value": 3.65,
+            "unit": "m"
+          },
+          "value": 11750.0,
+          "unit": "N"
+        },
+        {
+          "x": {
+            "value": 3.7,
+            "unit": "m"
+          },
+          "value": 11500.0,
+          "unit": "N"
+        },
+        {
+          "x": {
+            "value": 3.75,
+            "unit": "m"
+          },
+          "value": 11250.0,
+          "unit": "N"
+        },
+        {
+          "x": {
+            "value": 3.8,
+            "unit": "m"
+          },
+          "value": 11000.0,
+          "unit": "N"
+        },
+        {
+          "x": {
+            "value": 3.85,
+            "unit": "m"
+          },
+          "value": 10750.0,
+          "unit": "N"
+        },
+        {
+          "x": {
+            "value": 3.9,
+            "unit": "m"
+          },
+          "value": 10500.0,
+          "unit": "N"
+        },
+        {
+          "x": {
+            "value": 3.95,
+            "unit": "m"
+          },
+          "value": 10250.0,
+          "unit": "N"
+        },
+        {
+          "x": {
+            "value": 4.0,
+            "unit": "m"
+          },
+          "value": 10000.0,
+          "unit": "N"
+        },
+        {
+          "x": {
+            "value": 4.05,
+            "unit": "m"
+          },
+          "value": 9750.0,
+          "unit": "N"
+        },
+        {
+          "x": {
+            "value": 4.1,
+            "unit": "m"
+          },
+          "value": 9500.000000000002,
+          "unit": "N"
+        },
+        {
+          "x": {
+            "value": 4.15,
+            "unit": "m"
+          },
+          "value": 9249.999999999998,
+          "unit": "N"
+        },
+        {
+          "x": {
+            "value": 4.2,
+            "unit": "m"
+          },
+          "value": 9000.0,
+          "unit": "N"
+        },
+        {
+          "x": {
+            "value": 4.25,
+            "unit": "m"
+          },
+          "value": 8750.0,
+          "unit": "N"
+        },
+        {
+          "x": {
+            "value": 4.3,
+            "unit": "m"
+          },
+          "value": 8500.0,
+          "unit": "N"
+        },
+        {
+          "x": {
+            "value": 4.35,
+            "unit": "m"
+          },
+          "value": 8250.000000000002,
+          "unit": "N"
+        },
+        {
+          "x": {
+            "value": 4.4,
+            "unit": "m"
+          },
+          "value": 7999.999999999998,
+          "unit": "N"
+        },
+        {
+          "x": {
+            "value": 4.45,
+            "unit": "m"
+          },
+          "value": 7749.999999999999,
+          "unit": "N"
+        },
+        {
+          "x": {
+            "value": 4.5,
+            "unit": "m"
+          },
+          "value": 7500.0,
+          "unit": "N"
+        },
+        {
+          "x": {
+            "value": 4.55,
+            "unit": "m"
+          },
+          "value": 7250.000000000001,
+          "unit": "N"
+        },
+        {
+          "x": {
+            "value": 4.6,
+            "unit": "m"
+          },
+          "value": 7000.000000000002,
+          "unit": "N"
+        },
+        {
+          "x": {
+            "value": 4.65,
+            "unit": "m"
+          },
+          "value": 6749.999999999998,
+          "unit": "N"
+        },
+        {
+          "x": {
+            "value": 4.7,
+            "unit": "m"
+          },
+          "value": 6499.999999999999,
+          "unit": "N"
+        },
+        {
+          "x": {
+            "value": 4.75,
+            "unit": "m"
+          },
+          "value": 6250.0,
+          "unit": "N"
+        },
+        {
+          "x": {
+            "value": 4.8,
+            "unit": "m"
+          },
+          "value": 6000.000000000001,
+          "unit": "N"
+        },
+        {
+          "x": {
+            "value": 4.85,
+            "unit": "m"
+          },
+          "value": 5750.000000000002,
+          "unit": "N"
+        },
+        {
+          "x": {
+            "value": 4.9,
+            "unit": "m"
+          },
+          "value": 5499.999999999998,
+          "unit": "N"
+        },
+        {
+          "x": {
+            "value": 4.95,
+            "unit": "m"
+          },
+          "value": 5249.999999999999,
+          "unit": "N"
+        },
+        {
+          "x": {
+            "value": 5.0,
+            "unit": "m"
+          },
+          "value": 5000.0,
+          "unit": "N"
+        },
+        {
+          "x": {
+            "value": 5.05,
+            "unit": "m"
+          },
+          "value": 4750.000000000001,
+          "unit": "N"
+        },
+        {
+          "x": {
+            "value": 5.1,
+            "unit": "m"
+          },
+          "value": 4500.000000000002,
+          "unit": "N"
+        },
+        {
+          "x": {
+            "value": 5.15,
+            "unit": "m"
+          },
+          "value": 4249.999999999998,
+          "unit": "N"
+        },
+        {
+          "x": {
+            "value": 5.2,
+            "unit": "m"
+          },
+          "value": 3999.999999999999,
+          "unit": "N"
+        },
+        {
+          "x": {
+            "value": 5.25,
+            "unit": "m"
+          },
+          "value": 3750.0,
+          "unit": "N"
+        },
+        {
+          "x": {
+            "value": 5.3,
+            "unit": "m"
+          },
+          "value": 3500.000000000001,
+          "unit": "N"
+        },
+        {
+          "x": {
+            "value": 5.35,
+            "unit": "m"
+          },
+          "value": 3250.000000000002,
+          "unit": "N"
+        },
+        {
+          "x": {
+            "value": 5.4,
+            "unit": "m"
+          },
+          "value": 2999.999999999998,
+          "unit": "N"
+        },
+        {
+          "x": {
+            "value": 5.45,
+            "unit": "m"
+          },
+          "value": 2749.999999999999,
+          "unit": "N"
+        },
+        {
+          "x": {
+            "value": 5.5,
+            "unit": "m"
+          },
+          "value": 2500.0,
+          "unit": "N"
+        },
+        {
+          "x": {
+            "value": 5.55,
+            "unit": "m"
+          },
+          "value": 2250.000000000001,
+          "unit": "N"
+        },
+        {
+          "x": {
+            "value": 5.6,
+            "unit": "m"
+          },
+          "value": 2000.0000000000018,
+          "unit": "N"
+        },
+        {
+          "x": {
+            "value": 5.65,
+            "unit": "m"
+          },
+          "value": 1749.9999999999982,
+          "unit": "N"
+        },
+        {
+          "x": {
+            "value": 5.7,
+            "unit": "m"
+          },
+          "value": 1499.999999999999,
+          "unit": "N"
+        },
+        {
+          "x": {
+            "value": 5.75,
+            "unit": "m"
+          },
+          "value": 1250.0,
+          "unit": "N"
+        },
+        {
+          "x": {
+            "value": 5.8,
+            "unit": "m"
+          },
+          "value": 1000.0000000000009,
+          "unit": "N"
+        },
+        {
+          "x": {
+            "value": 5.85,
+            "unit": "m"
+          },
+          "value": 750.0000000000018,
+          "unit": "N"
+        },
+        {
+          "x": {
+            "value": 5.9,
+            "unit": "m"
+          },
+          "value": 499.99999999999824,
+          "unit": "N"
+        },
+        {
+          "x": {
+            "value": 5.95,
+            "unit": "m"
+          },
+          "value": 249.99999999999912,
+          "unit": "N"
+        },
+        {
+          "x": {
+            "value": 6.0,
+            "unit": "m"
+          },
+          "value": 0.0,
+          "unit": "N"
+        }
+      ],
+      "bending_moment": [
+        {
+          "x": {
+            "value": 0.0,
+            "unit": "m"
+          },
+          "value": -90000.0,
+          "unit": "N.m"
+        },
+        {
+          "x": {
+            "value": 0.05,
+            "unit": "m"
+          },
+          "value": -88506.25000000001,
+          "unit": "N.m"
+        },
+        {
+          "x": {
+            "value": 0.1,
+            "unit": "m"
+          },
+          "value": -87025.0,
+          "unit": "N.m"
+        },
+        {
+          "x": {
+            "value": 0.15,
+            "unit": "m"
+          },
+          "value": -85556.24999999999,
+          "unit": "N.m"
+        },
+        {
+          "x": {
+            "value": 0.2,
+            "unit": "m"
+          },
+          "value": -84100.0,
+          "unit": "N.m"
+        },
+        {
+          "x": {
+            "value": 0.25,
+            "unit": "m"
+          },
+          "value": -82656.25,
+          "unit": "N.m"
+        },
+        {
+          "x": {
+            "value": 0.3,
+            "unit": "m"
+          },
+          "value": -81225.0,
+          "unit": "N.m"
+        },
+        {
+          "x": {
+            "value": 0.35,
+            "unit": "m"
+          },
+          "value": -79806.25000000001,
+          "unit": "N.m"
+        },
+        {
+          "x": {
+            "value": 0.4,
+            "unit": "m"
+          },
+          "value": -78399.99999999999,
+          "unit": "N.m"
+        },
+        {
+          "x": {
+            "value": 0.45,
+            "unit": "m"
+          },
+          "value": -77006.25,
+          "unit": "N.m"
+        },
+        {
+          "x": {
+            "value": 0.5,
+            "unit": "m"
+          },
+          "value": -75625.0,
+          "unit": "N.m"
+        },
+        {
+          "x": {
+            "value": 0.55,
+            "unit": "m"
+          },
+          "value": -74256.25,
+          "unit": "N.m"
+        },
+        {
+          "x": {
+            "value": 0.6,
+            "unit": "m"
+          },
+          "value": -72900.00000000001,
+          "unit": "N.m"
+        },
+        {
+          "x": {
+            "value": 0.65,
+            "unit": "m"
+          },
+          "value": -71556.24999999999,
+          "unit": "N.m"
+        },
+        {
+          "x": {
+            "value": 0.7,
+            "unit": "m"
+          },
+          "value": -70225.0,
+          "unit": "N.m"
+        },
+        {
+          "x": {
+            "value": 0.75,
+            "unit": "m"
+          },
+          "value": -68906.25,
+          "unit": "N.m"
+        },
+        {
+          "x": {
+            "value": 0.8,
+            "unit": "m"
+          },
+          "value": -67600.0,
+          "unit": "N.m"
+        },
+        {
+          "x": {
+            "value": 0.85,
+            "unit": "m"
+          },
+          "value": -66306.25000000001,
+          "unit": "N.m"
+        },
+        {
+          "x": {
+            "value": 0.9,
+            "unit": "m"
+          },
+          "value": -65024.99999999999,
+          "unit": "N.m"
+        },
+        {
+          "x": {
+            "value": 0.95,
+            "unit": "m"
+          },
+          "value": -63756.24999999999,
+          "unit": "N.m"
+        },
+        {
+          "x": {
+            "value": 1.0,
+            "unit": "m"
+          },
+          "value": -62500.0,
+          "unit": "N.m"
+        },
+        {
+          "x": {
+            "value": 1.05,
+            "unit": "m"
+          },
+          "value": -61256.25,
+          "unit": "N.m"
+        },
+        {
+          "x": {
+            "value": 1.1,
+            "unit": "m"
+          },
+          "value": -60025.000000000015,
+          "unit": "N.m"
+        },
+        {
+          "x": {
+            "value": 1.15,
+            "unit": "m"
+          },
+          "value": -58806.24999999999,
+          "unit": "N.m"
+        },
+        {
+          "x": {
+            "value": 1.2,
+            "unit": "m"
+          },
+          "value": -57600.0,
+          "unit": "N.m"
+        },
+        {
+          "x": {
+            "value": 1.25,
+            "unit": "m"
+          },
+          "value": -56406.25,
+          "unit": "N.m"
+        },
+        {
+          "x": {
+            "value": 1.3,
+            "unit": "m"
+          },
+          "value": -55225.00000000001,
+          "unit": "N.m"
+        },
+        {
+          "x": {
+            "value": 1.35,
+            "unit": "m"
+          },
+          "value": -54056.25000000001,
+          "unit": "N.m"
+        },
+        {
+          "x": {
+            "value": 1.4,
+            "unit": "m"
+          },
+          "value": -52899.99999999999,
+          "unit": "N.m"
+        },
+        {
+          "x": {
+            "value": 1.45,
+            "unit": "m"
+          },
+          "value": -51756.24999999999,
+          "unit": "N.m"
+        },
+        {
+          "x": {
+            "value": 1.5,
+            "unit": "m"
+          },
+          "value": -50625.0,
+          "unit": "N.m"
+        },
+        {
+          "x": {
+            "value": 1.55,
+            "unit": "m"
+          },
+          "value": -49506.25000000001,
+          "unit": "N.m"
+        },
+        {
+          "x": {
+            "value": 1.6,
+            "unit": "m"
+          },
+          "value": -48400.00000000001,
+          "unit": "N.m"
+        },
+        {
+          "x": {
+            "value": 1.65,
+            "unit": "m"
+          },
+          "value": -47306.24999999999,
+          "unit": "N.m"
+        },
+        {
+          "x": {
+            "value": 1.7,
+            "unit": "m"
+          },
+          "value": -46224.99999999999,
+          "unit": "N.m"
+        },
+        {
+          "x": {
+            "value": 1.75,
+            "unit": "m"
+          },
+          "value": -45156.25,
+          "unit": "N.m"
+        },
+        {
+          "x": {
+            "value": 1.8,
+            "unit": "m"
+          },
+          "value": -44100.0,
+          "unit": "N.m"
+        },
+        {
+          "x": {
+            "value": 1.85,
+            "unit": "m"
+          },
+          "value": -43056.25000000001,
+          "unit": "N.m"
+        },
+        {
+          "x": {
+            "value": 1.9,
+            "unit": "m"
+          },
+          "value": -42025.0,
+          "unit": "N.m"
+        },
+        {
+          "x": {
+            "value": 1.95,
+            "unit": "m"
+          },
+          "value": -41006.25,
+          "unit": "N.m"
+        },
+        {
+          "x": {
+            "value": 2.0,
+            "unit": "m"
+          },
+          "value": -40000.0,
+          "unit": "N.m"
+        },
+        {
+          "x": {
+            "value": 2.05,
+            "unit": "m"
+          },
+          "value": -39006.25,
+          "unit": "N.m"
+        },
+        {
+          "x": {
+            "value": 2.1,
+            "unit": "m"
+          },
+          "value": -38025.0,
+          "unit": "N.m"
+        },
+        {
+          "x": {
+            "value": 2.15,
+            "unit": "m"
+          },
+          "value": -37056.25000000001,
+          "unit": "N.m"
+        },
+        {
+          "x": {
+            "value": 2.2,
+            "unit": "m"
+          },
+          "value": -36100.0,
+          "unit": "N.m"
+        },
+        {
+          "x": {
+            "value": 2.25,
+            "unit": "m"
+          },
+          "value": -35156.25,
+          "unit": "N.m"
+        },
+        {
+          "x": {
+            "value": 2.3,
+            "unit": "m"
+          },
+          "value": -34225.0,
+          "unit": "N.m"
+        },
+        {
+          "x": {
+            "value": 2.35,
+            "unit": "m"
+          },
+          "value": -33306.25,
+          "unit": "N.m"
+        },
+        {
+          "x": {
+            "value": 2.4,
+            "unit": "m"
+          },
+          "value": -32400.000000000004,
+          "unit": "N.m"
+        },
+        {
+          "x": {
+            "value": 2.45,
+            "unit": "m"
+          },
+          "value": -31506.249999999996,
+          "unit": "N.m"
+        },
+        {
+          "x": {
+            "value": 2.5,
+            "unit": "m"
+          },
+          "value": -30625.0,
+          "unit": "N.m"
+        },
+        {
+          "x": {
+            "value": 2.55,
+            "unit": "m"
+          },
+          "value": -29756.250000000004,
+          "unit": "N.m"
+        },
+        {
+          "x": {
+            "value": 2.6,
+            "unit": "m"
+          },
+          "value": -28899.999999999996,
+          "unit": "N.m"
+        },
+        {
+          "x": {
+            "value": 2.65,
+            "unit": "m"
+          },
+          "value": -28056.25,
+          "unit": "N.m"
+        },
+        {
+          "x": {
+            "value": 2.7,
+            "unit": "m"
+          },
+          "value": -27224.999999999996,
+          "unit": "N.m"
+        },
+        {
+          "x": {
+            "value": 2.75,
+            "unit": "m"
+          },
+          "value": -26406.25,
+          "unit": "N.m"
+        },
+        {
+          "x": {
+            "value": 2.8,
+            "unit": "m"
+          },
+          "value": -25600.000000000004,
+          "unit": "N.m"
+        },
+        {
+          "x": {
+            "value": 2.85,
+            "unit": "m"
+          },
+          "value": -24806.25,
+          "unit": "N.m"
+        },
+        {
+          "x": {
+            "value": 2.9,
+            "unit": "m"
+          },
+          "value": -24025.000000000004,
+          "unit": "N.m"
+        },
+        {
+          "x": {
+            "value": 2.95,
+            "unit": "m"
+          },
+          "value": -23256.249999999996,
+          "unit": "N.m"
+        },
+        {
+          "x": {
+            "value": 3.0,
+            "unit": "m"
+          },
+          "value": -22500.0,
+          "unit": "N.m"
+        },
+        {
+          "x": {
+            "value": 3.05,
+            "unit": "m"
+          },
+          "value": -21756.25,
+          "unit": "N.m"
+        },
+        {
+          "x": {
+            "value": 3.1,
+            "unit": "m"
+          },
+          "value": -21025.0,
+          "unit": "N.m"
+        },
+        {
+          "x": {
+            "value": 3.15,
+            "unit": "m"
+          },
+          "value": -20306.25,
+          "unit": "N.m"
+        },
+        {
+          "x": {
+            "value": 3.2,
+            "unit": "m"
+          },
+          "value": -19599.999999999996,
+          "unit": "N.m"
+        },
+        {
+          "x": {
+            "value": 3.25,
+            "unit": "m"
+          },
+          "value": -18906.25,
+          "unit": "N.m"
+        },
+        {
+          "x": {
+            "value": 3.3,
+            "unit": "m"
+          },
+          "value": -18225.000000000004,
+          "unit": "N.m"
+        },
+        {
+          "x": {
+            "value": 3.35,
+            "unit": "m"
+          },
+          "value": -17556.25,
+          "unit": "N.m"
+        },
+        {
+          "x": {
+            "value": 3.4,
+            "unit": "m"
+          },
+          "value": -16900.0,
+          "unit": "N.m"
+        },
+        {
+          "x": {
+            "value": 3.45,
+            "unit": "m"
+          },
+          "value": -16256.249999999998,
+          "unit": "N.m"
+        },
+        {
+          "x": {
+            "value": 3.5,
+            "unit": "m"
+          },
+          "value": -15625.0,
+          "unit": "N.m"
+        },
+        {
+          "x": {
+            "value": 3.55,
+            "unit": "m"
+          },
+          "value": -15006.250000000004,
+          "unit": "N.m"
+        },
+        {
+          "x": {
+            "value": 3.6,
+            "unit": "m"
+          },
+          "value": -14400.0,
+          "unit": "N.m"
+        },
+        {
+          "x": {
+            "value": 3.65,
+            "unit": "m"
+          },
+          "value": -13806.250000000002,
+          "unit": "N.m"
+        },
+        {
+          "x": {
+            "value": 3.7,
+            "unit": "m"
+          },
+          "value": -13224.999999999998,
+          "unit": "N.m"
+        },
+        {
+          "x": {
+            "value": 3.75,
+            "unit": "m"
+          },
+          "value": -12656.25,
+          "unit": "N.m"
+        },
+        {
+          "x": {
+            "value": 3.8,
+            "unit": "m"
+          },
+          "value": -12100.000000000002,
+          "unit": "N.m"
+        },
+        {
+          "x": {
+            "value": 3.85,
+            "unit": "m"
+          },
+          "value": -11556.249999999998,
+          "unit": "N.m"
+        },
+        {
+          "x": {
+            "value": 3.9,
+            "unit": "m"
+          },
+          "value": -11025.0,
+          "unit": "N.m"
+        },
+        {
+          "x": {
+            "value": 3.95,
+            "unit": "m"
+          },
+          "value": -10506.25,
+          "unit": "N.m"
+        },
+        {
+          "x": {
+            "value": 4.0,
+            "unit": "m"
+          },
+          "value": -10000.0,
+          "unit": "N.m"
+        },
+        {
+          "x": {
+            "value": 4.05,
+            "unit": "m"
+          },
+          "value": -9506.250000000002,
+          "unit": "N.m"
+        },
+        {
+          "x": {
+            "value": 4.1,
+            "unit": "m"
+          },
+          "value": -9025.000000000004,
+          "unit": "N.m"
+        },
+        {
+          "x": {
+            "value": 4.15,
+            "unit": "m"
+          },
+          "value": -8556.249999999996,
+          "unit": "N.m"
+        },
+        {
+          "x": {
+            "value": 4.2,
+            "unit": "m"
+          },
+          "value": -8099.999999999998,
+          "unit": "N.m"
+        },
+        {
+          "x": {
+            "value": 4.25,
+            "unit": "m"
+          },
+          "value": -7656.25,
+          "unit": "N.m"
+        },
+        {
+          "x": {
+            "value": 4.3,
+            "unit": "m"
+          },
+          "value": -7225.000000000002,
+          "unit": "N.m"
+        },
+        {
+          "x": {
+            "value": 4.35,
+            "unit": "m"
+          },
+          "value": -6806.250000000003,
+          "unit": "N.m"
+        },
+        {
+          "x": {
+            "value": 4.4,
+            "unit": "m"
+          },
+          "value": -6399.999999999996,
+          "unit": "N.m"
+        },
+        {
+          "x": {
+            "value": 4.45,
+            "unit": "m"
+          },
+          "value": -6006.249999999998,
+          "unit": "N.m"
+        },
+        {
+          "x": {
+            "value": 4.5,
+            "unit": "m"
+          },
+          "value": -5625.0,
+          "unit": "N.m"
+        },
+        {
+          "x": {
+            "value": 4.55,
+            "unit": "m"
+          },
+          "value": -5256.250000000001,
+          "unit": "N.m"
+        },
+        {
+          "x": {
+            "value": 4.6,
+            "unit": "m"
+          },
+          "value": -4900.000000000003,
+          "unit": "N.m"
+        },
+        {
+          "x": {
+            "value": 4.65,
+            "unit": "m"
+          },
+          "value": -4556.249999999998,
+          "unit": "N.m"
+        },
+        {
+          "x": {
+            "value": 4.7,
+            "unit": "m"
+          },
+          "value": -4224.999999999999,
+          "unit": "N.m"
+        },
+        {
+          "x": {
+            "value": 4.75,
+            "unit": "m"
+          },
+          "value": -3906.25,
+          "unit": "N.m"
+        },
+        {
+          "x": {
+            "value": 4.8,
+            "unit": "m"
+          },
+          "value": -3600.000000000001,
+          "unit": "N.m"
+        },
+        {
+          "x": {
+            "value": 4.85,
+            "unit": "m"
+          },
+          "value": -3306.2500000000023,
+          "unit": "N.m"
+        },
+        {
+          "x": {
+            "value": 4.9,
+            "unit": "m"
+          },
+          "value": -3024.999999999998,
+          "unit": "N.m"
+        },
+        {
+          "x": {
+            "value": 4.95,
+            "unit": "m"
+          },
+          "value": -2756.249999999999,
+          "unit": "N.m"
+        },
+        {
+          "x": {
+            "value": 5.0,
+            "unit": "m"
+          },
+          "value": -2500.0,
+          "unit": "N.m"
+        },
+        {
+          "x": {
+            "value": 5.05,
+            "unit": "m"
+          },
+          "value": -2256.250000000001,
+          "unit": "N.m"
+        },
+        {
+          "x": {
+            "value": 5.1,
+            "unit": "m"
+          },
+          "value": -2025.0000000000016,
+          "unit": "N.m"
+        },
+        {
+          "x": {
+            "value": 5.15,
+            "unit": "m"
+          },
+          "value": -1806.2499999999984,
+          "unit": "N.m"
+        },
+        {
+          "x": {
+            "value": 5.2,
+            "unit": "m"
+          },
+          "value": -1599.999999999999,
+          "unit": "N.m"
+        },
+        {
+          "x": {
+            "value": 5.25,
+            "unit": "m"
+          },
+          "value": -1406.25,
+          "unit": "N.m"
+        },
+        {
+          "x": {
+            "value": 5.3,
+            "unit": "m"
+          },
+          "value": -1225.0000000000007,
+          "unit": "N.m"
+        },
+        {
+          "x": {
+            "value": 5.35,
+            "unit": "m"
+          },
+          "value": -1056.2500000000011,
+          "unit": "N.m"
+        },
+        {
+          "x": {
+            "value": 5.4,
+            "unit": "m"
+          },
+          "value": -899.999999999999,
+          "unit": "N.m"
+        },
+        {
+          "x": {
+            "value": 5.45,
+            "unit": "m"
+          },
+          "value": -756.2499999999995,
+          "unit": "N.m"
+        },
+        {
+          "x": {
+            "value": 5.5,
+            "unit": "m"
+          },
+          "value": -625.0,
+          "unit": "N.m"
+        },
+        {
+          "x": {
+            "value": 5.55,
+            "unit": "m"
+          },
+          "value": -506.2500000000004,
+          "unit": "N.m"
+        },
+        {
+          "x": {
+            "value": 5.6,
+            "unit": "m"
+          },
+          "value": -400.0000000000007,
+          "unit": "N.m"
+        },
+        {
+          "x": {
+            "value": 5.65,
+            "unit": "m"
+          },
+          "value": -306.2499999999994,
+          "unit": "N.m"
+        },
+        {
+          "x": {
+            "value": 5.7,
+            "unit": "m"
+          },
+          "value": -224.99999999999974,
+          "unit": "N.m"
+        },
+        {
+          "x": {
+            "value": 5.75,
+            "unit": "m"
+          },
+          "value": -156.25,
+          "unit": "N.m"
+        },
+        {
+          "x": {
+            "value": 5.8,
+            "unit": "m"
+          },
+          "value": -100.00000000000017,
+          "unit": "N.m"
+        },
+        {
+          "x": {
+            "value": 5.85,
+            "unit": "m"
+          },
+          "value": -56.25000000000027,
+          "unit": "N.m"
+        },
+        {
+          "x": {
+            "value": 5.9,
+            "unit": "m"
+          },
+          "value": -24.999999999999822,
+          "unit": "N.m"
+        },
+        {
+          "x": {
+            "value": 5.95,
+            "unit": "m"
+          },
+          "value": -6.249999999999956,
+          "unit": "N.m"
+        },
+        {
+          "x": {
+            "value": 6.0,
+            "unit": "m"
+          },
+          "value": -0.0,
+          "unit": "N.m"
+        }
+      ],
+      "deflection": [
+        {
+          "x": {
+            "value": 0.0,
+            "unit": "m"
+          },
+          "value": 0.0,
+          "unit": "m"
+        },
+        {
+          "x": {
+            "value": 0.05,
+            "unit": "m"
+          },
+          "value": 6.9922688802083326e-06,
+          "unit": "m"
+        },
+        {
+          "x": {
+            "value": 0.1,
+            "unit": "m"
+          },
+          "value": 2.7813802083333327e-05,
+          "unit": "m"
+        },
+        {
+          "x": {
+            "value": 0.15,
+            "unit": "m"
+          },
+          "value": 6.223315429687499e-05,
+          "unit": "m"
+        },
+        {
+          "x": {
+            "value": 0.2,
+            "unit": "m"
+          },
+          "value": 0.0001100208333333333,
+          "unit": "m"
+        },
+        {
+          "x": {
+            "value": 0.25,
+            "unit": "m"
+          },
+          "value": 0.0001709493001302083,
+          "unit": "m"
+        },
+        {
+          "x": {
+            "value": 0.3,
+            "unit": "m"
+          },
+          "value": 0.00024479296874999995,
+          "unit": "m"
+        },
+        {
+          "x": {
+            "value": 0.35,
+            "unit": "m"
+          },
+          "value": 0.00033132820638020826,
+          "unit": "m"
+        },
+        {
+          "x": {
+            "value": 0.4,
+            "unit": "m"
+          },
+          "value": 0.00043033333333333324,
+          "unit": "m"
+        },
+        {
+          "x": {
+            "value": 0.45,
+            "unit": "m"
+          },
+          "value": 0.0005415886230468748,
+          "unit": "m"
+        },
+        {
+          "x": {
+            "value": 0.5,
+            "unit": "m"
+          },
+          "value": 0.0006648763020833332,
+          "unit": "m"
+        },
+        {
+          "x": {
+            "value": 0.55,
+            "unit": "m"
+          },
+          "value": 0.0007999805501302084,
+          "unit": "m"
+        },
+        {
+          "x": {
+            "value": 0.6,
+            "unit": "m"
+          },
+          "value": 0.0009466874999999998,
+          "unit": "m"
+        },
+        {
+          "x": {
+            "value": 0.65,
+            "unit": "m"
+          },
+          "value": 0.0011047852376302083,
+          "unit": "m"
+        },
+        {
+          "x": {
+            "value": 0.7,
+            "unit": "m"
+          },
+          "value": 0.001274063802083333,
+          "unit": "m"
+        },
+        {
+          "x": {
+            "value": 0.75,
+            "unit": "m"
+          },
+          "value": 0.0014543151855468748,
+          "unit": "m"
+        },
+        {
+          "x": {
+            "value": 0.8,
+            "unit": "m"
+          },
+          "value": 0.001645333333333333,
+          "unit": "m"
+        },
+        {
+          "x": {
+            "value": 0.85,
+            "unit": "m"
+          },
+          "value": 0.001846914143880208,
+          "unit": "m"
+        },
+        {
+          "x": {
+            "value": 0.9,
+            "unit": "m"
+          },
+          "value": 0.00205885546875,
+          "unit": "m"
+        },
+        {
+          "x": {
+            "value": 0.95,
+            "unit": "m"
+          },
+          "value": 0.002280957112630208,
+          "unit": "m"
+        },
+        {
+          "x": {
+            "value": 1.0,
+            "unit": "m"
+          },
+          "value": 0.002513020833333333,
+          "unit": "m"
+        },
+        {
+          "x": {
+            "value": 1.05,
+            "unit": "m"
+          },
+          "value": 0.0027548503417968748,
+          "unit": "m"
+        },
+        {
+          "x": {
+            "value": 1.1,
+            "unit": "m"
+          },
+          "value": 0.0030062513020833333,
+          "unit": "m"
+        },
+        {
+          "x": {
+            "value": 1.15,
+            "unit": "m"
+          },
+          "value": 0.0032670313313802072,
+          "unit": "m"
+        },
+        {
+          "x": {
+            "value": 1.2,
+            "unit": "m"
+          },
+          "value": 0.0035369999999999993,
+          "unit": "m"
+        },
+        {
+          "x": {
+            "value": 1.25,
+            "unit": "m"
+          },
+          "value": 0.0038159688313802076,
+          "unit": "m"
+        },
+        {
+          "x": {
+            "value": 1.3,
+            "unit": "m"
+          },
+          "value": 0.004103751302083332,
+          "unit": "m"
+        },
+        {
+          "x": {
+            "value": 1.35,
+            "unit": "m"
+          },
+          "value": 0.0044001628417968735,
+          "unit": "m"
+        },
+        {
+          "x": {
+            "value": 1.4,
+            "unit": "m"
+          },
+          "value": 0.004705020833333334,
+          "unit": "m"
+        },
+        {
+          "x": {
+            "value": 1.45,
+            "unit": "m"
+          },
+          "value": 0.0050181446126302065,
+          "unit": "m"
+        },
+        {
+          "x": {
+            "value": 1.5,
+            "unit": "m"
+          },
+          "value": 0.005339355468749999,
+          "unit": "m"
+        },
+        {
+          "x": {
+            "value": 1.55,
+            "unit": "m"
+          },
+          "value": 0.005668476643880207,
+          "unit": "m"
+        },
+        {
+          "x": {
+            "value": 1.6,
+            "unit": "m"
+          },
+          "value": 0.006005333333333332,
+          "unit": "m"
+        },
+        {
+          "x": {
+            "value": 1.65,
+            "unit": "m"
+          },
+          "value": 0.006349752685546874,
+          "unit": "m"
+        },
+        {
+          "x": {
+            "value": 1.7,
+            "unit": "m"
+          },
+          "value": 0.006701563802083331,
+          "unit": "m"
+        },
+        {
+          "x": {
+            "value": 1.75,
+            "unit": "m"
+          },
+          "value": 0.007060597737630207,
+          "unit": "m"
+        },
+        {
+          "x": {
+            "value": 1.8,
+            "unit": "m"
+          },
+          "value": 0.0074266875,
+          "unit": "m"
+        },
+        {
+          "x": {
+            "value": 1.85,
+            "unit": "m"
+          },
+          "value": 0.007799668050130207,
+          "unit": "m"
+        },
+        {
+          "x": {
+            "value": 1.9,
+            "unit": "m"
+          },
+          "value": 0.008179376302083333,
+          "unit": "m"
+        },
+        {
+          "x": {
+            "value": 1.95,
+            "unit": "m"
+          },
+          "value": 0.008565651123046874,
+          "unit": "m"
+        },
+        {
+          "x": {
+            "value": 2.0,
+            "unit": "m"
+          },
+          "value": 0.008958333333333332,
+          "unit": "m"
+        },
+        {
+          "x": {
+            "value": 2.05,
+            "unit": "m"
+          },
+          "value": 0.009357265706380206,
+          "unit": "m"
+        },
+        {
+          "x": {
+            "value": 2.1,
+            "unit": "m"
+          },
+          "value": 0.00976229296875,
+          "unit": "m"
+        },
+        {
+          "x": {
+            "value": 2.15,
+            "unit": "m"
+          },
+          "value": 0.010173261800130206,
+          "unit": "m"
+        },
+        {
+          "x": {
+            "value": 2.2,
+            "unit": "m"
+          },
+          "value": 0.010590020833333333,
+          "unit": "m"
+        },
+        {
+          "x": {
+            "value": 2.25,
+            "unit": "m"
+          },
+          "value": 0.011012420654296874,
+          "unit": "m"
+        },
+        {
+          "x": {
+            "value": 2.3,
+            "unit": "m"
+          },
+          "value": 0.01144031380208333,
+          "unit": "m"
+        },
+        {
+          "x": {
+            "value": 2.35,
+            "unit": "m"
+          },
+          "value": 0.011873554768880206,
+          "unit": "m"
+        },
+        {
+          "x": {
+            "value": 2.4,
+            "unit": "m"
+          },
+          "value": 0.012311999999999998,
+          "unit": "m"
+        },
+        {
+          "x": {
+            "value": 2.45,
+            "unit": "m"
+          },
+          "value": 0.012755507893880207,
+          "unit": "m"
+        },
+        {
+          "x": {
+            "value": 2.5,
+            "unit": "m"
+          },
+          "value": 0.01320393880208333,
+          "unit": "m"
+        },
+        {
+          "x": {
+            "value": 2.55,
+            "unit": "m"
+          },
+          "value": 0.013657155029296873,
+          "unit": "m"
+        },
+        {
+          "x": {
+            "value": 2.6,
+            "unit": "m"
+          },
+          "value": 0.014115020833333328,
+          "unit": "m"
+        },
+        {
+          "x": {
+            "value": 2.65,
+            "unit": "m"
+          },
+          "value": 0.014577402425130209,
+          "unit": "m"
+        },
+        {
+          "x": {
+            "value": 2.7,
+            "unit": "m"
+          },
+          "value": 0.015044167968749996,
+          "unit": "m"
+        },
+        {
+          "x": {
+            "value": 2.75,
+            "unit": "m"
+          },
+          "value": 0.015515187581380206,
+          "unit": "m"
+        },
+        {
+          "x": {
+            "value": 2.8,
+            "unit": "m"
+          },
+          "value": 0.015990333333333332,
+          "unit": "m"
+        },
+        {
+          "x": {
+            "value": 2.85,
+            "unit": "m"
+          },
+          "value": 0.016469479248046873,
+          "unit": "m"
+        },
+        {
+          "x": {
+            "value": 2.9,
+            "unit": "m"
+          },
+          "value": 0.016952501302083332,
+          "unit": "m"
+        },
+        {
+          "x": {
+            "value": 2.95,
+            "unit": "m"
+          },
+          "value": 0.017439277425130205,
+          "unit": "m"
+        },
+        {
+          "x": {
+            "value": 3.0,
+            "unit": "m"
+          },
+          "value": 0.017929687499999996,
+          "unit": "m"
+        },
+        {
+          "x": {
+            "value": 3.05,
+            "unit": "m"
+          },
+          "value": 0.01842361336263021,
+          "unit": "m"
+        },
+        {
+          "x": {
+            "value": 3.1,
+            "unit": "m"
+          },
+          "value": 0.018920938802083332,
+          "unit": "m"
+        },
+        {
+          "x": {
+            "value": 3.15,
+            "unit": "m"
+          },
+          "value": 0.019421549560546873,
+          "unit": "m"
+        },
+        {
+          "x": {
+            "value": 3.2,
+            "unit": "m"
+          },
+          "value": 0.01992533333333333,
+          "unit": "m"
+        },
+        {
+          "x": {
+            "value": 3.25,
+            "unit": "m"
+          },
+          "value": 0.020432179768880204,
+          "unit": "m"
+        },
+        {
+          "x": {
+            "value": 3.3,
+            "unit": "m"
+          },
+          "value": 0.020941980468749996,
+          "unit": "m"
+        },
+        {
+          "x": {
+            "value": 3.35,
+            "unit": "m"
+          },
+          "value": 0.021454628987630203,
+          "unit": "m"
+        },
+        {
+          "x": {
+            "value": 3.4,
+            "unit": "m"
+          },
+          "value": 0.02197002083333333,
+          "unit": "m"
+        },
+        {
+          "x": {
+            "value": 3.45,
+            "unit": "m"
+          },
+          "value": 0.022488053466796873,
+          "unit": "m"
+        },
+        {
+          "x": {
+            "value": 3.5,
+            "unit": "m"
+          },
+          "value": 0.02300862630208333,
+          "unit": "m"
+        },
+        {
+          "x": {
+            "value": 3.55,
+            "unit": "m"
+          },
+          "value": 0.023531640706380204,
+          "unit": "m"
+        },
+        {
+          "x": {
+            "value": 3.6,
+            "unit": "m"
+          },
+          "value": 0.024056999999999995,
+          "unit": "m"
+        },
+        {
+          "x": {
+            "value": 3.65,
+            "unit": "m"
+          },
+          "value": 0.024584609456380205,
+          "unit": "m"
+        },
+        {
+          "x": {
+            "value": 3.7,
+            "unit": "m"
+          },
+          "value": 0.025114376302083324,
+          "unit": "m"
+        },
+        {
+          "x": {
+            "value": 3.75,
+            "unit": "m"
+          },
+          "value": 0.02564620971679687,
+          "unit": "m"
+        },
+        {
+          "x": {
+            "value": 3.8,
+            "unit": "m"
+          },
+          "value": 0.026180020833333328,
+          "unit": "m"
+        },
+        {
+          "x": {
+            "value": 3.85,
+            "unit": "m"
+          },
+          "value": 0.0267157227376302,
+          "unit": "m"
+        },
+        {
+          "x": {
+            "value": 3.9,
+            "unit": "m"
+          },
+          "value": 0.02725323046875,
+          "unit": "m"
+        },
+        {
+          "x": {
+            "value": 3.95,
+            "unit": "m"
+          },
+          "value": 0.0277924610188802,
+          "unit": "m"
+        },
+        {
+          "x": {
+            "value": 4.0,
+            "unit": "m"
+          },
+          "value": 0.02833333333333333,
+          "unit": "m"
+        },
+        {
+          "x": {
+            "value": 4.05,
+            "unit": "m"
+          },
+          "value": 0.028875768310546876,
+          "unit": "m"
+        },
+        {
+          "x": {
+            "value": 4.1,
+            "unit": "m"
+          },
+          "value": 0.029419688802083323,
+          "unit": "m"
+        },
+        {
+          "x": {
+            "value": 4.15,
+            "unit": "m"
+          },
+          "value": 0.02996501961263021,
+          "unit": "m"
+        },
+        {
+          "x": {
+            "value": 4.2,
+            "unit": "m"
+          },
+          "value": 0.030511687499999992,
+          "unit": "m"
+        },
+        {
+          "x": {
+            "value": 4.25,
+            "unit": "m"
+          },
+          "value": 0.031059621175130205,
+          "unit": "m"
+        },
+        {
+          "x": {
+            "value": 4.3,
+            "unit": "m"
+          },
+          "value": 0.031608751302083335,
+          "unit": "m"
+        },
+        {
+          "x": {
+            "value": 4.35,
+            "unit": "m"
+          },
+          "value": 0.03215901049804686,
+          "unit": "m"
+        },
+        {
+          "x": {
+            "value": 4.4,
+            "unit": "m"
+          },
+          "value": 0.032710333333333334,
+          "unit": "m"
+        },
+        {
+          "x": {
+            "value": 4.45,
+            "unit": "m"
+          },
+          "value": 0.0332626563313802,
+          "unit": "m"
+        },
+        {
+          "x": {
+            "value": 4.5,
+            "unit": "m"
+          },
+          "value": 0.03381591796875,
+          "unit": "m"
+        },
+        {
+          "x": {
+            "value": 4.55,
+            "unit": "m"
+          },
+          "value": 0.03437005867513021,
+          "unit": "m"
+        },
+        {
+          "x": {
+            "value": 4.6,
+            "unit": "m"
+          },
+          "value": 0.03492502083333332,
+          "unit": "m"
+        },
+        {
+          "x": {
+            "value": 4.65,
+            "unit": "m"
+          },
+          "value": 0.035480748779296876,
+          "unit": "m"
+        },
+        {
+          "x": {
+            "value": 4.7,
+            "unit": "m"
+          },
+          "value": 0.03603718880208333,
+          "unit": "m"
+        },
+        {
+          "x": {
+            "value": 4.75,
+            "unit": "m"
+          },
+          "value": 0.0365942891438802,
+          "unit": "m"
+        },
+        {
+          "x": {
+            "value": 4.8,
+            "unit": "m"
+          },
+          "value": 0.037152,
+          "unit": "m"
+        },
+        {
+          "x": {
+            "value": 4.85,
+            "unit": "m"
+          },
+          "value": 0.0377102735188802,
+          "unit": "m"
+        },
+        {
+          "x": {
+            "value": 4.9,
+            "unit": "m"
+          },
+          "value": 0.03826906380208333,
+          "unit": "m"
+        },
+        {
+          "x": {
+            "value": 4.95,
+            "unit": "m"
+          },
+          "value": 0.03882832690429686,
+          "unit": "m"
+        },
+        {
+          "x": {
+            "value": 5.0,
+            "unit": "m"
+          },
+          "value": 0.03938802083333333,
+          "unit": "m"
+        },
+        {
+          "x": {
+            "value": 5.05,
+            "unit": "m"
+          },
+          "value": 0.03994810555013021,
+          "unit": "m"
+        },
+        {
+          "x": {
+            "value": 5.1,
+            "unit": "m"
+          },
+          "value": 0.04050854296874999,
+          "unit": "m"
+        },
+        {
+          "x": {
+            "value": 5.15,
+            "unit": "m"
+          },
+          "value": 0.0410692969563802,
+          "unit": "m"
+        },
+        {
+          "x": {
+            "value": 5.2,
+            "unit": "m"
+          },
+          "value": 0.041630333333333325,
+          "unit": "m"
+        },
+        {
+          "x": {
+            "value": 5.25,
+            "unit": "m"
+          },
+          "value": 0.04219161987304687,
+          "unit": "m"
+        },
+        {
+          "x": {
+            "value": 5.3,
+            "unit": "m"
+          },
+          "value": 0.04275312630208333,
+          "unit": "m"
+        },
+        {
+          "x": {
+            "value": 5.35,
+            "unit": "m"
+          },
+          "value": 0.043314824300130214,
+          "unit": "m"
+        },
+        {
+          "x": {
+            "value": 5.4,
+            "unit": "m"
+          },
+          "value": 0.04387668749999998,
+          "unit": "m"
+        },
+        {
+          "x": {
+            "value": 5.45,
+            "unit": "m"
+          },
+          "value": 0.0444386914876302,
+          "unit": "m"
+        },
+        {
+          "x": {
+            "value": 5.5,
+            "unit": "m"
+          },
+          "value": 0.045000813802083324,
+          "unit": "m"
+        },
+        {
+          "x": {
+            "value": 5.55,
+            "unit": "m"
+          },
+          "value": 0.045563033935546865,
+          "unit": "m"
+        },
+        {
+          "x": {
+            "value": 5.6,
+            "unit": "m"
+          },
+          "value": 0.04612533333333334,
+          "unit": "m"
+        },
+        {
+          "x": {
+            "value": 5.65,
+            "unit": "m"
+          },
+          "value": 0.046687695393880194,
+          "unit": "m"
+        },
+        {
+          "x": {
+            "value": 5.7,
+            "unit": "m"
+          },
+          "value": 0.04725010546874999,
+          "unit": "m"
+        },
+        {
+          "x": {
+            "value": 5.75,
+            "unit": "m"
+          },
+          "value": 0.0478125508626302,
+          "unit": "m"
+        },
+        {
+          "x": {
+            "value": 5.8,
+            "unit": "m"
+          },
+          "value": 0.04837502083333334,
+          "unit": "m"
+        },
+        {
+          "x": {
+            "value": 5.85,
+            "unit": "m"
+          },
+          "value": 0.048937506591796874,
+          "unit": "m"
+        },
+        {
+          "x": {
+            "value": 5.9,
+            "unit": "m"
+          },
+          "value": 0.04950000130208332,
+          "unit": "m"
+        },
+        {
+          "x": {
+            "value": 5.95,
+            "unit": "m"
+          },
+          "value": 0.050062500081380204,
+          "unit": "m"
+        },
+        {
+          "x": {
+            "value": 6.0,
+            "unit": "m"
+          },
+          "value": 0.05062499999999999,
+          "unit": "m"
+        }
+      ]
+    },
+    "extrema": {
+      "max_abs_shear": {
+        "value": 30000.0,
+        "position": {
+          "value": 0.0,
+          "unit": "m"
+        },
+        "unit": "N"
+      },
+      "max_abs_moment": {
+        "value": 90000.0,
+        "position": {
+          "value": 0.0,
+          "unit": "m"
+        },
+        "unit": "N.m"
+      },
+      "max_abs_deflection": {
+        "value": 0.05062499999999999,
+        "position": {
+          "value": 6.0,
+          "unit": "m"
+        },
+        "unit": "m"
+      }
+    },
+    "validation": {
+      "state": "numerical_warning",
+      "checks": [
+        {
+          "name": "vertical_force_equilibrium",
+          "passed": true,
+          "tolerance": 1e-06,
+          "absolute_error": 0.0
+        },
+        {
+          "name": "moment_equilibrium",
+          "passed": true,
+          "tolerance": 1e-06,
+          "absolute_error": 0.0
+        },
+        {
+          "name": "support_boundary_conditions",
+          "passed": false,
+          "tolerance": 1e-06,
+          "absolute_error": 0.0
+        },
+        {
+          "name": "analytical_reference_Mmax",
+          "passed": true,
+          "tolerance": 1e-06,
+          "absolute_error": 0.0,
+          "relative_error": 0.0
+        },
+        {
+          "name": "analytical_reference_vmax",
+          "passed": true,
+          "tolerance": 1e-06,
+          "absolute_error": 0.0,
+          "relative_error": 1.3706457094137737e-16
+        }
+      ]
+    },
+    "warnings": [
+      "One or more scientific validation checks did not pass."
+    ],
+    "solver": {
+      "method": "analytical",
+      "version": "0.1.0"
+    }
+  },
+  "provenance": {
+    "generator": "scientific_engine.analytical.solve",
+    "solver_version": "0.1.0"
+  }
+}

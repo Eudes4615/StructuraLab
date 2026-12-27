@@ -1,0 +1,42 @@
+@import "tailwindcss";
+
+/*
+ * PROPOSED visual identity (no official StructuraLab identity exists in the repo yet).
+ * 5 colours: drafting paper, ink, graphite, cobalt (computed data), amber (amplified / attention).
+ */
+:root {
+  --background: #f5f6f8;
+  --foreground: #101826;
+  --card: #ffffff;
+  --muted-foreground: #5a6474;
+  --border: #dde1e8;
+  --grid: #eceef2;
+  --primary: #1f4fd1;
+  --primary-foreground: #ffffff;
+  --accent: #c77700;
+  --accent-foreground: #101826;
+  --ring: #1f4fd1;
+  --radius: 0.5rem;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-grid: var(--grid);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-ring: var(--ring);
+  --radius-lg: var(--radius);
+  --font-sans: var(--font-plex-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-plex-mono), ui-monospace, monospace;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+}

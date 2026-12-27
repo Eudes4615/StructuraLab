@@ -1,0 +1,68 @@
+{
+  "request": {
+    "schema_version": "1.0",
+    "simulation_id": "ERR-INVALID-GEOMETRY",
+    "model": {
+      "type": "beam_2d_euler_bernoulli",
+      "support_configuration": "simply_supported",
+      "geometry": {
+        "length": {
+          "value": -1.0,
+          "unit": "m"
+        }
+      },
+      "material": {
+        "young_modulus": {
+          "value": 200000000000.0,
+          "unit": "Pa"
+        }
+      },
+      "section": {
+        "second_moment_of_area": {
+          "value": 8e-05,
+          "unit": "m^4"
+        }
+      }
+    },
+    "loads": [
+      {
+        "id": "P1",
+        "type": "point_force",
+        "magnitude": {
+          "value": 12000,
+          "unit": "N"
+        },
+        "position": {
+          "value": 3.0,
+          "unit": "m"
+        }
+      }
+    ],
+    "solver": {
+      "method": "analytical",
+      "sample_count": 121,
+      "relative_tolerance": 1e-06
+    },
+    "metadata": {
+      "source": "v0-p2-a3-fixture",
+      "client_version": "0.1"
+    }
+  },
+  "result": {
+    "schema_version": "1.0",
+    "simulation_id": "ERR-INVALID-GEOMETRY",
+    "status": "error",
+    "error": {
+      "code": "INVALID_GEOMETRY",
+      "message": "Beam length must be strictly positive.",
+      "details": {
+        "field": "model.geometry.length.value",
+        "constraint": "> 0"
+      }
+    }
+  },
+  "provenance": {
+    "generator": "scientific_engine.analytical.solve",
+    "solver_version": "0.1.0"
+  }
+}
