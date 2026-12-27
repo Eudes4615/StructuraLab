@@ -1,12 +1,21 @@
-# Contrats partagés — décisions préalables obligatoires
+# Journal de décision — contrats partagés StructuraLab
 
-**Statut :** WAITING_DEPENDENCY — aucun schéma JSON canonique publié dans cette branche.
+**Statut :** APPROVED_FOR_MVP — décision du responsable du projet datée du 27 décembre 2026 (commentaire sur la PR #10).
 
-Les documents existants `contracts/simulation.schema.md` et `contracts/api.md` décrivent une proposition v0.1 fondée sur `model.support_configuration`, des objets `Quantity` en SI (N, Pa, N/m, m^4) et une réponse détaillée avec `diagrams`/ `extrema`.
+Le payload détaillé v1.0 déjà décrit dans `contracts/simulation.schema.md` et `contracts/api.md` est retenu. Aucun second schéma compact concurrent ne doit être créé pour le MVP.
 
-Les directives générales de la mission demandent parallèlement une requête `beam: {length, E, I}`, une liste `supports: [{type, x}]`, des unités de référence `m, kN, kPa`, les symboles `N, V, M, w`, et un résultat `internal: {x, N, V, M}` / `deformation: {x, w, theta}`.
+## Décisions approuvées
 
-Créer des fichiers JSON Schema avant arbitrage produirait deux contrats concurrents et risquerait de casser les travaux du moteur, de l'API et du frontend. Cette tâche reste donc ouverte jusqu'à décision du responsable humain.
+1. **Structure :** conserver le contrat détaillé `SimulationRequest` / `SimulationResult` v1.0.
+2. **Unités :** unités SI dans les échanges avec le moteur et l'API ; toute conversion d'affichage (par exemple N vers kN ou Pa vers kPa) doit être explicite.
+3. **Déplacement :** conserver le symbole `v`, positif vers le bas.
+4. **Résultat :** conserver la structure détaillée `diagrams`, `extrema` et `validation`.
+5. **Appuis :** limiter v1.0 aux configurations complètes `simply_supported` et `cantilever`. L'extension candidate `supports[]` et les appuis individuels sont hors périmètre de cette approbation.
+6. **Erreurs HTTP :** HTTP 200 pour les erreurs métier/scientifiques avec `status: error` ; HTTP 400 pour un JSON syntaxiquement mal formé ; HTTP 422 avec `INVALID_REQUEST` pour un JSON lisible mais structurellement invalide.
+
+## Portée et limites de la décision
+
+Cette approbation fixe le contrat du MVP. Elle ne signifie pas que tous les composants l'implémentent déjà, que les tests contractuels ont été exécutés, ni que toutes les conventions scientifiques ont reçu une revue indépendante. Les tests et vérifications restent à exécuter sur le commit de livraison.
 
 ## Décisions requises
 
