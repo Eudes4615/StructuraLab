@@ -1,0 +1,1 @@
+"""StructuraLab backend package."""

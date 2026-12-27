@@ -1,46 +1,48 @@
 # API StructuraLab — contrat cible et état d’implémentation
 
-**Statut :** documentation de travail fondée sur `contracts/api.md` et `contracts/simulation.schema.md` tels qu’observés le 27 décembre 2026. Les deux documents marquent leur contrat v0.1 comme provisoire/à confirmer. Les responsables humain, technique et scientifique doivent le valider avant de le traiter comme norme stable.
+**Statut :** photographie au 27 décembre 2026. Les décisions MVP relatives au payload détaillé v1.0, aux unités SI, au signe, aux résultats et aux erreurs HTTP ont été approuvées par le responsable humain. Les PR #11 et #12 restent ouvertes; les tolérances scientifiques et l’état numérique des consoles nécessitent encore une revue.
 
-> **Important :** les routes ci-dessous sont décrites dans le contrat, mais aucun serveur/API backend n’existe actuellement dans l’arbre du dépôt. Les exemples décrivent la forme attendue et ne sont pas des appels testés à un service actif.
+> **Important :** un squelette FastAPI et des modèles Pydantic v1.0 existent désormais dans `backend/`. Aucun endpoint métier n’est encore implémenté. Les exemples ci-dessous décrivent la forme attendue et ne sont pas des appels testés à un service actif.
 
 ## Routes prévues
 
 | Méthode | Route | Rôle prévu | État dans le dépôt |
 |---|---|---|---|
-| `GET` | `/health` | Vérifier que le serveur répond ; réponse `{ "status": "ok" }` | Non implémentée |
-| `POST` | `/simulate` | Valider une requête de poutre et renvoyer le résultat du moteur | Non implémentée côté HTTP ; un solveur Python interne existe |
-| `POST` | `/tutor/ask` | Recevoir une question et un `SimulationResult` pour produire une explication/citations | Non implémentée ; aucun service de tuteur/RAG identifié |
+| `GET` | `/health` | Vérifier que le serveur répond; réponse `{ "status": "ok" }` | Non implémentée; réservée à l’intégration coordonnée des endpoints |
+| `POST` | `/simulate` | Valider une requête et appeler le moteur | Non implémentée côté HTTP; un solveur Python interne existe |
+| `POST` | `/tutor/ask` | Recevoir une question et un `SimulationResult` pour produire une explication/citations | Non implémentée; aucun service tuteur/RAG identifié |
+
+Les modèles Pydantic de `SimulationRequest` et de `SimulationResult` se trouvent dans `backend/app/models/simulation.py`. Ils valident la forme, les champs et les unités, mais ne remplacent ni la validation métier ni les tests HTTP. L’implémentation des routes reste du ressort du responsable principal des endpoints.
 
 ## Simulation
 
-Le format normatif proposé est détaillé dans `contracts/simulation.schema.md`. Résumé :
+Le format v1.0 est décrit dans `contracts/simulation.schema.md` et les décisions MVP sont détaillées dans la PR #11. Résumé :
 
-- Une requête contient `schema_version: "1.0"`, `model`, et une liste `loads`.
-- Le modèle de poutre inclut `type`, `support_configuration`, `geometry.length`, `material.young_modulus` et `section.second_moment_of_area`.
-- Les grandeurs sont des objets `{ "value": nombre, "unit": chaîne }`, en SI (`m`, `Pa`, `m^4`, `N`, `N/m`).
-- Le type de modèle pris en charge par le contrat est `beam_2d_euler_bernoulli`; les configurations d’appui prévues sont `simply_supported` et `cantilever`.
-- Les charges sont `point_force` ou `uniformly_distributed_load`, avec position(s) et unités adaptées.
+- Une requête contient `schema_version: "1.0"`, `model` et une liste `loads`.
+- Le modèle comprend `type`, `support_configuration`, `geometry.length`, `material.young_modulus` et `section.second_moment_of_area`.
+- Les quantités sont des objets `{ "value": nombre, "unit": chaîne }`, en SI (`m`, `Pa`, `m^4`, `N`, `N/m`).
+- Le modèle est `beam_2d_euler_bernoulli`; les configurations canoniques sont `simply_supported` et `cantilever`.
+- Les charges sont `point_force` ou `uniformly_distributed_load`, avec les positions adaptées.
 
-La structure de réponse de succès contient `status`, `simulation_id`, `model`, `units`, `reactions`, `diagrams`, `extrema`, `validation`, `warnings` et `solver`, selon le schéma. Une erreur métier est représentée par `status: "error"` et `error.code`/`error.message`, sans valeurs de résultats partiels.
+La réponse de succès contient `status`, `simulation_id`, `model`, `units`, `reactions`, `diagrams`, `extrema`, `validation`, `warnings` et `solver`, selon le schéma. Une erreur métier est représentée par `status: "error"` et `error.code`/`error.message`, sans résultat partiel.
 
-Exemples de codes métier listés dans le contrat : `UNSTABLE`, `INSUFFICIENT_SUPPORTS`, `INVALID_GEOMETRY`, `SINGULAR`, `INVALID_LOAD`, `MISSING_MATERIAL`, `INVALID_REQUEST`, `UNSUPPORTED_MODEL`. Les quatre premiers sont des refus explicitement exigés par les directives de mission ; leur implémentation API n’est pas encore vérifiée.
+Codes d’erreur du contrat : `UNSTABLE`, `INSUFFICIENT_SUPPORTS`, `INVALID_GEOMETRY`, `SINGULAR`, `INVALID_LOAD`, `MISSING_MATERIAL`, `INVALID_REQUEST` et `UNSUPPORTED_MODEL`. Leur traitement par HTTP n’est pas encore implémenté.
 
 ## Comportement HTTP prévu
 
-D’après `contracts/api.md` :
+Selon `contracts/api.md` :
 
 - `200` : résultat de calcul ou erreur scientifique/métier dans l’enveloppe `SimulationResult`.
 - `400` : corps JSON illisible.
 - `422` : structure non conforme, avec `INVALID_REQUEST`.
 - `500` : erreur interne imprévue, pas une erreur de modèle.
-- Pour `/tutor/ask`, `503` est prévu si le fournisseur de modèle est indisponible ou expire ; longueur maximale de question proposée : 2 000 caractères.
+- Pour `/tutor/ask`, `503` est prévu si le fournisseur de modèle est indisponible ou expire; longueur maximale de question : 2 000 caractères.
 
-Ce comportement est une spécification, pas une preuve qu’il est déjà servi.
+Le comportement reste une spécification, pas une preuve qu’il est déjà servi. Les routes doivent convertir les erreurs de validation structurelle au format contractuel et ne pas laisser les valeurs physiques invalides être traitées par défaut comme une erreur de transport.
 
-## Exemple de requête conforme à la forme actuelle proposée
+## Exemple de requête v1.0
 
-Cet exemple illustre uniquement la structure du contrat (poutre simplement appuyée, force ponctuelle au milieu). Il ne constitue pas un résultat calculé :
+Cet exemple illustre uniquement la structure contractuelle (poutre simplement appuyée, force ponctuelle au milieu); il ne constitue pas un résultat calculé :
 
 ```json
 {
@@ -63,12 +65,10 @@ Cet exemple illustre uniquement la structure du contrat (poutre simplement appuy
 }
 ```
 
-## Écart d’interface à arbitrer avant intégration
+## Appuis et interface
 
-La mission frontend demande des appuis manipulables individuellement (`pin`, `roller`, `fixed`), alors que le schéma présent expose seulement une configuration `simply_supported`/`cantilever`, sans liste d’appuis ni positions. Il faut décider avec les responsables si le contrat est élargi/clarifié, ou si le MVP limite l’éditeur aux deux configurations codées. Ne pas envoyer un objet `supports` non spécifié, ni traduire silencieusement des cas arbitraires.
+Les six choix approuvés limitent le MVP aux mappages canoniques suivants : `pin@0 + roller@L` vers `simply_supported`, et `fixed@0 + extrémité libre@L` vers `cantilever`. Le payload ne reçoit pas `pin`, `roller`, `fixed` ni une liste `supports[]`; les combinaisons arbitraires ne sont pas prises en charge par v1.0. Toute extension nécessitera une nouvelle décision et un schéma versionné.
 
-Les exigences de haut niveau formulées dans la mission (objet `beam` compact avec longueur, E et I) diffèrent aussi du schéma détaillé versionné présent dans le dépôt. Toute génération de types partagés ou mapping frontend doit attendre une validation de contrat.
+## Usage direct du moteur
 
-## Usage direct du moteur existant
-
-Un solveur Python est disponible sous `scientific_engine/analytical/beam_solver.py` avec une fonction `solve(request)`. Cette fonction n’est pas une route HTTP et ne remplace pas l’API. Son entrée/sortie suit la forme du schéma courant ; pour le périmètre réellement accepté, consulter son code et les tests `scientific_engine/tests/`. L’API doit être intégrée par le responsable des endpoints et testée séparément.
+Le solveur Python se trouve dans `scientific_engine/analytical/beam_solver.py` et expose `solve(request)`. Ce n’est pas une route HTTP et cela ne remplace pas l’API. L’intégration par endpoint devra être coordonnée et testée séparément.
