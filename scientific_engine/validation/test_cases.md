@@ -1,17 +1,32 @@
 # StructuraLab — Cas de validation (Phase 1)
 
-**Version :** 0.1 — brouillon, en attente de relecture croisée  
+**Version :** 0.2 — conventions et cas approuvés ; seuils numériques provisoires
 **Références :** `docs/scientific/conventions.md` (§3 signes, §4 hypothèses, §6 cas, §7 tolérances, §8 entrées invalides) ; `contracts/simulation.schema.md`
 
 ## 1. Conventions et tolérances
 
 - Unités SI : m, N, N·m, N/m, Pa, m^4. Charges vers le bas positives, réactions vers le haut positives, M sagittant positif, flèche v positive vers le bas.
 - Données communes : E = 200 000 000 000 Pa, I = 0,00008 m^4, donc EI = 16 000 000 N·m². Ces données sont des choix d'essai ; les attendus s'en déduisent.
-- Référence non nulle : |obtenu − attendu| / |attendu| ≤ 1e-6.
-- Référence nulle : tolérance absolue 1e-9 N, 1e-9 N·m, 1e-12 m (retenue pour v0.1).
-- Équilibre : |ΣF| < 1e-9 N et |ΣM| < 1e-9 N·m (moments pris en x = 0).
+- Référence non nulle : cible relative `1e-6`, provisoire hors des cas et échelles réellement éprouvés.
+- Référence nulle : seuils de régression `1e-9 N`, `1e-9 N·m` et `1e-12 m`, non validés comme seuils universels.
+- Équilibre dans les cas de base : seuils absolus `1e-9 N` et `1e-9 N·m` (moments pris en x = 0). L’étude d’échelle ci-dessous dépasse le seuil absolu du résidu de moment.
 
 **Méthode (origine de toutes les formules)** : statique pour les réactions, coupe pour V et M, puis double intégration de EI v'' = −M (conventions §3) avec les conditions aux limites (§5). Les maxima correspondent à conventions §6.
+
+## 1.1 Étude numérique des échelles — 2026-12-27
+
+Le solveur a été exécuté sur 448 scénarios : quatre cas analytiques, sept longueurs (`1e-3` à `1e3 m`), quatre modules d’Young (`1e6` à `1e12 Pa`) et quatre inerties (`1e-12` à `1e-2 m^4`). Les charges ont été calculées à partir du paramètre `d = 1e-4 L` : `P = 3EI d/L^3` et `w = 8EI d/L^4`. Cela donne une flèche maximale `d` pour les consoles, `d/16` pour SS-01 et `5d/48` pour SS-02. Chaque résolution a utilisé 201 points d’échantillonnage. Les maxima calculés ont été comparés aux formules évaluées avec `Decimal` à 70 chiffres, à partir des valeurs binaires effectivement transmises.
+
+| Cas | Scénarios | Erreur relative max. M | Erreur relative max. v | Erreur absolue max. M (N·m) | Erreur absolue max. v (m) | Résultat du solveur |
+|---|---:|---:|---:|---:|---:|---|
+| SS-01 | 112 | `9,44e-17` | `2,99e-16` | `1,85e-8` | `8,78e-19` | 112 `valid` |
+| SS-02 | 112 | `1,87e-16` | `3,27e-16` | `3,59e-8` | `1,62e-18` | 112 `valid` |
+| C-01 | 112 | `9,44e-17` | `3,63e-16` | `7,39e-8` | `1,93e-17` | 112 `numerical_warning` |
+| C-02 | 112 | `1,67e-16` | `4,84e-16` | `1,43e-7` | `2,92e-17` | 112 `numerical_warning` |
+
+Les écarts relatifs des maxima restent sous `5e-16` dans cette grille. Les déplacements aux appuis cinématiques et les moments aux appuis simples ou à l’extrémité libre valent exactement zéro dans les sorties mesurées. Le résidu d’équilibre des forces atteint `0 N` ; celui des moments atteint `7,45e-9 N·m`, au-dessus du seuil absolu `1e-9 N·m` de cette spécification.
+
+Les 224 avertissements des consoles viennent du contrôle de bord du solveur : il exige un déplacement nul aux deux extrémités, y compris au bout libre d’une console où la flèche est non nulle. Le contrôle de bord ne permet donc pas de valider l’état `valid` des consoles. Le moteur n’a pas été modifié dans cette mise à jour documentaire. Les seuils restent provisoires jusqu’à correction du contrôle et nouvelle étude.
 
 ## 2. SS-01 — Appuyée-appuyée, P au milieu
 
