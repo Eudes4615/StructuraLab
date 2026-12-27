@@ -1,8 +1,10 @@
 # StructuraLab — Conventions de modélisation scientifique
 **Fichier cible :** `docs/scientific/conventions.md`  
-**Version :** 0.1 — Phase 1, fondations scientifiques  
-**Statut :** Proposition de référence à valider avant implémentation  
+**Version :** 0.2 — revue des conventions et cas analytiques
+**Statut :** conventions de signe et quatre cas analytiques approuvés par le responsable humain le 2026-12-27 ; tolérances numériques encore provisoires après l’étude du solveur
 **Domaine couvert :** poutres droites, théorie d'Euler–Bernoulli, comportement élastique linéaire
+
+Le responsable humain a explicitement approuvé la convention de signe complète et les quatre cas analytiques de référence. Les charges ascendantes et les couples ponctuels restent hors du périmètre initial. L’approbation ne valide pas à elle seule les seuils numériques, qui doivent être justifiés par les résultats du solveur.
 
 ---
 
@@ -149,7 +151,11 @@ Le solveur doit vérifier et exposer au minimum :
 7. respect des conditions aux limites ;
 8. comparaison aux solutions analytiques de référence.
 
-Pour les cas analytiques, la tolérance relative cible est `1e-6`. Pour les références nulles, les tolérances absolues v0.1 retenues dans `scientific_engine/validation/test_cases.md` sont : `1e-9 N` pour les forces, `1e-9 N·m` pour les moments et `1e-12 m` pour les déplacements. Ces seuils sont des critères de tests de référence en double précision, pas des garanties universelles pour toute échelle ou tout modèle. Le rapport de validation doit préciser les grandeurs comparées, les unités et les erreurs observées.
+La cible relative des cas analytiques est `1e-6`. Les seuils absolus des références nulles (`1e-9 N`, `1e-9 N·m` et `1e-12 m`) restent provisoires hors des échelles testées. L’étude du 2026-12-27 a comparé 448 résultats aux formules analytiques calculées avec `Decimal` : les erreurs relatives maximales des moments et flèches sont restées sous `5e-16`, mais le résidu absolu d’équilibre des moments a atteint `7,45e-9 N·m`, au-delà du seuil de test `1e-9 N·m`.
+
+Le solveur utilise actuellement une constante unique `ABS_TOLERANCE = 1e-9`, sans seuil distinct par unité. Il l’emploie aussi pour le contrôle de déplacement aux limites, alors que les tests définissent `1e-12 m` pour une référence nulle de flèche. Les contrôles d’équilibre combinent le plancher absolu avec une tolérance relative dépendant de l’échelle ; ils n’appliquent donc pas les mêmes critères absolus que la spécification de test.
+
+Les 224 simulations de console ont toutes renvoyé `numerical_warning`. Le contrôle de bord exige à tort un déplacement nul aux deux extrémités d’une console, y compris à son extrémité libre. Le moteur n’a pas été modifié dans cette mise à jour documentaire. Les seuils restent provisoires jusqu’à correction de ce contrôle et répétition de l’étude ; le détail des scénarios et mesures figure dans `scientific_engine/validation/test_cases.md`.
 
 ## 8. Entrées invalides et limites
 
@@ -176,15 +182,10 @@ Un résultat de simulation doit exposer :
 - les contrôles d'équilibre et de cohérence ;
 - les avertissements éventuels et la version du solveur.
 
-## 10. Décisions d'implémentation à figer avec le contrat API
+## 10. Décisions scientifiques et périmètre validés
 
-Les points suivants doivent être confirmés avant stabilisation du schéma d'entrée/sortie :
-- représentation des charges ponctuelles et réparties ;
-- sérialisation des unités ;
-- représentation des valeurs à gauche et à droite d'une discontinuité ;
-- choix des tolérances absolues ;
-- prise en charge des charges ascendantes et des couples ponctuels.
+Le responsable humain a approuvé la convention complète de signe et les quatre cas analytiques de référence le 2026-12-27. Les charges ascendantes et les couples ponctuels sont explicitement exclus du périmètre initial. Les tolérances absolues et l’état numérique des consoles restent en attente de la correction du contrôle de bord par le responsable du moteur.
 
 ---
 
-**Statut de validation :** document rédigé et complété avec la convention du moment de réaction et les tolérances absolues v0.1 ; non encore validé par exécution du solveur ni par revue indépendante. Les cas de référence et les conventions doivent être testés avant d'être considérés comme un contrat scientifique définitivement approuvé.
+**Statut de validation :** la convention de signe et les quatre cas analytiques sont approuvés par le responsable humain. Les 22 tests de `scientific_engine/tests` passent. L’étude de 448 scénarios confirme la précision relative des maxima dans la grille testée, mais relève un résidu de moment supérieur au seuil absolu et des avertissements erronés pour toutes les consoles. Les tolérances restent donc provisoires ; le solveur n’a pas été modifié.
