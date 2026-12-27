@@ -19,8 +19,11 @@ Les décisions ci-dessous sont des propositions cohérentes avec les conventions
 | Unités | SI exclusivement dans le contrat moteur : m, N, N·m, N/m, Pa, m⁴, rad | Alignement direct avec `docs/scientific/conventions.md`. Toute conversion d'interface doit être faite avant l'appel au moteur. Chaque grandeur reste accompagnée de son unité. |
 | Statuts | Enveloppe : `status: "ok"\|"error"`, avec `error.code` en cas d'échec | Sépare le succès de l'échec technique/scientifique. Les états du §8 du document scientifique sont conservés dans `validation.state`. |
 | Cinquième cas « P excentrée » | P2 : hors des cas de référence obligatoires de la v0.1 | Les charges ponctuelles peuvent déjà être positionnées à une abscisse quelconque dans le modèle si le solveur le prend en charge. Le benchmark dédié « P excentrée » ne devient pas un critère P0 tant qu'il n'est pas validé. |
+| Appuis individuels | Non représentés par le payload v1.0 ; une extension candidate est décrite au §10 sans modifier le schéma normatif v1.0 | Évite de confondre une catégorie d'appui d'interface avec les configurations complètes effectivement reconnues par le moteur. |
 
-**Décision requise :** le responsable doit confirmer ou modifier ces trois propositions avant gel du contrat. En attendant, les implémenteurs doivent les traiter comme des choix provisoires de version 0.1.
+**Décision requise :** le responsable doit confirmer ou modifier les propositions du tableau avant gel du contrat. La proposition d'évolution des appuis §10.1 doit aussi être examinée séparément. En attendant, les choix de sérialisation décrits dans le schéma normatif restent ceux de la version 0.1 et toutes les extensions demeurent non approuvées.
+
+La clarification sur les appuis du tableau et la proposition de versionnement du §10 sont également soumises à validation. Elles ne rendent pas l'extension candidate valide dans `schema_version: "1.0"`.
 
 ### 1.1 Principes de sérialisation
 
@@ -28,7 +31,7 @@ Les décisions ci-dessous sont des propositions cohérentes avec les conventions
 - Les valeurs numériques sont exprimées en SI. Les champs de quantité portent néanmoins un champ `unit` explicite afin d'éviter toute interprétation implicite.
 - Les identifiants sont des chaînes opaques, non utilisées comme valeurs physiques.
 - Les positions sont mesurées depuis l'extrémité gauche, suivant l'axe global `x`.
-- Le déplacement transversal `v) est positif vers le bas ; les charges descendantes sont positives et les réactions ascendantes sont positives.
+- Le déplacement transversal `v` est positif vers le bas ; les charges descendantes sont positives et les réactions ascendantes sont positives.
 - Les propriétés `E` et `I` sont constantes sur toute la poutre dans cette version.
 - Le poids propre n'est pas ajouté automatiquement.
 - Les propriétés et unités ne doivent jamais être devinées par le moteur.
@@ -80,8 +83,8 @@ Les décisions ci-dessous sont des propositions cohérentes avec les conventions
 7. Une charge répartie doit avoir `start_position` et `end_position`, et ne doit pas avoir `position`.
 8. Les identifiants de charges doivent être uniques.
 9. Les valeurs de charge peuvent être positives ou négatives ; elles doivent être finies.
-10. La configuration d'appuis doit correspondre à un cas implémenté. Les configurations inconnues ne doivent pas être interprétées comme des appuis libres ou encastrés par défaut.
-11. Pour `simply_supported`, les conditions cinématiques et statiques sont celles du §5.1 de `docs/scientific/conventions.md`. Pour `cantilever`, celles du §5.2, avec prise en compte des actions terminales.
+10. Dans v1.0, `model.support_configuration` accepte uniquement `simply_supported` et `cantilever`. Les valeurs `pin`, `roller` et `fixed`, seules ou dans un tableau, sont invalides pour ce schéma et ne sont pas reconnues par le solveur actuel.
+11. Pour `simply_supported`, les conditions cinématiques et statiques sont celles du §5.1 de `docs/scientific/conventions.md`. Pour `cantilever`, celles du §5.2, avec prise en compte des actions terminales. Ces noms désignent des configurations complètes, pas des appuis individuels.
 12. Les champs inconnus sont rejetés dans cette version (`additionalProperties: false`).
 
 ---
@@ -205,19 +208,19 @@ Le schéma ci-dessous est normatif pour la structure des données. Les contraint
     "positiveLength": {
       "allOf": [
         { "$ref": "#/$defs/length" },
-        { "properties": { "value": { "type": "number" } } }
+        { "properties": { "value": { "type": "number", "exclusiveMinimum": 0 } } }
       ]
     },
     "youngModulus": {
       "allOf": [
         { "$ref": "#/$defs/quantity" },
-        { "properties": { "unit": { "const": "Pa" }, "value": { "type": "number" } } }
+        { "properties": { "unit": { "const": "Pa" }, "value": { "type": "number", "exclusiveMinimum": 0 } } }
       ]
     },
     "secondMomentOfArea": {
       "allOf": [
         { "$ref": "#/$defs/quantity" },
-        { "properties": { "unit": { "const": "m^4" }, "value": { "type": "number" } } }
+        { "properties": { "unit": { "const": "m^4" }, "value": { "type": "number", "exclusiveMinimum": 0 } } }
       ]
     },
     "force": {
@@ -760,9 +763,31 @@ Le client doit afficher le message d'erreur, pas un diagramme ou une valeur calc
 - Les charges ponctuelles et uniformément réparties sont les seules charges couvertes par cette version.
 - Les couples ponctuels, charges variables, charges thermiques, poids propre automatique et combinaisons de charges sont hors périmètre.
 - Les supports sont exprimés par une configuration prédéfinie, pas par une liste arbitraire de degrés de liberté.
+- `schema_version: "1.0"` n'accepte que `model.support_configuration = "simply_supported" | "cantilever"`. Il n'accepte pas les mots-clés UI `pin`, `roller` ou `fixed`; les transmettre comme configuration produit une erreur de validation de requête.
+- Le moteur transverse Euler–Bernoulli actuel ne modélise pas le degré de liberté axial. Dans ce modèle, `pin` et `roller` empêchent tous deux la translation verticale et autorisent la rotation; leur différence de retenue horizontale n'est donc pas calculable ou restituable par le contrat courant.
+- Une correspondance pédagogique possible, à valider, est : `simply_supported` ↔ `pin` en `x=0` + `roller` en `x=L`; `cantilever` ↔ `fixed` en `x=0` avec extrémité `x=L` libre. Il s'agit d'une équivalence de réponse en flexion pour les cas canoniques, pas d'une équivalence générale de degrés de liberté.
 - Le cinquième cas de référence « poutre simplement appuyée avec force ponctuelle excentrée » est classé P2. Une charge ponctuelle à position intérieure quelconque ne doit toutefois être acceptée en P0 que si le solveur et ses tests gèrent correctement la discontinuité à cette position.
 - Le champ `solver.method` est limité à `analytical` dans ce contrat initial. Une méthode numérique nécessitera une extension versionnée et des champs de diagnostic adaptés.
 - Les tolérances absolues, la stratégie de priorité des codes d'erreur et la forme exacte des détails d'erreur doivent être fixées par revue technique.
 - Le contrat n'implique pas que les fonctionnalités décrites soient déjà implémentées.
 
-**Statut :** contrat v0.1 rédigé et décisions provisoires consolidées, non encore validé par un validateur JSON Schema, par le solveur ou par une revue indépendante. Il doit être relu conjointement avec `docs/scientific/conventions.md` avant d'être considéré comme stable.
+### 10.1 Proposition non normative d'évolution des appuis (candidat v2.0)
+
+Pour permettre à un client de décrire des appuis individuels sans surcharger `support_configuration`, proposition de remplacer ce champ dans une future version majeure par `model.supports[]`. Ce changement est incompatible avec v1.0; le payload ci-dessous est illustratif et **ne fait pas partie du JSON Schema normatif ci-dessus** :
+
+```json
+{
+  "model": {
+    "supports": [
+      { "id": "A", "type": "pin", "position": { "value": 0.0, "unit": "m" } },
+      { "id": "B", "type": "roller", "position": { "value": 6.0, "unit": "m" } }
+    ]
+  }
+}
+```
+
+Sémantique candidate dans le seul modèle de flexion transverse : `pin` et `roller` imposent `v=0` et laissent libre la rotation; `fixed` impose `v=0` et `theta=0`. La retenue axiale du `pin` n'est pas représentée, car ce modèle n'a pas de degré de liberté axial. Pour éviter de laisser croire à un solveur général, une première implémentation pourrait limiter v2.0 aux deux configurations canoniques ci-dessus (poutre simplement appuyée et console); positions ou combinaisons arbitraires exigeraient un solveur de supports généraux, un diagnostic de stabilité et des tests dédiés.
+
+La migration, les validations (types, positions, doublons, configurations instables), les réactions à restituer et le numéro de schéma définitif doivent être décidés conjointement par les responsables technique et scientifique. Jusqu'à cette décision, v1.0 reste la seule forme documentée ici comme contrat de données; aucune prise en charge `pin`/`roller`/`fixed` n'est revendiquée.
+
+**Statut :** contrat v0.1 et extension candidate d'appuis toujours soumis à validation humaine. Les schémas ont été contrôlés avec un validateur Draft 2020-12; les exemples SS-01 de requête et de réponse valident ces schémas, et la réponse réelle de `scientific_engine.analytical.solve` à la requête SS-01 valide le schéma de résultat. Ces vérifications ne remplacent ni une revue scientifique/technique indépendante, ni des tests d'un endpoint API (aucun backend API n'est actuellement livré). Le document doit être relu conjointement avec `docs/scientific/conventions.md` avant d'être considéré comme stable.

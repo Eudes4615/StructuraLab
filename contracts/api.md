@@ -1,7 +1,7 @@
 # StructuraLab — Contrat d'API (Phase 1)
 
-**Fichier :** `contracts/api.md`  
-**Version :** 0.1 — décisions provisoires consolidées, en attente de validation  
+**Fichier :** `contracts/api.md`
+**Version documentaire :** 0.2 — proposition de clarification, en attente de validation
 **Références :** `docs/scientific/conventions.md` (unités, signes, hypothèses) ; `contracts/simulation.schema.md` (types `SimulationRequest`, `SimulationResult`, `Quantity`)
 
 Les champs des types ne sont pas répétés ici : le schéma fait foi.
@@ -13,8 +13,15 @@ Les champs des types ne sont pas répétés ici : le schéma fait foi.
 | Unités | SI de base : m, N, N·m, N/m, Pa, m^4, rad (conventions §2.2, schéma §1) | Retenu pour v0.1 |
 | Statuts | `status: "ok" \| "error"` + `error.code` ; `valid` / `numerical_warning` dans `validation.state` (schéma §1 et §4) | Retenu pour v0.1 |
 | Cas « P excentrée » | P2, hors références obligatoires (schéma §1 et §10) | Retenu pour v0.1 |
+| Appuis | Le payload v1.0 accepte `simply_supported` ou `cantilever`, pas des appuis individuels `pin`, `roller`, `fixed` (schéma §2 et §10) | Limite actuelle explicitée ; extension candidate non approuvée au schéma §10 |
 
 Les états scientifiques sont représentés ainsi : `valid` et `numerical_warning` dans `validation.state` lorsque `status` vaut `ok` ; une entrée invalide ou un modèle non pris en charge produit `status: "error"` avec un code métier adapté ou `UNSUPPORTED_MODEL`. `invalid_input` est un diagnostic d’entrée, pas une valeur de `validation.state` dans une réponse en erreur.
+
+### 1.1 Portée réelle des configurations d'appuis
+
+Dans le payload `schema_version: "1.0"`, `model.support_configuration` désigne un cas complet de poutre : `simply_supported` ou `cantilever`. Ce champ n'accepte ni `pin`, ni `roller`, ni `fixed`. La présence de ces termes dans l'interface ne doit donc pas être sérialisée sous ce champ ni être considérée comme prise en charge par l'API.
+
+La proposition d'extension vers des appuis individuels et son périmètre physique sont décrits comme non normatifs dans `contracts/simulation.schema.md` §10. Elle nécessite une version de schéma distincte et la validation du responsable technique et du responsable scientifique avant implémentation.
 
 ## 2. Règles générales
 
