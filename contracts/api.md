@@ -11,10 +11,10 @@ Les champs des types ne sont pas répétés ici : le schéma fait foi.
 | Sujet | Décision approuvée | État |
 |---|---|---|
 | Unités | SI dans les échanges : m, N, N·m, N/m, Pa, m^4, rad ; conversions d'affichage explicites | Approuvé MVP |
-| Statuts | `status: "ok" \| "error"` + `error.code` ; `valid` / `numerical_warning` dans `validation.state` (schéma §1 et §4) | Retenu pour v0.1 |
+| Statuts | `status: "ok" \| "error"` + `error.code` ; `valid` / `numerical_warning` dans `validation.state` (schéma §1 et §4) | Approuvé MVP |
 | Cas « P excentrée » | P2, hors références obligatoires du MVP | Approuvé MVP |
 
-Le déplacement transversal `v` est positif vers le bas. Le payload v1.0 conserve les configurations `simply_supported` et `cantilever` ; l'extension `supports[]` est hors périmètre. Les états scientifiques sont représentés ainsi : `valid` et `numerical_warning` dans `validation.state` lorsque `status` vaut `ok` ; une entrée invalide ou un modèle non pris en charge produit `status: "error"` avec un code métier adapté ou `UNSUPPORTED_MODEL`. `invalid_input` est un diagnostic d’entrée, pas une valeur de `validation.state` dans une réponse en erreur.
+Le déplacement transversal `v` est positif vers le bas. Le payload v1.0 conserve les configurations `simply_supported` et `cantilever` ; l'extension `supports[]` est hors périmètre. Le déplacement transversal `v` est positif vers le bas. Le payload v1.0 conserve les configurations `simply_supported` et `cantilever` ; l'extension `supports[]` est hors périmètre. Les erreurs HTTP suivent les règles de la section 2. Les états scientifiques sont représentés ainsi : `valid` et `numerical_warning` dans `validation.state` lorsque `status` vaut `ok` ; une entrée invalide ou un modèle non pris en charge produit `status: "error"` avec un code métier adapté ou `UNSUPPORTED_MODEL`. `invalid_input` est un diagnostic d’entrée, pas une valeur de `validation.state` dans une réponse en erreur.
 
 ## 2. Règles générales
 
