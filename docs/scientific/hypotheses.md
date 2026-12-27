@@ -1,6 +1,6 @@
 # StructuraLab — Hypothèses scientifiques du MVP
 
-**Statut :** note de travail — revue scientifique et arbitrage humain requis avant gel.
+**Statut :** note de référence du MVP — choix de contrat approuvés le 27 décembre 2026 ; revue scientifique complémentaire requise pour les sujets non couverts par cette décision.
 **Périmètre :** poutres droites 2D, calcul statique, théorie d'Euler–Bernoulli.
 
 ## 1. Hypothèses physiques du modèle
@@ -25,19 +25,17 @@ Les deux configurations prévues sont :
 
 Les actions prévues sont une force ponctuelle verticale et une charge uniformément répartie. Les couples ponctuels et les charges variables ne sont pas présumés pris en charge.
 
-## 3. Repère, signes et unités — décisions à arbitrer
+## 3. Repère, signes et unités — décisions MVP approuvées
 
-Le fichier `docs/scientific/conventions.md` et `contracts/simulation.schema.md` sont des propositions v0.1 non validées. Ils utilisent notamment le déplacement `v`, des unités SI en N et Pa, et une forme de requête `model/support_configuration`.
+Les décisions suivantes ont été explicitement validées par le responsable du projet le 27 décembre 2026 dans le commentaire de la PR #10 :
+- conserver le payload détaillé `SimulationRequest` / `SimulationResult` v1.0 décrit dans `contracts/simulation.schema.md` ;
+- conserver les unités SI dans les échanges moteur/API (m, N, N·m, N/m, Pa, m⁴, rad) ; les conversions vers kN, kPa ou d'autres unités d'affichage doivent être explicites ;
+- conserver le déplacement transversal `v`, positif vers le bas ;
+- conserver le résultat détaillé avec `diagrams`, `extrema` et `validation` ;
+- limiter la v1.0 aux deux configurations canoniques `simply_supported` et `cantilever` ; les appuis individuels `supports[]` relèvent d'une extension distincte ;
+- appliquer les règles d'erreur : HTTP 200 pour les erreurs métier/scientifiques avec `status: error`, HTTP 400 pour un JSON syntaxiquement mal formé, HTTP 422 avec `INVALID_REQUEST` pour un JSON lisible mais structurellement invalide.
 
-Les directives générales de collaboration fournies pour cette mission imposent pour leur part les symboles `w` et les unités de référence `m, kN, kPa`, ainsi qu'une requête compacte `beam` et une liste `supports`. Ces deux descriptions ne sont pas interchangeables sans décision explicite.
-
-**Aucun schéma partagé n'est donc déclaré canonique dans cette branche.** Avant de publier les schémas JSON SimulationRequest et SimulationResult, le responsable humain et les responsables scientifique/technique doivent arbitrer :
-1. le symbole du déplacement transversal (`w` ou `v`) ;
-2. les unités internes du contrat (N/Pa ou kN/kPa) et les conversions ;
-3. la forme canonique de la requête (contrat détaillé existant ou forme compacte avec appuis explicites) ;
-4. les noms exacts des champs de résultat et l'enveloppe d'erreur.
-
-En attendant, les agents doivent lire les deux propositions existantes sans les modifier ni créer un second contrat concurrent.
+Ces décisions lèvent l'arbitrage initial du payload MVP. Elles ne valident pas l'extension candidate v2.0 des appuis individuels ni les modifications scientifiques non explicitement couvertes par cette liste.
 
 ## 4. Règle de validité
 
@@ -50,4 +48,4 @@ Une simulation ne peut être présentée comme valide que si le moteur a effecti
 - `contracts/api.md` — proposition de contrat HTTP v0.1.
 - `docs/architecture.md` et `docs/api.md` sur la branche de documentation PR #7 — photographie du dépôt et écarts à arbitrer.
 
-**Décision attendue :** revue humaine conjointe. Cette note ne modifie ni ne valide les conventions existantes.
+**Référence de décision :** commentaire du responsable du projet sur la PR #10, daté du 27 décembre 2026. Les conventions détaillées restent à vérifier par les tests scientifiques et une revue indépendante.
