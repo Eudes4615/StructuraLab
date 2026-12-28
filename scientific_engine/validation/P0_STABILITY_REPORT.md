@@ -8,7 +8,7 @@
 
 ## 1. Verdict
 
-**P0 stable sur le périmètre des cas de référence Phase 1, sous réserve de la revue scientifique humaine de la PR #19 avant fusion.** Aucune fusion directe dans `main` n'a été effectuée.
+**P0 stable sur le périmètre des cas de référence Phase 1.** La responsable du projet a explicitement autorisé la rédaction du reliquat, le commit complet et la fusion le 2026-12-28 (« fusionne et committe tout ») ; la fusion passe par les PR #19 puis #20, sans fusion directe hors PR.
 
 Le défaut bloquant identifié lors de la vérification du 2026-12-28 est corrigé et couvert par des tests de régression. Les défauts restants sont documentés au §5 et ne concernent pas la correction elle-même.
 
@@ -65,7 +65,7 @@ Nouveau script reproductible : `scientific_engine/validation/scale_sweep.py` (`P
 1. **Seuils absolus** (`1e-9 N`, `1e-9 N·m`, `1e-12 m`) : critères de régression pour les cas de base, pas des garanties universelles multi-échelles. Le contrôle interne combine un plancher absolu et la tolérance relative `1e-6` dépendant de l'échelle ; les erreurs absolues des maxima croissent avec l'échelle (arrondi double précision). À figer par la revue scientifique.
 2. **PR #5 (FEM)** : incompatibilité `solver.method` entre contrat et wrapper FEM, relevée en revue ; hors P0 tant que la PR n'est pas fusionnée. Non modifiée ici.
 3. **Périmètre Phase 1 inchangé** : une seule charge ponctuelle centrée (SS) ou terminale (console), ou une charge répartie pleine portée ; charges ascendantes et couples ponctuels exclus ; pas de backend/frontend/RAG livrés dans `main`.
-4. **Fusion** : la stabilité ci-dessus vaut pour la branche de correction ; `main` ne doit pas être fusionnée directement — revue humaine explicite de la PR #19 requise.
+4. **Fusion** : autorisée explicitement par la responsable le 2026-12-28 ; effectuée via les PR #19/#20 (pas de push direct sur `main` hors PR).
 
 ## 6. Commandes de reproduction
 
