@@ -17,3 +17,12 @@ Phase 2 (cette branche design/structuralab-36-missing-screens):
 Comptes apres retraits: HTML generes dans completion=0, PNG generes=0, fonts=0. Changements limites a docs/design/. Les 25 PNG + 25 HTML originaux Stitch (PR #17) sont inchanges.
 Regles: PR non fusionnees; aucun fichier moteur/backend/API/tests touche; originaux inchanges.
 Reste a faire (hors mission): fusionner PR #17 puis cette PR apres relecture; aligner chrome des 36 ecrans sur rail 240px si demande.
+
+VERIFICATION P0 — 2026-12-28 (lecture seule, origin/main 45e3ad1)
+- Tests moteur: PYTHONPATH=. pytest scientific_engine/tests -q -> 22 passed (venv temporaire /tmp/p0-venv, pytest 9.2.0). Conforme a la revue precedente (22 passes). backend/tests absent de main (squelette en PR #13).
+- DEFAUT REPRODUIT (code beam_solver.py, controle support_boundary_conditions): impose fleche nulle aux deux extremites, y compris extremite libre du cantilever.
+  Cas C-01 (P=5000 N, L=3 m, E=200 GPa, I=8e-5): fleche libre calculee = 0,0028125 m = reference PL^3/(3EI) exacte, mais validation.state = numerical_warning car support_boundary_conditions=False. Idem UDL console (224/224 avertissements dans l'etude PR #12).
+  Les valeurs physiques (reactions, Mmax, vmax, equilibres) sont exactes (erreurs 0,0 sur les cas de base); seul le controle de bord est faux.
+- PR #12: residu absolu d'equilibre des moments max 7,45e-9 N.m > seuil absolu 1e-9 N.m (erreurs relatives < 5e-16 sur 448 scenarios). Seuils absolus provisoires, non reproductibles tels quels depuis les artefacts fournis.
+- PR #5 (FEM, non fusionnee): incompatibilite solver.method contrat/wrapper relevee; hors P0 main tant que non fusionnee.
+VERDICT: P0 NON certifiable stable en l'etat. Suite de tests verte (22/22) mais defaut de validation cantilever + tolerances absolues provisoires. Correction du controle de bord + repetition de l'etude requises avant certification (decision du responsable moteur, revue scientifique PR #12). P4-A2 reste en attente de confirmation humaine explicite.
