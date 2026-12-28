@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from copy import deepcopy
+
 import pytest
 from pydantic import TypeAdapter, ValidationError
 
@@ -44,6 +46,16 @@ def test_simulation_request_parses_v1_shape(valid_request: dict) -> None:
     assert request.loads[0].type == "point_force"
 
 
+def test_request_allows_omission_of_optional_nonnullable_fields(valid_request: dict) -> None:
+    valid_request.pop("simulation_id")
+    valid_request["model"]["material"].pop("young_modulus")
+    request = SimulationRequest.model_validate(valid_request)
+
+    assert request.simulation_id is None
+    assert request.model.material.young_modulus is None
+    assert request.metadata is None
+
+
 def test_simulation_request_rejects_unknown_fields(valid_request: dict) -> None:
     valid_request["unexpected"] = True
 
@@ -72,6 +84,62 @@ def test_load_union_rejects_fields_from_other_load_kind(valid_request: dict) -> 
         SimulationRequest.model_validate(valid_request)
 
 
+@pytest.mark.parametrize(
+    "path",
+    [
+        ("simulation_id",),
+        ("model", "material", "young_modulus"),
+        ("metadata",),
+        ("metadata", "source"),
+        ("metadata", "client_version"),
+    ],
+)
+def test_request_rejects_explicit_null_for_optional_nonnullable_fields(valid_request: dict, path: tuple[str, ...]) -> None:
+    payload = deepcopy(valid_request)
+    parent = payload
+    for key in path[:-1]:
+        parent = parent.setdefault(key, {})
+    parent[path[-1]] = None
+
+    with pytest.raises(ValidationError):
+        SimulationRequest.model_validate(payload)
+
+
+@pytest.mark.parametrize("field", ["relative_error", "absolute_error", "tolerance", "message"])
+def test_validation_check_rejects_explicit_null_for_optional_nonnullable_fields(valid_request: dict, field: str) -> None:
+    request = SimulationRequest.model_validate(valid_request)
+    result = solve(request.model_dump(mode="json", exclude_none=True))
+    result["validation"]["checks"][0][field] = None
+
+    with pytest.raises(ValidationError):
+        TypeAdapter(SimulationResult).validate_python(result)
+
+
+@pytest.mark.parametrize("field", ["field", "constraint"])
+def test_error_details_rejects_explicit_null_for_optional_nonnullable_fields(field: str) -> None:
+    result = {
+        "schema_version": "1.0",
+        "simulation_id": "bad-model-001",
+        "status": "error",
+        "error": {"code": "UNSUPPORTED_MODEL", "message": "Unsupported model.", "details": {field: None}},
+    }
+
+    with pytest.raises(ValidationError):
+        TypeAdapter(SimulationResult).validate_python(result)
+
+
+def test_error_result_rejects_explicit_null_details() -> None:
+    result = {
+        "schema_version": "1.0",
+        "simulation_id": "bad-model-001",
+        "status": "error",
+        "error": {"code": "UNSUPPORTED_MODEL", "message": "Unsupported model.", "details": None},
+    }
+
+    with pytest.raises(ValidationError):
+        TypeAdapter(SimulationResult).validate_python(result)
+
+
 def test_actual_solver_success_result_matches_pydantic_result(valid_request: dict) -> None:
     request = SimulationRequest.model_validate(valid_request)
     result = solve(request.model_dump(mode="json", exclude_none=True))
@@ -97,3 +165,16 @@ def test_error_result_matches_pydantic_result() -> None:
 
     assert isinstance(parsed, SimulationFailure)
     assert parsed.error.code == "UNSUPPORTED_MODEL"
+
+
+def test_error_result_allows_omission_of_optional_details() -> None:
+    result = {
+        "schema_version": "1.0",
+        "simulation_id": "bad-model-001",
+        "status": "error",
+        "error": {"code": "UNSUPPORTED_MODEL", "message": "Model type is not supported."},
+    }
+    parsed = TypeAdapter(SimulationResult).validate_python(result)
+
+    assert isinstance(parsed, SimulationFailure)
+    assert parsed.error.details is None

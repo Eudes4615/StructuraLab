@@ -14,7 +14,7 @@ from pydantic import BaseModel, ConfigDict, Field, FiniteFloat
 
 
 class ContractModel(BaseModel):
-    """Base class: reject undeclared contract fields and non-finite numbers."""
+    """Reject undeclared fields and non-finite numbers; optional fields remain non-nullable."""
 
     model_config = ConfigDict(extra="forbid", allow_inf_nan=False)
 
@@ -52,7 +52,7 @@ class BeamGeometry(ContractModel):
 
 class BeamMaterial(ContractModel):
     # Optional in the structural schema; absence is a MISSING_MATERIAL domain error.
-    young_modulus: YoungModulusQuantity | None = None
+    young_modulus: YoungModulusQuantity = Field(default=None)
 
 
 class BeamSection(ContractModel):
@@ -96,17 +96,17 @@ class SolverOptions(ContractModel):
 
 
 class RequestMetadata(ContractModel):
-    source: str | None = Field(default=None, max_length=128)
-    client_version: str | None = Field(default=None, max_length=64)
+    source: str = Field(default=None, max_length=128)
+    client_version: str = Field(default=None, max_length=64)
 
 
 class SimulationRequest(ContractModel):
     schema_version: Literal["1.0"]
-    simulation_id: str | None = Field(default=None, min_length=1, max_length=128)
+    simulation_id: str = Field(default=None, min_length=1, max_length=128)
     model: BeamModel
     loads: list[SimulationLoad] = Field(min_length=1)
     solver: SolverOptions = Field(default_factory=SolverOptions)
-    metadata: RequestMetadata | None = None
+    metadata: RequestMetadata = Field(default=None)
 
 
 # --- SimulationResult success model ---
@@ -199,10 +199,10 @@ class Extrema(ContractModel):
 class ValidationCheck(ContractModel):
     name: str
     passed: bool
-    relative_error: Annotated[FiniteFloat, Field(ge=0)] | None = None
-    absolute_error: Annotated[FiniteFloat, Field(ge=0)] | None = None
-    tolerance: Annotated[FiniteFloat, Field(gt=0)] | None = None
-    message: str | None = None
+    relative_error: Annotated[FiniteFloat, Field(default=None, ge=0)]
+    absolute_error: Annotated[FiniteFloat, Field(default=None, ge=0)]
+    tolerance: Annotated[FiniteFloat, Field(default=None, gt=0)]
+    message: str = Field(default=None)
 
 
 class ValidationSummary(ContractModel):
@@ -247,14 +247,14 @@ ErrorCode: TypeAlias = Literal[
 class ErrorDetails(BaseModel):
     model_config = ConfigDict(extra="allow", allow_inf_nan=False)
 
-    field: str | None = None
-    constraint: str | None = None
+    field: str = Field(default=None)
+    constraint: str = Field(default=None)
 
 
 class SimulationError(ContractModel):
     code: ErrorCode
     message: str = Field(min_length=1)
-    details: ErrorDetails | None = None
+    details: ErrorDetails = Field(default=None)
 
 
 class SimulationFailure(ContractModel):
