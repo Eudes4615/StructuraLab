@@ -1,6 +1,6 @@
 # Inventaire — 36 écrans produits
 
-Chaque écran : HTML interactif dans `screens/<lot>/`, copie HTML dans `html/`, états normal/chargement/vide/erreur/succès via onglets, données de démonstration étiquetées. (Captures PNG générées retirées du dépôt le 28 décembre 2026 à la demande de Kira.)
+Chaque écran avait été livré en HTML interactif + PNG. **À la demande de Kira (28 décembre 2026), les 36 PNG puis tous les HTML générés par Manus ont été retirés du dépôt.** Cette page conserve la description des 36 écrans retirés.
 
 ## Lot A — Laboratoires scientifiques (`screens/laboratories/`)
 
@@ -70,5 +70,5 @@ Chaque écran : HTML interactif dans `screens/<lot>/`, copie HTML dans `html/`, 
 
 ## Comptes
 
-- PNG générés dans le dépôt : **0** (36 captures retirées le 28 décembre 2026) · HTML écrans : **36** (×2 copies : `screens/` + `html/`) · index de lots : 6 + index racine.
-- Terminés : 36/36 au sens « fichier HTML réel vérifié ». Corrections restantes : aligner le chrome sur les originaux (rail gauche 240 px + barre 56 px + inspecteur) — voir design-decisions.md. Les 25 originaux sont importés en PR #17.
+- Fichiers générés présents dans le dépôt : **0** (36 PNG retirés, puis 79 HTML retirés le 28 décembre 2026 à la demande de Kira : 36 écrans + 36 copies + 7 index). Il ne reste que la documentation.
+- Terminés avant retrait : 36/36 vérifiés en HTML+PNG ; retrait demandé ensuite, documentation conservée. Corrections restantes : aligner le chrome sur les originaux (rail gauche 240 px + barre 56 px + inspecteur) — voir design-decisions.md. Les 25 originaux sont importés en PR #17.

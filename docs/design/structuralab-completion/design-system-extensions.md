@@ -17,7 +17,7 @@
 
 ## Typographies
 
-Space Grotesk (titres, KPI, logo), Radio Canada Big (texte courant), Space Mono (formules, journaux, paramètres). Fichiers locaux : `assets/fonts/*.ttf` (10 fichiers).
+Space Grotesk (titres, KPI, logo), Radio Canada Big (texte courant), Space Mono (formules, journaux, paramètres). Fichiers locaux retirés avec les HTML le 28 décembre 2026.
 
 ## Composants introduits par ces 36 écrans
 
@@ -30,4 +30,4 @@ Space Grotesk (titres, KPI, logo), Radio Canada Big (texte courant), Space Mono 
 
 ## Navigation
 
-Barre supérieure : logo + 6 lots (Laboratoires, Apprentissage, Enseignant, Chercheur, Administration, Transversal) + badge de numérotation. Fil d’Ariane « StructuraLab › Lot › Écran ». Index HTML par lot et index racine pour retrouver les 36 maquettes.
+Barre supérieure : logo + 6 lots (Laboratoires, Apprentissage, Enseignant, Chercheur, Administration, Transversal) + badge de numérotation. Fil d’Ariane « StructuraLab › Lot › Écran ». Index HTML retirés avec les maquettes le 28 décembre 2026 ; l'inventaire descriptif est conservé dans inventory.md.

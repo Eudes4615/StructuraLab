@@ -10,10 +10,10 @@ Phase 1 audit: realise sur fichiers reels (planche-contact 25 PNG + 7 ecrans lus
  - Chrome originaux: rail gauche 240px + barre contexte 56px + onglets d'etapes + inspecteur droit.
  - ECART des 36 maquettes Manus: barre superieure par lot au lieu du rail gauche. Jetons identiques; alignement chrome = correction avant implementation (documente).
 Phase 2 (cette branche design/structuralab-36-missing-screens):
- - 36/36 ecrans produits: 36 HTML dans screens/ + 36 copies dans html/ + 6 index de lots + index racine. PNG generes RETIRES du depot le 2026-12-28 a la demande de Kira (branche design).
+ - 36/36 ecrans produits puis RETIRES a la demande de Kira: PNG retires le 2026-12-28, puis tous les HTML generes retires le 2026-12-28 (79 fichiers: 36 screens + 36 copies html + 7 index). Polices assets/fonts retirees aussi. Seule la documentation subsiste dans le depot.
  - Chaque ecran: 5 etats (normal/chargement/vide/erreur/succes), donnees demo etiquetees, graphiques propres a la discipline.
  - Docs: README.md, inventory.md, design-decisions.md, design-system-extensions.md (maj post-import).
  - Controle visuel: 01 maths, 02 physique, 03 robotique, 06 adaptatif, 10 graphe, 35 validation relus en image avant retrait des PNG; legende graphe corrigee.
-Comptes verifies: HTML screens=36, PNG dans completion=0 (retires), HTML html/=36, index=7, fonts=10, changements limites a docs/design/. Les 25 PNG originaux Stitch (PR #17) sont inchanges.
+Comptes apres retraits: HTML generes dans completion=0, PNG generes=0, fonts=0. Changements limites a docs/design/. Les 25 PNG + 25 HTML originaux Stitch (PR #17) sont inchanges.
 Regles: PR non fusionnees; aucun fichier moteur/backend/API/tests touche; originaux inchanges.
 Reste a faire (hors mission): fusionner PR #17 puis cette PR apres relecture; aligner chrome des 36 ecrans sur rail 240px si demande.

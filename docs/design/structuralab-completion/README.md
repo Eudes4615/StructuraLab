@@ -6,11 +6,11 @@ Maquettes conçues par **Manus uniquement** (Google Stitch n’est utilisé que 
 
 - Le lien Stitch direct renvoyait « 404 — not shared » ; l'import a été réalisé à partir de l'archive ZIP fournie le 28 décembre 2026 : **25/25 écrans récupérés** (25 PNG + 25 HTML + `structuralab_design_system.md`), déposés sans modification dans `docs/design/stitch/` (SHA-256 identiques à la source, 51/51). Branche `docs/design/stitch-import`, PR #17 ouverte et mise à jour, non fusionnée.
 - **Phase 1 (audit) réalisée** sur les fichiers réels (planche-contact des 25 PNG, lecture détaillée de 7 écrans + design system) : résumé dans `docs/design/stitch/README.md`. Les jetons de la mission sont confirmés par le design system d'origine (fond `#0B1326`, surfaces `#131B2E`/`#171F33`, cyan/bleu actions, violet IA seul, orange charges, vert validé, rouge erreurs ; Space Grotesk, Radio Canada Big, Space Mono ; rail gauche 240 px + barre 56 px, onglets d'étapes, inspecteur droit).
-- **Écart connu** : les 36 maquettes ci-dessous utilisent une barre supérieure par lot au lieu du rail gauche des originaux. Couleurs/typographies identiques ; l'alignement du chrome est documenté comme correction avant implémentation dans `design-decisions.md`.
+- **Écart connu** : les 36 maquettes retirées utilisaient une barre supérieure par lot au lieu du rail gauche des originaux. Couleurs/typographies identiques ; l'alignement du chrome est documenté comme correction avant implémentation dans `design-decisions.md`.
 
 ## Contenu de ce livrable
 
-36 écrans distincts, chacun livré en **HTML interactif** (`screens/<lot>/`) + copie dans `html/` (les captures PNG générées ont été retirées du dépôt le 28 décembre 2026 à la demande de Kira) :
+36 écrans distincts avaient été livrés en HTML interactif + PNG. **À la demande de Kira (28 décembre 2026), les 36 PNG générés puis tous les HTML générés par Manus ont été retirés du dépôt** : il ne reste que cette documentation. Les générateurs locaux ne sont pas versionnés. Les 25 exports originaux Stitch (PR #17) sont inchangés :
 
 | Lot | Écrans | Dossier |
 |---|---|---|
@@ -28,7 +28,7 @@ Chaque écran : navigation par lot, objectif et utilisateurs dans le sous-titre,
 - `inventory.md` — liste des 36 écrans avec objectif, utilisateurs, interactions et états.
 - `design-decisions.md` — décisions de conception et limites.
 - `design-system-extensions.md` — jetons et composants utilisés (réconcilié avec le design system Stitch importé en PR #17 : jetons confirmés).
-- `assets/fonts/` — polices locales (Space Grotesk, Radio Canada Big, Space Mono, TTF) ; les HTML référencent aussi Google Fonts pour la consultation en ligne.
+- `assets/fonts/` — polices locales retirées avec les HTML le 28 décembre 2026.
 - `validation/` — état de mission et contrôles.
 
 ## Règles respectées
