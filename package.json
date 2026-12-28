@@ -1,0 +1,20 @@
+{
+  "name": "structuralab",
+  "private": true,
+  "version": "0.1.0",
+  "workspaces": [
+    "frontend"
+  ],
+  "scripts": {
+    "dev": "npm run dev --workspace=structuralab-frontend",
+    "build": "npm run build --workspace=structuralab-frontend",
+    "typecheck": "npm run typecheck --workspace=structuralab-frontend",
+    "lint": "npm run typecheck --workspace=structuralab-frontend",
+    "test": "npm run test --workspace=structuralab-frontend",
+    "preview": "npm run preview --workspace=structuralab-frontend"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.3.5",
+    "tailwindcss": "^4.3.5"
+  }
+}
