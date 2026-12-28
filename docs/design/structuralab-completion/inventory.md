@@ -1,6 +1,6 @@
 # Inventaire — 36 écrans produits
 
-Chaque écran : HTML interactif + PNG 1600 px dans `screens/<lot>/`, copie HTML dans `html/`, états normal/chargement/vide/erreur/succès via onglets, données de démonstration étiquetées.
+Chaque écran : HTML interactif dans `screens/<lot>/`, copie HTML dans `html/`, états normal/chargement/vide/erreur/succès via onglets, données de démonstration étiquetées. (Captures PNG générées retirées du dépôt le 28 décembre 2026 à la demande de Kira.)
 
 ## Lot A — Laboratoires scientifiques (`screens/laboratories/`)
 
@@ -70,5 +70,5 @@ Chaque écran : HTML interactif + PNG 1600 px dans `screens/<lot>/`, copie HTML 
 
 ## Comptes
 
-- PNG générés : **36** · HTML écrans : **36** (×2 copies : `screens/` + `html/`) · index de lots : 6 + index racine.
-- Terminés : 36/36 au sens « fichier réel vérifié ». Corrections restantes : aligner le chrome sur les originaux (rail gauche 240 px + barre 56 px + inspecteur) — voir design-decisions.md. Les 25 originaux sont importés en PR #17.
+- PNG générés dans le dépôt : **0** (36 captures retirées le 28 décembre 2026) · HTML écrans : **36** (×2 copies : `screens/` + `html/`) · index de lots : 6 + index racine.
+- Terminés : 36/36 au sens « fichier HTML réel vérifié ». Corrections restantes : aligner le chrome sur les originaux (rail gauche 240 px + barre 56 px + inspecteur) — voir design-decisions.md. Les 25 originaux sont importés en PR #17.

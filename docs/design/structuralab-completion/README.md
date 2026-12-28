@@ -10,7 +10,7 @@ Maquettes conçues par **Manus uniquement** (Google Stitch n’est utilisé que 
 
 ## Contenu de ce livrable
 
-36 écrans distincts, chacun livré en **HTML interactif** (`screens/<lot>/`) + **PNG 1600 px** (rendu Chromium) + copie dans `html/` :
+36 écrans distincts, chacun livré en **HTML interactif** (`screens/<lot>/`) + copie dans `html/` (les captures PNG générées ont été retirées du dépôt le 28 décembre 2026 à la demande de Kira) :
 
 | Lot | Écrans | Dossier |
 |---|---|---|

@@ -19,6 +19,6 @@ Toutes les valeurs sont inventées pour la conception et étiquetées « démons
 ## Limites connues
 
 1. **Phase 1 impossible à ce jour** : les 25 exports Stitch n’ont pas été récupérés (voir README). La cohérence fine (composants exacts, espacements du design system d’origine) devra être révisée après import.
-2. PNG rendus à 1600×1100 en fenêtre fixe : les écrans très hauts sont tronqués dans le PNG ; le HTML reste la référence complète et défile.
+2. Captures PNG retirées du dépôt le 28 décembre 2026 à la demande de Kira : le HTML interactif est la référence complète (défilement inclus).
 3. Accessibilité : sémantique HTML de base, contrastes vérifiés sur fond sombre, cibles ≥ 36 px ; un audit lecteur d’écran complet reste à faire en phase d’implémentation.
 4. Responsive : point de rupture unique à 1100 px (grilles 4→2→1 colonnes) ; les variantes tablette/mobile détaillées par écran restent à dessiner si la mission le demande.
