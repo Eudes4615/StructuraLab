@@ -1,0 +1,19 @@
+ETAT MISSION STRUCTURALAB DESIGN — maj 2026-12-28 (Phase 0 terminee)
+Depot: Eudes4615/StructuraLab
+Phase 0 Stitch: TERMINEE via ZIP fourni (stitch_structuralab_scientific_simulation_platform.zip).
+ - 25/25 ecrans recuperes (25 PNG + 25 HTML) + structuralab_design_system.md = 51 fichiers.
+ - Import byte-identique (SHA-256 51/51) dans docs/design/stitch/{platform-core:4, structural-mechanics:6, geotechnics:5, hydraulics:5, materials-science:5, design-system}.
+ - Branche docs/design/stitch-import, commit 26b8613 pousse, PR #17 ouverte et mise a jour, NON fusionnee.
+ - Lien Stitch direct toujours 404 (not shared) : contourne par le ZIP, documente dans docs/design/stitch/README.md.
+Phase 1 audit: realise sur fichiers reels (planche-contact 25 PNG + 7 ecrans lus en detail + design system).
+ - Confirme: #0B1326 / #131B2E / #171F33, cyan-bleu actions, violet IA seul (Not a Solver), orange charges + badge Illustrative Sample Data, vert valide, rouge instable; Space Grotesk / Radio Canada Big / Space Mono.
+ - Chrome originaux: rail gauche 240px + barre contexte 56px + onglets d'etapes + inspecteur droit.
+ - ECART des 36 maquettes Manus: barre superieure par lot au lieu du rail gauche. Jetons identiques; alignement chrome = correction avant implementation (documente).
+Phase 2 (cette branche design/structuralab-36-missing-screens):
+ - 36/36 ecrans produits: 36 HTML dans screens/ + 36 copies dans html/ + 36 PNG Chromium 1600px + 6 index de lots + index racine.
+ - Chaque ecran: 5 etats (normal/chargement/vide/erreur/succes), donnees demo etiquetees, graphiques propres a la discipline.
+ - Docs: README.md, inventory.md, design-decisions.md, design-system-extensions.md (maj post-import).
+ - Controle visuel: 01 maths, 03 robotique, 10 graphe, 35 validation relus en image; legende graphe corrigee et re-rendue.
+Comptes verifies: HTML screens=36, PNG=36, HTML html/=36, index=7, fonts=10, changements limites a docs/design/.
+Regles: PR non fusionnees; aucun fichier moteur/backend/API/tests touche; originaux inchanges.
+Reste a faire (hors mission): fusionner PR #17 puis cette PR apres relecture; aligner chrome des 36 ecrans sur rail 240px si demande.

@@ -1,0 +1,88 @@
+<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Observabilité et monitoring — StructuraLab (maquette)</title><style>
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Radio+Canada+Big:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap');
+:root{--bg:#0B1326;--s1:#131B2E;--s2:#171F33;--line:#24314f;--txt:#E8EEF9;--mut:#93A4C4;--cyan:#22D3EE;--blue:#3B82F6;--vio:#A78BFA;--org:#FB923C;--grn:#34D399;--red:#F87171;--yel:#FACC15}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--txt);font-family:'Radio Canada Big',system-ui,sans-serif;font-size:14px}
+h1,h2,h3,.sg{font-family:'Space Grotesk',sans-serif}
+.mono{font-family:'Space Mono',monospace}
+.topbar{display:flex;align-items:center;gap:16px;padding:10px 18px;background:var(--s1);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.logo{font-family:'Space Grotesk';font-weight:700;font-size:18px;letter-spacing:.5px}
+.logo b{color:var(--cyan)}
+.nav{display:flex;gap:6px;flex-wrap:wrap}
+.nav a{color:var(--mut);text-decoration:none;padding:5px 10px;border-radius:8px;font-size:12.5px}
+.nav a:hover,.nav a.on{background:var(--s2);color:var(--txt)}
+.badge{font-size:10.5px;padding:2px 8px;border-radius:20px;border:1px solid var(--line);color:var(--mut)}
+.badge.demo{color:var(--org);border-color:var(--org)}
+.wrap{padding:18px;max-width:1560px;margin:0 auto}
+.crumb{color:var(--mut);font-size:12px;margin-bottom:6px}
+h1.title{font-size:26px;margin-bottom:4px}
+.sub{color:var(--mut);margin-bottom:14px;max-width:1100px}
+.grid{display:grid;gap:14px}
+.g4{grid-template-columns:repeat(4,1fr)} .g3{grid-template-columns:repeat(3,1fr)} .g2{grid-template-columns:repeat(2,1fr)}
+@media(max-width:1100px){.g4{grid-template-columns:repeat(2,1fr)}.g3,.g2{grid-template-columns:1fr}}
+.card{background:var(--s1);border:1px solid var(--line);border-radius:14px;padding:16px}
+.card h3{font-size:15px;margin-bottom:10px}
+.kpi{font-family:'Space Grotesk';font-size:30px;font-weight:700}
+.kpi small{font-size:13px;color:var(--mut);font-weight:400}
+.delta{font-size:12px}.up{color:var(--grn)} .down{color:var(--red)} .warn{color:var(--org)}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{text-align:left;color:var(--mut);font-weight:500;padding:7px 8px;border-bottom:1px solid var(--line);font-size:12px;text-transform:uppercase;letter-spacing:.4px}
+td{padding:8px;border-bottom:1px solid #1b2740}
+tr:hover td{background:#101828}
+.tag{display:inline-block;padding:1px 8px;border-radius:20px;font-size:11px;border:1px solid var(--line)}
+.tag.ok{color:var(--grn);border-color:var(--grn)} .tag.err{color:var(--red);border-color:var(--red)}
+.tag.warn{color:var(--org);border-color:var(--org)} .tag.info{color:var(--cyan);border-color:var(--cyan)}
+.tag.ai{color:var(--vio);border-color:var(--vio)}
+.btn{background:var(--blue);color:#fff;border:0;border-radius:9px;padding:8px 14px;font-weight:600;cursor:pointer;font-size:13px}
+.btn:hover{filter:brightness(1.15)} .btn.sec{background:var(--s2);border:1px solid var(--line);color:var(--txt)}
+.btn.ai{background:var(--vio);color:#14102b} .btn.danger{background:#7f1d2d}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.inp,select.inp,textarea.inp{width:100%;background:var(--bg);border:1px solid var(--line);color:var(--txt);border-radius:9px;padding:8px 10px;font-size:13px;font-family:inherit}
+label.fl{display:block;font-size:12px;color:var(--mut);margin:10px 0 4px}
+input[type=range]{width:100%;accent-color:var(--cyan)}
+.bar{height:8px;background:var(--s2);border-radius:6px;overflow:hidden}
+.bar>i{display:block;height:100%;background:var(--cyan)}
+.bar>i.grn{background:var(--grn)} .bar>i.vio{background:var(--vio)} .bar>i.org{background:var(--org)} .bar>i.red{background:var(--red)}
+.tabs{display:flex;gap:6px;margin:14px 0;flex-wrap:wrap}
+.tabs button{background:var(--s2);color:var(--mut);border:1px solid var(--line);border-radius:9px;padding:7px 13px;cursor:pointer;font-size:13px}
+.tabs button.on{background:var(--blue);color:#fff;border-color:var(--blue)}
+.state{display:none}.state.on{display:block}
+.spin{width:34px;height:34px;border-radius:50%;border:4px solid var(--line);border-top-color:var(--cyan);animation:sp 1s linear infinite;margin:18px auto}
+@keyframes sp{to{transform:rotate(360deg)}}
+.empty{text-align:center;color:var(--mut);padding:34px 10px;border:1.5px dashed var(--line);border-radius:12px}
+.errbox{border:1px solid var(--red);background:#2a1220;border-radius:12px;padding:16px}
+.okbox{border:1px solid var(--grn);background:#0e2a22;border-radius:12px;padding:16px}
+.notice{border:1px solid var(--org);background:#2a1c0e;border-radius:12px;padding:12px 16px;color:#ffd9b0;font-size:13px;margin-bottom:14px}
+svg text{font-family:'Space Mono',monospace}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--mut);margin-top:8px}
+.legend i{width:11px;height:11px;display:inline-block;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.foot{color:var(--mut);font-size:12px;margin-top:18px;border-top:1px solid var(--line);padding-top:10px}
+.chat{display:flex;flex-direction:column;gap:8px}
+.msg{max-width:82%;padding:10px 13px;border-radius:13px;font-size:13.5px;line-height:1.45}
+.msg.u{background:#1d3a6e;align-self:flex-end;border-bottom-right-radius:4px}
+.msg.a{background:var(--s2);border:1px solid var(--line);align-self:flex-start;border-bottom-left-radius:4px}
+.msg.ai{border-color:var(--vio)}
+.node{display:flex;align-items:center;gap:8px;background:var(--s2);border:1px solid var(--line);border-radius:10px;padding:8px 11px;font-size:12.5px}
+.node .dot{width:9px;height:9px;border-radius:50%;flex:none}
+</style></head>
+<body>
+<header class="topbar"><div class="logo">Structura<b>Lab</b></div>
+<nav class="nav"><a href="../screens/laboratories/index.html" class="">Laboratoires</a><a href="../screens/learning/index.html" class="">Apprentissage</a><a href="../screens/teacher/index.html" class="">Enseignant</a><a href="../screens/researcher/index.html" class="">Chercheur</a><a href="../screens/administration/index.html" class="on">Administration</a><a href="../screens/transversal/index.html" class="">Transversal</a></nav><span style="flex:1"></span>
+<span class="badge">Écran 29/36</span><span class="badge demo">DONNÉES DE DÉMONSTRATION</span></header>
+<main class="wrap">
+<div class="crumb">StructuraLab › Administration et extensibilité › Observabilité et monitoring</div>
+<h1 class="title">Observabilité et monitoring</h1>
+<p class="sub">Métriques, traces et journaux : latences, erreurs, files de calcul et alertes seuils.</p>
+<div class="notice">⚠ Maquette : toutes les valeurs sont des <b>données de démonstration</b> inventées pour la conception. Elles ne sont pas des résultats scientifiques validés.</div><div class="grid g2">
+<div class="card"><h3>Latence API — p50/p95 (démo)</h3><svg viewBox="0 0 560 170" width="100%" role="img" aria-label="graphique"><line x1="26" y1="26" x2="534" y2="26" stroke="#24314f" stroke-width="1"/><line x1="26" y1="65" x2="534" y2="65" stroke="#24314f" stroke-width="1"/><line x1="26" y1="105" x2="534" y2="105" stroke="#24314f" stroke-width="1"/><line x1="26" y1="144" x2="534" y2="144" stroke="#24314f" stroke-width="1"/><path d="M26.0,144.0 L82.4,116.2 L138.9,137.1 L195.3,81.5 L251.8,46.8 L308.2,102.4 L364.7,67.6 L421.1,26.0 L477.6,74.6 L534.0,53.8" fill="none" stroke="#22D3EE" stroke-width="2.4"/><circle cx="26" cy="144" r="3.2" fill="#22D3EE"/><circle cx="82" cy="116" r="3.2" fill="#22D3EE"/><circle cx="139" cy="137" r="3.2" fill="#22D3EE"/><circle cx="195" cy="82" r="3.2" fill="#22D3EE"/><circle cx="252" cy="47" r="3.2" fill="#22D3EE"/><circle cx="308" cy="102" r="3.2" fill="#22D3EE"/><circle cx="365" cy="68" r="3.2" fill="#22D3EE"/><circle cx="421" cy="26" r="3.2" fill="#22D3EE"/><circle cx="478" cy="75" r="3.2" fill="#22D3EE"/><circle cx="534" cy="54" r="3.2" fill="#22D3EE"/><text x="2" y="14" fill="#93A4C4" font-size="10">ms</text><text x="508" y="164" fill="#93A4C4" font-size="10">55</text></svg></div>
+<div class="card"><h3>Journaux récents (démo)</h3>
+<p class="mono" style="font-size:12px;line-height:1.9;color:var(--mut)"><span style="color:var(--grn)">INFO</span> solveur MEF — job #4821 terminé (0,8 s)<br><span style="color:var(--yel)">WARN</span> file de calcul &gt; 3 jobs<br><span style="color:var(--grn)">INFO</span> export rapport #4820 OK</p></div></div>
+<div class="tabs"><button data-s="normal" class="on" onclick="showState(this)">État normal</button><button data-s="loading" class="" onclick="showState(this)">Chargement</button><button data-s="empty" class="" onclick="showState(this)">Données absentes</button><button data-s="error" class="" onclick="showState(this)">Erreur</button><button data-s="success" class="" onclick="showState(this)">Succès</button></div><div class="state on" data-state="normal"><div class="grid g3"><div class="card"><div style="color:var(--mut);font-size:12px">Erreurs 5xx (24 h, démo)</div><div class="kpi">0 <small></small></div><div class="delta "></div></div><div class="card"><div style="color:var(--mut);font-size:12px">p95</div><div class="kpi">55 <small>ms</small></div><div class="delta "></div></div><div class="card"><div style="color:var(--mut);font-size:12px">Alertes actives</div><div class="kpi">1 <small></small></div><div class="delta ">warn</div></div></div></div><div class="state" data-state="loading"><div class="spin"></div><p style="text-align:center;color:var(--mut)">Chargement des données… (démonstration)</p></div><div class="state" data-state="empty"><div class="empty"><div style="font-size:34px">∅</div><p>Aucune donnée pour le moment.<br>Importez un fichier ou lancez un premier calcul.</p><br><button class="btn" onclick="alert('Action de démonstration')">Commencer</button></div></div><div class="state" data-state="error"><div class="errbox"><b style="color:var(--red)">Erreur de démonstration</b><p style="color:var(--mut);margin:6px 0">Le service est temporairement indisponible. Aucune donnée n’a été modifiée.</p><button class="btn danger" onclick="location.reload()">Réessayer</button></div></div><div class="state" data-state="success"><div class="okbox"><b style="color:var(--grn)">✓ Validation réussie (démonstration)</b><p style="color:var(--mut);margin:6px 0">Contrôles de cohérence passés. Résultat marqué comme donnée de démonstration.</p></div></div>
+<p class="foot">Maquette de conception StructuraLab — écran 29/36 « Observabilité et monitoring ». Les valeurs affichées sont des données de démonstration et ne constituent pas des résultats scientifiques validés. Aucune fonctionnalité décrite n’est présentée comme déjà développée.</p>
+</main>
+<script>
+function showState(btn){const p=btn.closest('.wrap');p.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on',b===btn));p.querySelectorAll('.state').forEach(s=>s.classList.toggle('on',s.dataset.state===btn.dataset.s));}
+function updRange(el,out){document.getElementById(out).textContent=el.value;}
+</script></body></html>
