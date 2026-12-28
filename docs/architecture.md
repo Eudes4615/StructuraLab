@@ -1,6 +1,6 @@
 # Architecture StructuraLab
 
-**État de cette note :** photographie du dépôt au 27 décembre 2026. Elle documente la cible et l’implémentation observée ; elle ne valide ni les propositions scientifiques v0.1 ni une architecture technique qui n’existe pas encore.
+**État de cette note :** photographie du dépôt au 27 décembre 2026. Elle distingue le squelette technique maintenant présent des fonctions métier toujours à implémenter; elle ne certifie pas les tolérances scientifiques.
 
 ## Vision cible
 
@@ -18,29 +18,31 @@ Le MVP visé comprend un laboratoire de poutres 2D (poutre simplement appuyée e
 
 | Zone | État observé | Limites connues |
 |---|---|---|
-| `scientific_engine/analytical/beam_solver.py` | Solveur analytique Python présent | Périmètre limité aux cas et charges décrits dans le code et les tests ; ne pas confondre avec une résolution générale.
-| `scientific_engine/tests/` | Tests pytest présents | pytest n’est pas installé dans l’environnement de cette mission et aucune dépendance n’est épinglée dans le dépôt ; rapport historique distinct.
-| `scientific_engine/validation/` | Cas de référence documentés | Le document est en brouillon et en attente de relecture croisée.
-| `contracts/` | Contrat API et schéma détaillé v0.1 | Statut provisoire/à confirmer ; ne pas remplacer par une autre représentation sans validation humaine.
-| `docs/scientific/conventions.md` | Conventions de poutres documentées | Le fichier dit explicitement que les conventions restent à valider.
-| `bibliotheque/` | Catalogue et documents scientifiques présents | Cela ne constitue pas encore un corpus RAG validé, indexé ou cité par un tuteur.
-| Backend, frontend, visualisations, tuteur, RAG, persistance | Absents de l’arbre suivi observé | Aucun manifeste ou commande de lancement n’est présent.
+| `scientific_engine/analytical/beam_solver.py` | Solveur analytique Python présent | Périmètre limité aux cas et charges décrits dans le code et les tests; ne pas confondre avec une résolution générale. |
+| `scientific_engine/tests/` | Suite de tests pytest présente; 22 tests réussis lors de la dernière exécution réelle | La version de pytest est bornée dans `backend/requirements-dev.txt`, sans verrouillage à une version exacte. |
+| `scientific_engine/validation/` | Cas de référence et étude de 448 scénarios documentés | Les tolérances restent provisoires; PR #12 ouverte et en attente de revue. |
+| `backend/app/` | Squelette FastAPI et DTO Pydantic `SimulationRequest`/`SimulationResult` présents | Aucun endpoint métier; la responsabilité de leur implémentation reste au responsable des endpoints. |
+| `backend/tests/` | Tests des modèles Pydantic présents | Pas de tests d’intégration HTTP ni d’endpoints. |
+| `contracts/` | Contrat v1.0 et décisions MVP documentés dans la PR #11 | Six choix MVP approuvés; PR #11 toujours ouverte, pas de revue humaine visible. |
+| `docs/scientific/conventions.md` | Convention de signe et quatre cas approuvés; tolérances en attente | PR #12 ouverte; chevauchement de fichier avec PR #11 à résoudre avant fusion combinée. |
+| `bibliotheque/` | Catalogue et documents scientifiques présents | Cela ne constitue pas encore un corpus RAG validé, indexé ou cité par un tuteur. |
+| Frontend, visualisations, tuteur, RAG applicatif et persistance | Absents de l’arbre suivi observé | Pas de parcours utilisateur/API opérationnel. |
 
 ## Contrats et flux attendus
 
-Le flux visé est : éditeur de laboratoire → requête `SimulationRequest` → API → moteur scientifique → `SimulationResult` → visualisations et tuteur. Le moteur est la source des valeurs numériques ; le LLM, lorsqu’il sera livré, devra expliquer ces valeurs sans les recalculer.
+Le flux visé est : éditeur de laboratoire → requête `SimulationRequest` → API → moteur scientifique → `SimulationResult` → visualisations et tuteur. Le moteur est la source des valeurs numériques; le LLM, lorsqu’il sera livré, devra expliquer ces valeurs sans les recalculer.
 
-Le contrat existant décrit `POST /simulate`, `POST /tutor/ask` et `GET /health`. Il définit notamment des quantités SI explicites, des charges de type `point_force`/`uniformly_distributed_load` et une configuration d’appui choisie parmi `simply_supported` et `cantilever`. Ces détails sont encore provisoires selon les fichiers sources.
+Le contrat décrit `POST /simulate`, `POST /tutor/ask` et `GET /health`. Le squelette FastAPI n’enregistre encore aucune de ces routes. Les DTO Pydantic valident la forme, les unités et les champs déclarés; la validation métier et la traduction HTTP restent à implémenter.
 
-### Écart bloquant à résoudre
+## Périmètre d’appuis v1.0
 
-La mission de l’interface demande la création et suppression d’appuis individuels `pin`, `roller` et `fixed`. Le schéma actuellement présent ne transporte pas une liste d’appuis individuels : il ne porte que `model.support_configuration` (`simply_supported` ou `cantilever`). Il ne peut donc pas exprimer arbitrairement les appuis et positions demandés. De plus, les exigences sommaires initiales `beam: {length, E, I}` ne sont pas la forme du schéma détaillé `model.geometry/material/section` avec unités SI. L’interface et le client typé ne doivent pas masquer cet écart par une conversion improvisée. Décision attendue des responsables avant intégration.
+La mission frontend demandait des appuis individuels. Les décisions MVP approuvées limitent leur mapping aux cas canoniques : `pin@0 + roller@L` vers `simply_supported`, et `fixed@0 + extrémité libre@L` vers `cantilever`. Il ne faut pas sérialiser des appuis arbitraires ou un tableau `supports[]` dans le payload v1.0.
 
 ## Principes d’évolution
 
-- Préserver les contrats et conventions validés ; toute modification exige une revue humaine.
+- Préserver les contrats et conventions validés; toute modification de contrat exige une revue humaine.
 - Ne pas annoncer une fonction de roadmap comme livrée.
 - Ne pas afficher un résultat invalide comme résultat scientifique.
 - Vérifier les interfaces, tests et responsabilités avant intégration.
-- Utiliser des branches dédiées et des PR ; ne pas fusionner directement dans `main`.
+- Utiliser des branches dédiées et des PR; ne pas fusionner directement dans `main`.
 - Garder les responsabilités des moteurs et endpoints attribués aux autres agents séparées.
