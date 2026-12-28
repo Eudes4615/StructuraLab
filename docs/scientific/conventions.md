@@ -1,8 +1,10 @@
 # StructuraLab — Conventions de modélisation scientifique
 **Fichier cible :** `docs/scientific/conventions.md`  
 **Version :** 0.1 — Phase 1, fondations scientifiques  
-**Statut :** Proposition de référence à valider avant implémentation  
+**Statut :** conventions détaillées soumises à revue scientifique ; décisions d'interface MVP partiellement approuvées par le responsable humain le 2026-12-27
 **Domaine couvert :** poutres droites, théorie d'Euler–Bernoulli, comportement élastique linéaire
+
+L'approbation partielle fixe pour le contrat MVP les unités SI internes, le déplacement `v` positif vers le bas et le mapping des seuls cas canoniques d'appuis (poutre simplement appuyée et console). Elle ne vaut pas revue scientifique indépendante de toutes les équations, conventions de signe, tolérances ou contrôles décrits ci-dessous.
 
 ---
 
@@ -176,15 +178,13 @@ Un résultat de simulation doit exposer :
 - les contrôles d'équilibre et de cohérence ;
 - les avertissements éventuels et la version du solveur.
 
-## 10. Décisions d'implémentation à figer avec le contrat API
+## 10. Points scientifiques et d'implémentation restant à valider
 
-Les points suivants doivent être confirmés avant stabilisation du schéma d'entrée/sortie :
-- représentation des charges ponctuelles et réparties ;
-- sérialisation des unités ;
-- représentation des valeurs à gauche et à droite d'une discontinuité ;
-- choix des tolérances absolues ;
+Le contrat v1.0 fixe déjà la représentation des charges ponctuelles et réparties, les unités SI et les valeurs latérales d'une discontinuité. Restent à vérifier ou à décider avant stabilisation scientifique complète :
+- revue indépendante des conventions de signe des charges, réactions, effort tranchant et moment ;
+- choix et justification des tolérances absolues ;
 - prise en charge des charges ascendantes et des couples ponctuels.
 
 ---
 
-**Statut de validation :** document rédigé et complété avec la convention du moment de réaction et les tolérances absolues v0.1 ; non encore validé par exécution du solveur ni par revue indépendante. Les cas de référence et les conventions doivent être testés avant d'être considérés comme un contrat scientifique définitivement approuvé.
+**Statut de validation :** le responsable humain a approuvé le 2026-12-27 les six décisions d'interface MVP consignées dans `contracts/api.md` §1.1. La suite `scientific_engine/tests` a été exécutée sur `main` après les fusions #7–#9 (22 tests réussis), mais cela ne vaut pas revue scientifique indépendante de chaque équation, convention de signe ou tolérance. Les éléments hors de ces six décisions restent soumis à vérification et revue avant d'être considérés comme définitivement approuvés.
