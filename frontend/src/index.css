@@ -82,13 +82,14 @@
   --color-dark-inverse-on-surface: #1E293B;
   --color-dark-inverse-primary: #0369A1;
 
-  /* Typography System: Manrope (headings/nav) · Inter (body/UI) · JetBrains Mono (data/formulas) */
-  --font-display: "Manrope", ui-sans-serif, system-ui, sans-serif;
-  --font-headline: "Manrope", ui-sans-serif, system-ui, sans-serif;
-  --font-title: "Manrope", ui-sans-serif, system-ui, sans-serif;
-  --font-body: "Inter", ui-sans-serif, system-ui, sans-serif;
-  --font-label: "Inter", ui-sans-serif, system-ui, sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  /* Typography System: Fraunces (warm academic headings) · Source Sans 3
+     (highly legible educational body text) · IBM Plex Mono (numbers/formulas) */
+  --font-display: "Fraunces", Georgia, serif;
+  --font-headline: "Fraunces", Georgia, serif;
+  --font-title: "Fraunces", Georgia, serif;
+  --font-body: "Source Sans 3", ui-sans-serif, system-ui, sans-serif;
+  --font-label: "Source Sans 3", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
 
   /* Spacing & Gutter Tokens */
   --spacing-gutter-xs: 4px;

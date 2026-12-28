@@ -99,12 +99,12 @@ export const UNIFIED_LABS: readonly UnifiedLabEntry[] = [
     index: '01',
     code: 'LAB 1',
     domain: 'Mécanique des structures',
-    title: 'Mécanique des structures & Workbench',
+    title: 'Structures : poutres, portiques et appuis',
     shortTitle: 'Lab 1 · Structures',
     path: '/lab1',
     defaultPath: '/lab1/lab-structural',
     summary:
-      'Solveur éléments finis 2D déterministe (N/V/M, contraintes Von Mises, déformée), comparaison de scénarios, projets, bibliothèque scientifique et tuteur IA.',
+      'Construisez une structure, placez les appuis et les charges, puis observez les réactions, l’effort tranchant, le moment fléchissant et la déformation. Comparez plusieurs hypothèses avant de conclure.',
     codeToneClass: 'text-light-primary dark:text-dark-primary',
     hoverBorderClass: 'hover:border-light-primary/60 dark:hover:border-dark-primary/60',
     quickLinks: [
@@ -114,19 +114,19 @@ export const UNIFIED_LABS: readonly UnifiedLabEntry[] = [
       { label: 'Bibliothèque', to: '/lab1/library' },
       { label: 'Tuteur IA', to: '/lab1/ai-tutor' },
     ],
-    note: 'Le tuteur IA appelle POST /api/tutor (dépend de GEMINI_API_KEY côté serveur).',
+    note: 'Le tuteur vous aide à interpréter vos résultats ; il ne remplace pas le calcul de la structure.',
   },
   {
     id: 'lab2',
     index: '02',
     code: 'LAB 2',
     domain: 'Multi-physique appliquée',
-    title: 'Géotechnique, Hydraulique & Matériaux',
+    title: 'Sol, eau et matériaux',
     shortTitle: 'Lab 2 · Multi-physique',
     path: '/lab2',
     defaultPath: '/lab2/geotech',
     summary:
-      'Workbench 5 étapes pour la stabilité de pente (Bishop/Mohr-Coulomb), l’hydraulique à surface libre (Manning/Froude) et les lois de comportement matériaux.',
+      'Étudiez la stabilité d’une pente, l’écoulement de l’eau dans un canal et le comportement d’un matériau sous charge, avec les hypothèses et les unités visibles à chaque étape.',
     codeToneClass: 'text-light-tertiary dark:text-dark-tertiary',
     hoverBorderClass: 'hover:border-light-tertiary/60 dark:hover:border-dark-tertiary/60',
     quickLinks: [
@@ -142,12 +142,12 @@ export const UNIFIED_LABS: readonly UnifiedLabEntry[] = [
     index: '03',
     code: 'LAB 3',
     domain: 'Pédagogie scientifique',
-    title: 'Apprentissage adaptatif & Sciences',
+    title: 'Apprendre à votre rythme',
     shortTitle: 'Lab 3 · Pédagogie',
     path: '/lab3',
     defaultPath: '/lab3/adaptive-hub',
     summary:
-      'Hub d’apprentissage adaptatif, diagnostic cognitif, exercices, graphe des connaissances, espace enseignant et 5 laboratoires (Maths, Physique, Robotique, HPC, Mécanique).',
+      'Suivez votre progression, identifiez les notions à retravailler et entraînez-vous avec des exercices corrigés en mathématiques, physique, robotique et mécanique.',
     codeToneClass: 'text-light-secondary dark:text-dark-secondary',
     hoverBorderClass: 'hover:border-light-secondary/60 dark:hover:border-dark-secondary/60',
     quickLinks: [
@@ -163,12 +163,12 @@ export const UNIFIED_LABS: readonly UnifiedLabEntry[] = [
     index: '04',
     code: 'LAB 4',
     domain: 'Vérification & Validation',
-    title: 'Espace transversal & Validation V&V',
+    title: 'Vérifier avant de conclure',
     shortTitle: 'Lab 4 · Validation',
     path: '/lab4',
     defaultPath: '/lab4/dashboard',
     summary:
-      'Validation scientifique NAFEMS, historique reproductible des expériences, imports/exports (STEP, Gmsh, VTK, HDF5), notifications, profil SI et documentation.',
+      'Gardez une trace de vos essais, comparez vos résultats à des cas de référence et exportez vos calculs pour les relire ou les partager avec votre enseignant.',
     codeToneClass: 'text-light-success dark:text-dark-success',
     hoverBorderClass: 'hover:border-light-success/60 dark:hover:border-dark-success/60',
     quickLinks: [
@@ -184,12 +184,12 @@ export const UNIFIED_LABS: readonly UnifiedLabEntry[] = [
     index: '05',
     code: 'LAB 5',
     domain: 'Recherche & Gouvernance',
-    title: 'Recherche, Pédagogie & Gouvernance IA',
+    title: 'Projets, rapports et classe',
     shortTitle: 'Lab 5 · Gouvernance',
     path: '/lab5',
     defaultPath: '/lab5/researcher-dashboard',
     summary:
-      'Tableau de bord chercheur, analyse Sobol/comparative, rapports scientifiques, devoirs pédagogiques, administration, registre des moteurs/plugins et gouvernance IA.',
+      'Organisez vos projets, comparez des variantes, préparez un rapport et créez des devoirs pour vos étudiants à partir des mêmes résultats vérifiés.',
     codeToneClass: 'text-sky-700 dark:text-sky-400',
     hoverBorderClass: 'hover:border-sky-600/60 dark:hover:border-sky-400/60',
     quickLinks: [
@@ -203,19 +203,19 @@ export const UNIFIED_LABS: readonly UnifiedLabEntry[] = [
   {
     id: 'mvp',
     index: '06',
-    code: 'MVP v1.0',
-    domain: 'Contrat analytique SI',
-    title: 'Laboratoire poutre API v1.0 & Exercice P4-A2',
+    code: 'EXERCICE GUIDÉ',
+    domain: 'Poutre isostatique',
+    title: 'La poutre, pas à pas',
     shortTitle: 'MVP Poutre',
     path: '/mvp',
     defaultPath: '/mvp',
     summary:
-      'Interface initiale du dépôt reliée au contrat API v1.0 (POST /simulate), visualisations SVG V/M/déformée et exercice optionnel à trous SS-01 → C-02.',
+      'Un exercice court pour appliquer la théorie : choisissez la longueur, les appuis et la charge, puis lisez les diagrammes d’effort tranchant, de moment fléchissant et de déformation.',
     codeToneClass: 'text-light-on-surface-variant dark:text-dark-on-surface-variant',
     hoverBorderClass: 'hover:border-light-primary/60 dark:hover:border-dark-primary/60',
     quickLinks: [
       { label: 'Ouvrir le laboratoire MVP', to: '/mvp' },
     ],
-    note: 'Relié aux endpoints backend POST /simulate et POST /tutor/ask (contrat v1.0).',
+    note: 'Aucun résultat n’est inventé : si le calcul ne peut pas être envoyé, l’exercice l’explique clairement.',
   },
 ];

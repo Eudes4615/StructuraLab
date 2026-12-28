@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
-import { ArrowRight, BookOpen, Compass, Info } from 'lucide-react';
+import { ArrowRight, BookOpen, Info } from 'lucide-react';
+import { StructuraLabLogo } from '../components/StructuraLabLogo';
 import { UNIFIED_LABS } from '../navigation/labsRegistry';
 
 export function HomeHub() {
@@ -9,16 +10,17 @@ export function HomeHub() {
         <header className="mb-10 pb-8 border-b border-light-outline-variant dark:border-dark-outline-variant flex flex-col lg:flex-row lg:items-end justify-between gap-6">
           <div>
             <p className="inline-flex items-center gap-2 font-mono text-[12px] tracking-wide text-light-primary dark:text-dark-primary mb-2.5">
-              <Compass className="w-4 h-4 shrink-0" aria-hidden="true" />
-              <span>Plateforme scientifique d’ingénierie et de simulation</span>
+              <StructuraLabLogo className="h-5 w-5 shrink-0" />
+              <span>Apprendre le génie civil par la simulation</span>
             </p>
             <h1 className="font-headline text-3xl sm:text-5xl font-bold tracking-tight text-light-on-surface dark:text-dark-on-surface">
               StructuraLab
             </h1>
             <p className="mt-3.5 max-w-2xl text-[15px] sm:text-[16px] leading-relaxed text-light-on-surface-variant dark:text-dark-on-surface-variant">
-              Environnement unifié dédié à la mécanique des structures, aux solveurs multi-physiques,
-              à la validation numérique NAFEMS, à l’apprentissage adaptatif et à l’interprétation
-              scientifique assistée.
+              Un espace pour comprendre comment les ouvrages résistent aux charges : modélisez une
+              poutre ou un portique, observez les efforts et la déformation, puis vérifiez vos
+              résultats pas à pas. Les notions restent expliquées en langage clair, avec les
+              unités et les hypothèses affichées.
             </p>
           </div>
 
@@ -34,7 +36,7 @@ export function HomeHub() {
               to="/mvp"
               className="inline-flex items-center gap-2 px-4 py-2.5 rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-low hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high font-label text-[13px] font-medium whitespace-nowrap transition-colors"
             >
-              <span>Laboratoire poutre v1.0</span>
+              <span>Exercice guidé : la poutre</span>
             </Link>
             <Link
               to="/guide"

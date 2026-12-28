@@ -6,13 +6,13 @@ import {
   BookOpen,
   Bot,
   CheckCircle2,
-  Compass,
   Cpu,
   FolderSearch,
   Layers,
   Microscope,
   ShieldAlert,
 } from 'lucide-react';
+import { StructuraLabLogo } from '../components/StructuraLabLogo';
 import {
   COURSE_TOPICS,
   DISCOVERY_PATH,
@@ -44,7 +44,7 @@ const PLATFORM_PILLARS = [
   {
     title: 'Simulation & solveurs numériques',
     detail:
-      'Solveur matriciel 2D côté client (Lab 1), modèles paramétriques multi-physiques (Lab 2) et API contractuelle POST /simulate sur /mvp.',
+      'Calculez des structures dans votre navigateur (Lab 1), étudiez le sol, l’eau et les matériaux (Lab 2), puis entraînez-vous sur la poutre guidée avec ses unités.',
     icon: Cpu,
   },
   {
@@ -100,15 +100,16 @@ export function GuidePage() {
         <header className="pb-8 mb-8 border-b border-light-outline-variant dark:border-dark-outline-variant flex flex-col lg:flex-row lg:items-end justify-between gap-6">
           <div>
             <p className="inline-flex items-center gap-2 font-mono text-[12px] tracking-wide text-light-primary dark:text-dark-primary mb-2">
-              <Compass className="w-4 h-4 shrink-0" aria-hidden="true" />
-              <span>Documentation utilisateur · Parcours vérifié sur le code source</span>
+              <StructuraLabLogo className="h-5 w-5 shrink-0" />
+              <span>Guide de l’étudiant · ce que chaque laboratoire vous permet d’apprendre</span>
             </p>
             <h1 className="font-headline text-3xl sm:text-4xl font-bold tracking-tight">
               Guide d’utilisation
             </h1>
             <p className="mt-3 max-w-3xl text-[15px] leading-relaxed text-light-on-surface-variant dark:text-dark-on-surface-variant">
-              Comprendre l’organisation de StructuraLab, utiliser chacun des cinq laboratoires et le MVP v1.0,
-              retrouver les cours dans la bibliothèque, interpréter une simulation mécanique et exploiter le tuteur IA avec rigueur scientifique.
+              Parcourez les cinq laboratoires, retrouvez les fiches de cours, apprenez à lire les
+              efforts et les déformations, puis utilisez le tuteur pour comprendre vos résultats
+              sans les confondre avec le calcul lui-même.
             </p>
           </div>
 
@@ -124,7 +125,7 @@ export function GuidePage() {
               to="/mvp"
               className="inline-flex items-center gap-2 px-4 py-2 rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-low hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high font-label text-[13px] font-medium whitespace-nowrap transition-colors"
             >
-              <span>Ouvrir le MVP v1.0</span>
+              <span>Ouvrir l’exercice guidé</span>
             </Link>
           </div>
         </header>

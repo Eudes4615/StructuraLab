@@ -1,6 +1,7 @@
 import { useState, type ReactNode } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { BookOpen, Compass, Home, Menu, Moon, Sun, X } from 'lucide-react';
+import { BookOpen, Home, Menu, Moon, Sun, X } from 'lucide-react';
+import { StructuraLabLogo } from '../components/StructuraLabLogo';
 import { UNIFIED_LABS } from '../navigation/labsRegistry';
 
 export interface GlobalLayoutProps {
@@ -52,8 +53,8 @@ export function GlobalLayout({ isDark, onToggleTheme, children }: GlobalLayoutPr
               onClick={() => setMobileOpen(false)}
               className="inline-flex items-center gap-2 shrink-0 font-headline font-bold text-[15px] tracking-tight text-light-on-surface dark:text-dark-on-surface whitespace-nowrap"
             >
-              <span className="inline-flex items-center justify-center w-6 h-6 rounded bg-light-primary text-light-on-primary dark:bg-dark-primary dark:text-dark-on-primary shrink-0">
-                <Compass className="w-3.5 h-3.5" aria-hidden="true" />
+              <span className="inline-flex items-center justify-center w-7 h-7 rounded-md bg-light-primary text-light-on-primary dark:bg-dark-primary dark:text-dark-on-primary shrink-0">
+                <StructuraLabLogo className="h-6 w-6" />
               </span>
               <span>StructuraLab</span>
             </Link>
