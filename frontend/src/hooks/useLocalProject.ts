@@ -45,8 +45,12 @@ export function useLocalProject<T>(
   validateRef.current = validate;
 
   const getStorage = useCallback((): StorageLike => storageOverride ?? browserStorage(), [storageOverride]);
+  const storageResolverRef = useRef(getStorage);
+  const storageResolverChanged = storageResolverRef.current !== getStorage;
 
   useEffect(() => {
+    // L’effet d’écriture du même commit doit voir que sa cible vient de changer.
+    storageResolverRef.current = getStorage;
     setHydratedKey(null);
     setStatus("loading");
     setError(null);
@@ -82,7 +86,8 @@ export function useLocalProject<T>(
 
   useEffect(() => {
     // L’état de la première render est ignoré : l’effet de lecture peut restaurer un autre projet.
-    if (hydratedKey !== storageKey) return;
+    // Après un changement de stockage, ne pas écrire l’ancien projet avant la nouvelle lecture.
+    if (storageResolverChanged || hydratedKey !== storageKey) return;
     try {
       const result = writeLocalProject(getStorage(), storageKey, project);
       if (result.status === "error") {
@@ -96,7 +101,7 @@ export function useLocalProject<T>(
       setError(asError(caught));
       setStatus("error");
     }
-  }, [getStorage, hydratedKey, project, storageKey]);
+  }, [getStorage, hydratedKey, project, storageKey, storageResolverChanged]);
 
   const save = useCallback((): boolean => {
     try {

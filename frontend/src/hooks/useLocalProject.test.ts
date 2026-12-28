@@ -29,9 +29,10 @@ async function main(): Promise<void> {
   const initial: Project = { name: "Projet initial", revision: 0 };
   const stored: Project = { name: "Projet restauré", revision: 2 };
   writeLocalProject(storage, key, stored);
+  let currentStorage: StorageLike = storage;
   let current!: UseLocalProjectResult<Project>;
   function Probe() {
-    current = useLocalProject(initial, key, storage, isProject);
+    current = useLocalProject(initial, key, currentStorage, isProject);
     return null;
   }
   const latest = () => current;
@@ -46,6 +47,19 @@ async function main(): Promise<void> {
   await act(async () => { current.setProject(updated); });
   const saved = readLocalProject(storage, key, isProject);
   assert(saved.status === "ok" && saved.project.revision === 3, "hook should persist project updates");
+
+  const nextStorage = new MemoryStorage();
+  const nextStored: Project = { name: "Projet du second stockage", revision: 7 };
+  writeLocalProject(nextStorage, key, nextStored);
+  currentStorage = nextStorage;
+  await act(async () => { renderer!.update(createElement(Probe)); });
+  const restoredFromNextStorage = readLocalProject(nextStorage, key, isProject);
+  assert(current.status === "ready" && current.project.revision === nextStored.revision, "changing storage should restore the selected storage's project");
+  assert(restoredFromNextStorage.status === "ok" && restoredFromNextStorage.project.revision === nextStored.revision, "changing storage must not overwrite its saved project with the old project");
+
+  currentStorage = storage;
+  await act(async () => { renderer!.update(createElement(Probe)); });
+  assert(current.status === "ready" && current.project.revision === 3, "switching back should restore the first storage's project");
 
   storage.values.set(key, "invalid json");
   await act(async () => { renderer!.unmount(); });
