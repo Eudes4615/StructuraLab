@@ -40,3 +40,12 @@ CLOTURE 2026-12-28 — a la demande explicite de Kira ("redige ce qu'il reste et
 - Fusions effectuees via PR (aucun push direct hors PR): #19 P0 (merge 48a0d3e), #20 P4-A2 (merge 3bfaa36), #17 Stitch originaux (merge 77b70be), #18 documentation design (merge 06f43a2). main = 06f43a2.
 - Verification sur main fusionne: 28 passed; etude 448/448 valid (residu moment max 9,313e-10 N.m); mockups generes (PNG/HTML) = 0 dans docs/design/structuralab-completion/; originaux Stitch = 50 fichiers (25 PNG + 25 HTML) intacts dans docs/design/stitch/.
 - NON fusionnes (decision humaine ou autre responsable requise, inchanges): PR #5 FEM (solver.method), #6 droits categorie B, #10 diagnostics, #11 decisions contrat, #12 conventions/tolerances (etude reproductible fournie par la PR #19), #13 backend, #14 client API, #15 frontend/projets, #16 scaffold P2-A1.
+
+MISSION INDIVIDUELLE MANUS P1-P5 — CLOTURE 2026-12-28 (branche feat/manus-mission-p1-p5-2026-12-28, PR #22 fusionnee, merge 4f8670f)
+- Prealable: tests autonomes PR #14/#15 convertis en Vitest decouverts (vite.config elargi, cleanup auto, .tsx pour JSX); frontend 29/29, typecheck OK, build OK. Backend+moteur: 49 passed.
+- P2-A1: BeamLaboratory integre dans App.tsx (L/E/I SI, appuis canoniques v1.0, LoadEditor, etats loading/error/success). P2-A5: client type branche; erreur metier sans diagramme, erreur reseau explicite, aucun resultat fabrique.
+- P2-A3: BeamVisualizations SVG (V/M discontinuite conservee, defformee amplifiee auto/manuelle vs geometrie initiale, axes/unites/legendes). Proposition isolee v0 NON integree (coordination documentee).
+- P3-A3: fiches C-01/C-02 ajoutees depuis conventions.md (NEEDS_REVIEW); SS-01/SS-02 deja presentes. Aucun pipeline RAG: tache conservee.
+- P4-A2: exercice interactif a trous (SS-01/SS-02/C-01/C-02, tolerance 1e-6, D01/D04/D05); P0 stable confirme (PR #19). Aucun profil apprenant (mecanisme absent): abstention explicite.
+- P5-A2: README, docs/architecture.md, docs/api.md, docs/user_guide.md maj depuis commandes verifiees; rapport docs/mission/MANUS_MISSION_REPORT.md.
+- Limites: aucun endpoint OpenCode cree/modifie; moteur analytique, MEF PR #5, contrats inchanges. Dependances conservees: endpoints backend, convergence v0, relecture fiches/RAG, profil, PR #11/#12.
