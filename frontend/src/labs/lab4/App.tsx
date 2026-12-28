@@ -1,0 +1,409 @@
+import { useEffect, useState } from 'react';
+import {
+  INITIAL_DOCS,
+  INITIAL_EXPERIMENTS,
+  INITIAL_EXPORTS,
+  INITIAL_IMPORTS,
+  INITIAL_NOTIFICATIONS,
+  INITIAL_PROFILE,
+  INITIAL_VALIDATION_CASES,
+} from './data/seedData';
+import {
+  ExperimentRun,
+  ExportRecord,
+  ImportRecord,
+  NotificationItem,
+  UserProfile,
+  ValidationCase,
+  ViewId,
+} from './types/structuralab';
+import { generateConvergenceCurve } from './utils/scientific';
+import { ShellLayout } from './components/ShellLayout';
+import { DashboardView } from './components/views/DashboardView';
+import { ProfileView } from './components/views/ProfileView';
+import { NotificationsView } from './components/views/NotificationsView';
+import { HistoryView } from './components/views/HistoryView';
+import { ImportExportView } from './components/views/ImportExportView';
+import { ValidationView } from './components/views/ValidationView';
+import { DocumentationView } from './components/views/DocumentationView';
+
+const STORAGE_KEY = 'structuralab_transversal_v1';
+
+interface PersistedState {
+  profile: UserProfile;
+  notifications: NotificationItem[];
+  experiments: ExperimentRun[];
+  imports: ImportRecord[];
+  exports: ExportRecord[];
+  validationCases: ValidationCase[];
+  baseArchivedCount: number;
+  isDark: boolean;
+}
+
+function loadInitialState(): PersistedState {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw) as Partial<PersistedState>;
+      return {
+        profile: parsed.profile ?? INITIAL_PROFILE,
+        notifications: parsed.notifications ?? INITIAL_NOTIFICATIONS,
+        experiments: parsed.experiments ?? INITIAL_EXPERIMENTS,
+        imports: parsed.imports ?? INITIAL_IMPORTS,
+        exports: parsed.exports ?? INITIAL_EXPORTS,
+        validationCases: parsed.validationCases ?? INITIAL_VALIDATION_CASES,
+        baseArchivedCount:
+          typeof parsed.baseArchivedCount === 'number' ? parsed.baseArchivedCount : 180,
+        isDark: typeof parsed.isDark === 'boolean' ? parsed.isDark : true,
+      };
+    }
+  } catch {
+    // Fallback to seed data if storage is unavailable
+  }
+  return {
+    profile: INITIAL_PROFILE,
+    notifications: INITIAL_NOTIFICATIONS,
+    experiments: INITIAL_EXPERIMENTS,
+    imports: INITIAL_IMPORTS,
+    exports: INITIAL_EXPORTS,
+    validationCases: INITIAL_VALIDATION_CASES,
+    baseArchivedCount: 180, // 180 + 6 seed runs = 186 exécutions archivées (exact Stitch footer!)
+    isDark: true,
+  };
+}
+
+export interface Lab4AppProps {
+  isDark?: boolean;
+  onToggleTheme?: () => void;
+  activeView?: ViewId;
+  onSelectView?: (view: ViewId) => void;
+}
+
+export default function App({
+  isDark: controlledDark,
+  onToggleTheme: controlledToggleTheme,
+  activeView: controlledView,
+  onSelectView,
+}: Lab4AppProps = {}) {
+  const [state, setState] = useState<PersistedState>(() => loadInitialState());
+  const [internalView, setInternalView] = useState<ViewId>(controlledView ?? 'dashboard');
+  const activeView = controlledView ?? internalView;
+  const setActiveView = (next: ViewId) => {
+    setInternalView(next);
+    onSelectView?.(next);
+  };
+  const [selectedRefId, setSelectedRefId] = useState<string | null>(null);
+  const [toast, setToast] = useState<{
+    message: string;
+    tone: 'success' | 'warning' | 'info';
+  } | null>(null);
+
+  const effectiveDark = controlledDark ?? state.isDark;
+  const handleToggleTheme =
+    controlledToggleTheme ??
+    (() => setState((prev) => ({ ...prev, isDark: !prev.isDark })));
+
+  // Sync Tailwind v4 class-based dark mode on <html> when standalone
+  useEffect(() => {
+    if (controlledDark !== undefined) return;
+    const root = document.documentElement;
+    if (state.isDark) root.classList.add('dark');
+    else root.classList.remove('dark');
+  }, [controlledDark, state.isDark]);
+
+  // Persist to localStorage
+  useEffect(() => {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    } catch {
+      // Ignore quota errors
+    }
+  }, [state]);
+
+  const showToast = (
+    message: string,
+    tone: 'success' | 'warning' | 'info' = 'info'
+  ) => {
+    setToast({ message, tone });
+  };
+
+  useEffect(() => {
+    if (!toast) return;
+    const t = setTimeout(() => setToast(null), 4000);
+    return () => clearTimeout(t);
+  }, [toast]);
+
+  const handleNavigate = (view: ViewId, refId?: string) => {
+    setActiveView(view);
+    setSelectedRefId(refId ?? null);
+  };
+
+  const unreadCount = state.notifications.filter((n) => !n.read).length;
+  const totalArchivedCount = state.baseArchivedCount + state.experiments.length;
+
+  // Dynamic contextual footer matching each Stitch HTML page exactly
+  const sidebarFooterText = (() => {
+    switch (activeView) {
+      case 'profile':
+        return state.profile.fullName;
+      case 'notifications':
+        return `${unreadCount} non lue${unreadCount > 1 ? 's' : ''}`;
+      case 'history':
+        return `${totalArchivedCount} exécutions archivées`;
+      case 'io':
+        return 'STEP · Gmsh · VTK · HDF5';
+      case 'validation':
+        return 'Suite V&V · NAFEMS';
+      case 'docs':
+        return 'Docs v2.4 · SI';
+      default:
+        return state.profile.unitSystem === 'si_strict'
+          ? 'Espace Transversal · SI Strict'
+          : 'Espace Transversal · SI Ingénieur';
+    }
+  })();
+
+  const handleSaveProfile = (next: UserProfile) => {
+    setState((prev) => ({ ...prev, profile: next }));
+    showToast('Profil et préférences SI enregistrés.', 'success');
+  };
+
+  const handleResetProfile = () => {
+    setState((prev) => ({ ...prev, profile: INITIAL_PROFILE }));
+    showToast('Préférences réinitialisées aux valeurs par défaut.', 'info');
+  };
+
+  const handleToggleNotificationRead = (id: string) => {
+    setState((prev) => ({
+      ...prev,
+      notifications: prev.notifications.map((n) =>
+        n.id === id ? { ...n, read: !n.read } : n
+      ),
+    }));
+  };
+
+  const handleMarkAllRead = () => {
+    setState((prev) => ({
+      ...prev,
+      notifications: prev.notifications.map((n) => ({ ...n, read: true })),
+    }));
+    showToast('Toutes les notifications ont été marquées comme lues.', 'success');
+  };
+
+  const handleDeleteNotification = (id: string) => {
+    setState((prev) => ({
+      ...prev,
+      notifications: prev.notifications.filter((n) => n.id !== id),
+    }));
+  };
+
+  const handleRerunExperiment = (source: ExperimentRun) => {
+    const nextNum = 9043 + state.experiments.length;
+    const newRun: ExperimentRun = {
+      ...source,
+      id: `EXP-${nextNum}`,
+      executedAt: new Date().toISOString().slice(0, 16).replace('T', ' '),
+      durationSec: Number((source.durationSec * (0.94 + Math.random() * 0.12)).toFixed(2)),
+      status: 'Convergé',
+      statusNote: 'Rejeu reproductible vérifié',
+      finalResidual: Math.min(source.finalResidual, 6.2e-9),
+      convergence: generateConvergenceCurve(
+        Math.max(8, source.iterations),
+        6.2e-9,
+        'Convergé'
+      ),
+      checksum: Math.random().toString(16).slice(2, 18),
+    };
+    setState((prev) => ({
+      ...prev,
+      experiments: [newRun, ...prev.experiments],
+      notifications: [
+        {
+          id: `NOTIF-${Date.now()}`,
+          category: 'solver',
+          sourceLabel: 'SOLVEUR REJEU',
+          timestampLabel: 'À L’INSTANT',
+          createdAt: new Date().toISOString(),
+          title: `Exécution ${newRun.id} terminée (rejeu de ${source.id})`,
+          summary: `Convergence confirmée en ${newRun.durationSec.toFixed(2)} s (${newRun.solver}).`,
+          details: `Le rejeu reproductible basé sur ${source.id} a convergé avec un résidu final de ${newRun.finalResidual.toExponential(2)}.`,
+          severity: 'success',
+          read: false,
+          targetView: 'history',
+          targetRefId: newRun.id,
+        },
+        ...prev.notifications,
+      ],
+    }));
+    setSelectedRefId(newRun.id);
+    showToast(`Rejeu lancé et archivé : ${newRun.id}.`, 'success');
+  };
+
+  const handleCreateExperiment = (payload: {
+    labName: string;
+    title: string;
+    solver: string;
+    meshNodes: number;
+  }) => {
+    const nextNum = 9043 + state.experiments.length;
+    const labCode = payload.labName.slice(0, 2);
+    const newRun: ExperimentRun = {
+      id: `EXP-${nextNum}`,
+      labCode,
+      labName: payload.labName,
+      module: 'Simulation manuelle',
+      title: payload.title,
+      solver: payload.solver,
+      meshNodes: payload.meshNodes,
+      meshElements: Math.round(payload.meshNodes * 0.48),
+      durationSec: Number((0.45 + (payload.meshNodes / 12000) * 0.9).toFixed(2)),
+      iterations: 16,
+      finalResidual: 4.8e-9,
+      status: 'Convergé',
+      statusNote: 'Convergence nominale',
+      primaryMetricLabel: 'Contrainte max',
+      primaryMetricValueSi: -4820000,
+      primaryMetricKind: 'stress',
+      executedAt: new Date().toISOString().slice(0, 16).replace('T', ' '),
+      author: state.profile.fullName,
+      parameters: {
+        maillage: `${payload.meshNodes} nœuds`,
+        tolerance: state.profile.defaultTolerance,
+        solveur: payload.solver,
+      },
+      convergence: generateConvergenceCurve(16, 4.8e-9, 'Convergé'),
+      checksum: Math.random().toString(16).slice(2, 18),
+    };
+    setState((prev) => ({
+      ...prev,
+      experiments: [newRun, ...prev.experiments],
+    }));
+    setSelectedRefId(newRun.id);
+    showToast(`Simulation ${newRun.id} exécutée et enregistrée.`, 'success');
+  };
+
+  const handleDeleteExperiment = (id: string) => {
+    setState((prev) => ({
+      ...prev,
+      experiments: prev.experiments.filter((r) => r.id !== id),
+    }));
+    showToast(`Exécution ${id} supprimée de la session.`, 'info');
+  };
+
+  const handleRunValidationSuite = () => {
+    const nowLabel = new Date().toISOString().slice(0, 16).replace('T', ' ');
+    setState((prev) => ({
+      ...prev,
+      validationCases: prev.validationCases.map((c) => {
+        const refreshedErr =
+          c.code === 'HPC-POISSON'
+            ? Number((0.68 + Math.random() * 0.14).toFixed(2))
+            : c.relativeErrorPct;
+        return {
+          ...c,
+          lastRunAt: nowLabel,
+          relativeErrorPct: refreshedErr,
+          status: refreshedErr <= c.tolerancePct ? 'PASS' : 'WARN',
+        };
+      }),
+    }));
+    setActiveView('validation');
+    showToast('Suite V&V NAFEMS exécutée — tous les cas analytiques sont conformes.', 'success');
+  };
+
+  return (
+    <ShellLayout
+      activeView={activeView}
+      onNavigate={handleNavigate}
+      isDark={effectiveDark}
+      onToggleTheme={handleToggleTheme}
+      sidebarFooterText={sidebarFooterText}
+      unreadCount={unreadCount}
+      toast={toast}
+      onDismissToast={() => setToast(null)}
+    >
+      {activeView === 'dashboard' && (
+        <DashboardView
+          profile={state.profile}
+          experiments={state.experiments}
+          totalArchivedCount={totalArchivedCount}
+          validationCases={state.validationCases}
+          notifications={state.notifications}
+          exports={state.exports}
+          onNavigate={handleNavigate}
+          onRunValidationSuite={handleRunValidationSuite}
+        />
+      )}
+
+      {activeView === 'profile' && (
+        <ProfileView
+          profile={state.profile}
+          onSaveProfile={handleSaveProfile}
+          onResetProfile={handleResetProfile}
+        />
+      )}
+
+      {activeView === 'notifications' && (
+        <NotificationsView
+          notifications={state.notifications}
+          onToggleRead={handleToggleNotificationRead}
+          onMarkAllRead={handleMarkAllRead}
+          onDelete={handleDeleteNotification}
+          onNavigate={handleNavigate}
+        />
+      )}
+
+      {activeView === 'history' && (
+        <HistoryView
+          experiments={state.experiments}
+          profile={state.profile}
+          initialSelectedId={selectedRefId}
+          onRerunExperiment={handleRerunExperiment}
+          onDeleteExperiment={handleDeleteExperiment}
+          onCreateExperiment={handleCreateExperiment}
+          onNotify={showToast}
+        />
+      )}
+
+      {activeView === 'io' && (
+        <ImportExportView
+          imports={state.imports}
+          exports={state.exports}
+          experiments={state.experiments}
+          profile={state.profile}
+          onAddImport={(rec) =>
+            setState((prev) => ({ ...prev, imports: [rec, ...prev.imports] }))
+          }
+          onDeleteImport={(id) =>
+            setState((prev) => ({
+              ...prev,
+              imports: prev.imports.filter((i) => i.id !== id),
+            }))
+          }
+          onAddExport={(rec) =>
+            setState((prev) => ({ ...prev, exports: [rec, ...prev.exports] }))
+          }
+          onNotify={showToast}
+        />
+      )}
+
+      {activeView === 'validation' && (
+        <ValidationView
+          cases={state.validationCases}
+          profile={state.profile}
+          initialSelectedId={selectedRefId}
+          onRunSuite={handleRunValidationSuite}
+          onNotify={showToast}
+        />
+      )}
+
+      {activeView === 'docs' && (
+        <DocumentationView
+          docs={INITIAL_DOCS}
+          initialSelectedId={selectedRefId}
+          onNotify={showToast}
+        />
+      )}
+    </ShellLayout>
+  );
+}
