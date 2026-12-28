@@ -34,3 +34,9 @@ CORRECTION P0 + TRAVAUX EN ATTENTE — 2026-12-28 (a la demande de Kira)
 - P4-A2 (exercice optionnel, etait WAITING_DEPENDENCY): GENERE. docs/pedagogy/p4-a2-optional-exercise.md + scientific_engine/tests/test_p4_a2_exercise.py (4 tests). Branche feat/p4-a2-optional-exercise chainee sur la PR #19, PR #20 OUVERTE, NON fusionnee. Suite complete avec P4-A2: 28 passed.
 - Reste bloque (hors correction P0, non modifies): PR #5 FEM (incompatibilite solver.method contrat/wrapper); PR #6 droits de redistribution categorie B (decision humaine); PR #10/#12/#13/#14/#15/#16 NEEDS_REVIEW (aucune review humaine formelle); PR #17/#18 design NON fusionnees, originaux Stitch intacts.
 - Verdict: P0 stable sur le perimetre Phase 1 apres correction, sous reserve de la revue scientifique humaine de la PR #19 avant fusion. Seuils absolus = criteres de regression des cas de base, pas garanties universelles.
+
+CLOTURE 2026-12-28 — a la demande explicite de Kira ("redige ce qu'il reste et fusionne et committe tout")
+- Reliquat redige: verdict du rapport P0 mis a jour (autorisation explicite de fusion), commit 5dd270f sur la branche P0.
+- Fusions effectuees via PR (aucun push direct hors PR): #19 P0 (merge 48a0d3e), #20 P4-A2 (merge 3bfaa36), #17 Stitch originaux (merge 77b70be), #18 documentation design (merge 06f43a2). main = 06f43a2.
+- Verification sur main fusionne: 28 passed; etude 448/448 valid (residu moment max 9,313e-10 N.m); mockups generes (PNG/HTML) = 0 dans docs/design/structuralab-completion/; originaux Stitch = 50 fichiers (25 PNG + 25 HTML) intacts dans docs/design/stitch/.
+- NON fusionnes (decision humaine ou autre responsable requise, inchanges): PR #5 FEM (solver.method), #6 droits categorie B, #10 diagnostics, #11 decisions contrat, #12 conventions/tolerances (etude reproductible fournie par la PR #19), #13 backend, #14 client API, #15 frontend/projets, #16 scaffold P2-A1.
