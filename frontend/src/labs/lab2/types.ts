@@ -53,6 +53,11 @@ export interface GeotechSlice {
 
 export interface GeotechResult {
   bishopFos: number;
+  /**
+   * Estimation pédagogique DÉDUITE du FoS Bishop (FoS − 0,03).
+   * Ce n'est PAS le résultat d'un calcul éléments finis / SSR :
+   * aucun maillage ni solveur FEM n'est exécuté dans le Lab 2.
+   */
   femSsr: number;
   momentResidual: number;
   iterations: number;

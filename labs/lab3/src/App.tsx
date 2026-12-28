@@ -42,14 +42,33 @@ function loadStored<T>(key: string, fallback: T): T {
   }
 }
 
-export default function App() {
-  const [activeScreen, setActiveScreen] = useState<ScreenId>('adaptive-hub');
+export interface Lab3AppProps {
+  isDark?: boolean;
+  onToggleTheme?: () => void;
+  activeScreen?: ScreenId;
+  onSelectScreen?: (screen: ScreenId) => void;
+}
+
+export default function App({
+  isDark: controlledDark,
+  onToggleTheme: controlledToggleTheme,
+  activeScreen: controlledScreen,
+  onSelectScreen,
+}: Lab3AppProps = {}) {
+  const [internalScreen, setInternalScreen] = useState<ScreenId>(controlledScreen ?? 'adaptive-hub');
+  const activeScreen = controlledScreen ?? internalScreen;
+  const setActiveScreen = (next: ScreenId) => {
+    setInternalScreen(next);
+    onSelectScreen?.(next);
+  };
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
 
   // Theme state synced with <html class="dark">
-  const [isDark, setIsDark] = useState<boolean>(() =>
+  const [internalDark, setInternalDark] = useState<boolean>(() =>
     loadStored('structuralab_dark_mode', true),
   );
+  const isDark = controlledDark ?? internalDark;
+  const handleToggleTheme = controlledToggleTheme ?? (() => setInternalDark((d) => !d));
 
   // Persisted domain datasets
   const [retentionItems, setRetentionItems] = useState<RetentionItem[]>(() =>
@@ -72,13 +91,14 @@ export default function App() {
   );
 
   useEffect(() => {
+    if (controlledDark !== undefined) return;
     document.documentElement.classList.toggle('dark', isDark);
     try {
       window.localStorage.setItem('structuralab_dark_mode', JSON.stringify(isDark));
     } catch {
       // Ignore storage errors
     }
-  }, [isDark]);
+  }, [controlledDark, isDark]);
 
   useEffect(() => {
     try {
@@ -152,6 +172,7 @@ export default function App() {
     setDomains((prev) =>
       prev.map((domain) => {
         if (domain.id !== domainId) return domain;
+        // Heuristique de démonstration (+8/−4) : aucun modèle psychométrique n'est implémenté.
         const delta = correct ? 8 : -4;
         const nextVal = Math.max(10, Math.min(99, domain.mastery + delta));
         const nextStatus: CognitiveDomain['status'] =
@@ -277,7 +298,7 @@ export default function App() {
       activeScreen={activeScreen}
       onSelectScreen={setActiveScreen}
       isDark={isDark}
-      onToggleTheme={() => setIsDark((d) => !d)}
+      onToggleTheme={handleToggleTheme}
       mobileNavOpen={mobileNavOpen}
       onSetMobileNavOpen={setMobileNavOpen}
       globalMastery={globalMastery}

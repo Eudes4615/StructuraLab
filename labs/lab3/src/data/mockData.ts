@@ -1,3 +1,5 @@
+// Données d'exemple (mock/seed) pour démonstration uniquement : θ pré-remplis,
+// aucun diagnostic psychométrique réel ni persistance centrale.
 import type {
   ClassCohort,
   CognitiveDomain,

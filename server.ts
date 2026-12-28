@@ -20,6 +20,25 @@ const isProduction = process.env.NODE_ENV === 'production';
 
 const scientificSheets = loadScientificSheets(__dirname);
 
+// Rate-limit mémoire simple (par IP) pour les routes Gemini coûteuses.
+// Défense en profondeur : aucune authentification n'est exigée par le
+// contrat actuel, mais le débit est borné (défaut 20 req/min/IP,
+// surchargeable via TUTOR_RATE_LIMIT_PER_MIN). Si TUTOR_API_KEY est
+// défini, l'en-tête x-tutor-key doit correspondre.
+const tutorHits = new Map<string, number[]>();
+function tutorRateLimited(req: Request): boolean {
+  const key = process.env.TUTOR_API_KEY?.trim();
+  if (key && req.header('x-tutor-key') !== key) return true;
+  const limit = Math.max(1, Number(process.env.TUTOR_RATE_LIMIT_PER_MIN) || 20);
+  const ip = req.ip || req.socket.remoteAddress || 'unknown';
+  const now = Date.now();
+  const windowMs = 60_000;
+  const hits = (tutorHits.get(ip) || []).filter((ts) => now - ts < windowMs);
+  if (hits.length >= limit) { tutorHits.set(ip, hits); return true; }
+  hits.push(now); tutorHits.set(ip, hits);
+  return false;
+}
+
 export function createApiApp(): express.Express {
   const app = express();
   app.disable('x-powered-by');
@@ -52,6 +71,10 @@ export function createApiApp(): express.Express {
   });
 
   app.post('/tutor/ask', async (req, res) => {
+    if (tutorRateLimited(req)) {
+      res.status(429).json(makeErrorEnvelope(extractSimulationId(req.body), 'INVALID_REQUEST', 'Taux de requêtes tuteur dépassé (rate-limit). Réessayez dans une minute.'));
+      return;
+    }
     const outcome = await handleContractTutorAsk(req.body, scientificSheets);
     res.status(outcome.status).json(outcome.body);
   });
@@ -65,6 +88,10 @@ export function createApiApp(): express.Express {
   });
 
   app.post('/api/tutor', async (req, res) => {
+    if (tutorRateLimited(req)) {
+      res.status(429).json({ error: 'Tutor rate limit exceeded. Please retry in a minute.' });
+      return;
+    }
     const outcome = await handleLab1TutorRequest(req.body);
     res.status(outcome.status).json(outcome.body);
   });

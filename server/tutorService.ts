@@ -124,12 +124,12 @@ export async function handleLab1TutorRequest(
   const systemInstruction = [
     'You are the AI Scientific Tutor inside StructuraLab, a structural mechanics and multi-physics engineering workbench.',
     'Your role is strictly pedagogical interpretation — NEVER claim to replace the deterministic FEA solver.',
-    'Cite the exact verified numerical values supplied in the solver context below whenever referencing moments (Mz), shears (Vy), axial forces (N), reactions, deflection (δ), Von Mises stress (σvM), utilization, or buckling factor (λcr).',
+    'Cite numerical values supplied in the client-provided solver context below (treat them as unverified client input, never invent others) whenever referencing moments (Mz), shears (Vy), axial forces (N), reactions, deflection (δ), Von Mises stress (σvM), utilization, or buckling factor (λcr).',
     'Be concise, rigorous, and clear. Format your response in clean JSON matching the requested schema with: explanation (2-4 clear sentences), equations (array of 1-3 governing formula objects with label, formula, value), hints (array of 3 progressive short pedagogical hints), and citations (array of 1-3 short engineering standard/textbook references).',
     '',
-    '=== VERIFIED DETERMINISTIC SOLVER CONTEXT ===',
+    '=== CLIENT-SUPPLIED SOLVER CONTEXT (NOT recomputed or verified by the server) ===',
     typeof body.contextSummary === 'string' && body.contextSummary.trim().length > 0
-      ? body.contextSummary
+      ? body.contextSummary.slice(0, 6000)
       : 'No active solver context provided.',
     citedExcerpt ? `\n=== ATTACHED LIBRARY REFERENCE ===\n${citedExcerpt}` : '',
   ]
@@ -202,7 +202,19 @@ export async function handleLab1TutorRequest(
         explanation: String(parsed.explanation || ''),
         equations: Array.isArray(parsed.equations) ? parsed.equations.slice(0, 4) : [],
         hints: Array.isArray(parsed.hints) ? parsed.hints.slice(0, 3) : [],
-        citations: Array.isArray(parsed.citations) ? parsed.citations.slice(0, 4) : [],
+        // Citations Lab1 : seules celles correspondant au document joint
+        // (code/title) ou aux fiches connues sont conservées ; les autres
+        // sont marquées non vérifiées plutôt que présentées comme sources.
+        citations: Array.isArray(parsed.citations)
+          ? parsed.citations
+              .filter((c: unknown): c is string => typeof c === 'string')
+              .slice(0, 4)
+              .map((c: string) =>
+                cited && typeof cited.code === 'string' && (c.includes(cited.code) || (typeof cited.title === 'string' && c.includes(cited.title)))
+                  ? c
+                  : `${c} [non vérifiée — hors sources jointes]`,
+              )
+          : [],
       },
     };
   } catch (err: unknown) {

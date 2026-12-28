@@ -653,7 +653,7 @@ export const HydraulicsLab: React.FC<HydraulicsLabProps> = ({
             </div>
             <div className="p-gutter-md rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-low">
               <span className="font-label text-[12px] text-light-on-surface-variant dark:text-dark-on-surface-variant">
-                Mass Balance Error
+                Mass Balance Error (estimated — no Saint-Venant run)
               </span>
               <div className="font-mono text-[22px] font-bold text-light-success dark:text-dark-success tabular-nums mt-1">
                 {result.massBalanceErrorPct.toFixed(3)}%
@@ -677,14 +677,14 @@ export const HydraulicsLab: React.FC<HydraulicsLabProps> = ({
 
           <div className="p-gutter-lg rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-low flex flex-col gap-gutter-md">
             <span className="font-title text-[14px] font-semibold">
-              Continuity Residual &amp; Mass Conservation Log
+              Continuity Residual (illustrative) &amp; Mass Conservation Log
             </span>
             <div className="rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest p-gutter-md">
               <svg
                 viewBox="0 0 620 175"
                 className="w-full h-auto"
                 role="img"
-                aria-label="Continuity equation residual decay"
+                aria-label="Illustrative continuity residual decay (predefined curve)"
               >
                 <line x1="50" y1="145" x2="590" y2="145" stroke={axisStroke} strokeWidth="1" />
                 <line x1="50" y1="145" x2="50" y2="20" stroke={axisStroke} strokeWidth="1" />
@@ -708,7 +708,7 @@ export const HydraulicsLab: React.FC<HydraulicsLabProps> = ({
               )}
               {logStep >= 3 && (
                 <div className="text-light-success dark:text-dark-success">
-                  [00.89s] Unsteady {params.stormDurationMin}-min hydrograph completed · Continuity error{' '}
+                  [00.89s] Unsteady {params.stormDurationMin}-min hydrograph completed · Estimated continuity error (illustrative){' '}
                   {result.massBalanceErrorPct.toFixed(3)}%
                 </div>
               )}

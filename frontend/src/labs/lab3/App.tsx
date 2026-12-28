@@ -172,6 +172,7 @@ export default function App({
     setDomains((prev) =>
       prev.map((domain) => {
         if (domain.id !== domainId) return domain;
+        // Heuristique de démonstration (+8/−4) : aucun modèle psychométrique n'est implémenté.
         const delta = correct ? 8 : -4;
         const nextVal = Math.max(10, Math.min(99, domain.mastery + delta));
         const nextStatus: CognitiveDomain['status'] =

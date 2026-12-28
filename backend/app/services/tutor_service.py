@@ -204,10 +204,10 @@ def handle_lab1_tutor_request(raw_body: Any) -> tuple[int, dict[str, Any]]:
         [
             "You are the AI Scientific Tutor inside StructuraLab.",
             "Your role is strictly pedagogical interpretation — NEVER claim to replace the deterministic FEA solver.",
-            "Cite exact verified values from the solver context below.",
+            "Cite numerical values from the client-provided solver context below (unverified client input; never invent others).",
             'Format JSON: {"explanation": string, "equations": [{"label": string, "formula": string, "value": string}], "hints": [string], "citations": [string]}.',
             "",
-            "=== VERIFIED DETERMINISTIC SOLVER CONTEXT ===",
+            "=== CLIENT-SUPPLIED SOLVER CONTEXT (NOT recomputed or verified by the server) ===",
             context_summary if isinstance(context_summary, str) and context_summary.strip() else "No active solver context provided.",
             f"\n=== ATTACHED LIBRARY REFERENCE ===\n{cited_excerpt}" if cited_excerpt else "",
         ]
@@ -227,9 +227,20 @@ def handle_lab1_tutor_request(raw_body: Any) -> tuple[int, dict[str, Any]]:
     except TutorUnavailableError as exc:
         return 503, {"error": str(exc)}
 
+    raw_cites = parsed.get("citations") if isinstance(parsed.get("citations"), list) else []
+    cited_code = str(cited.get("code") or "") if isinstance(cited, Mapping) else ""
+    cited_title = str(cited.get("title") or "") if isinstance(cited, Mapping) else ""
+    citations: list[str] = []
+    for c in raw_cites[:4]:
+        if not isinstance(c, str):
+            continue
+        if cited_code and (cited_code in c or (cited_title and cited_title in c)):
+            citations.append(c)
+        else:
+            citations.append(f"{c} [non vérifiée — hors sources jointes]")
     return 200, {
         "explanation": str(parsed.get("explanation") or ""),
         "equations": list(parsed.get("equations") or [])[:4] if isinstance(parsed.get("equations"), list) else [],
         "hints": list(parsed.get("hints") or [])[:3] if isinstance(parsed.get("hints"), list) else [],
-        "citations": list(parsed.get("citations") or [])[:4] if isinstance(parsed.get("citations"), list) else [],
+        "citations": citations,
     }

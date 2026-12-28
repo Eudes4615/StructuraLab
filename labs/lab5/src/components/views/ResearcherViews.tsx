@@ -644,7 +644,7 @@ export const ExperimentalView: React.FC<ExperimentalProps> = ({
                       backgroundColor: isDark ? '#171F33' : '#FFFFFF',
                       border: `1px solid ${gridColor}`,
                       fontSize: 12,
-                      fontFamily: 'Space Mono, monospace',
+                      fontFamily: 'JetBrains Mono, monospace',
                     }}
                   />
                   <Legend wrapperStyle={{ fontSize: 11 }} />
@@ -671,7 +671,7 @@ export const ExperimentalView: React.FC<ExperimentalProps> = ({
                       backgroundColor: isDark ? '#171F33' : '#FFFFFF',
                       border: `1px solid ${gridColor}`,
                       fontSize: 12,
-                      fontFamily: 'Space Mono, monospace',
+                      fontFamily: 'JetBrains Mono, monospace',
                     }}
                   />
                   <Scatter name="Échantillons LHS" data={lhsPoints} fill={primaryColor} fillOpacity={0.85} />
@@ -856,7 +856,7 @@ export const ComparativeAnalysisView: React.FC<ComparativeProps> = ({ isDark }) 
                   backgroundColor: isDark ? '#171F33' : '#FFFFFF',
                   border: `1px solid ${gridColor}`,
                   fontSize: 12,
-                  fontFamily: 'Space Mono, monospace',
+                  fontFamily: 'JetBrains Mono, monospace',
                 }}
               />
               <Legend wrapperStyle={{ fontSize: 12 }} />
@@ -908,7 +908,7 @@ export const ComparativeAnalysisView: React.FC<ComparativeProps> = ({ isDark }) 
                   backgroundColor: isDark ? '#171F33' : '#FFFFFF',
                   border: `1px solid ${gridColor}`,
                   fontSize: 12,
-                  fontFamily: 'Space Mono, monospace',
+                  fontFamily: 'JetBrains Mono, monospace',
                 }}
               />
               <Area
@@ -955,7 +955,7 @@ export const ScientificDataView: React.FC<ScientificDataProps> = ({ datasets, on
     setVerifyingId(ds.id);
     setTimeout(() => {
       setVerifyingId(null);
-      onNotify(`Somme CRC32 validée : ${ds.crc32} (${ds.filename})`);
+      onNotify(`CRC32 non vérifié : aucune somme n'a été calculée sur ${ds.filename} (valeur catalogue : ${ds.crc32}).`);
     }, 450);
   };
 
@@ -1057,7 +1057,7 @@ export const ScientificDataView: React.FC<ScientificDataProps> = ({ datasets, on
                     className="inline-flex items-center gap-1 px-2.5 py-1 rounded border border-light-outline-variant dark:border-dark-outline-variant hover:border-light-primary dark:hover:border-dark-primary text-[11px] font-label cursor-pointer"
                   >
                     <ShieldCheck className="w-3 h-3" />
-                    <span>{verifyingId === ds.id ? 'Contrôle…' : 'Vérifier CRC32'}</span>
+                    <span>{verifyingId === ds.id ? 'Contrôle…' : 'Contrôler CRC32 (non calculé)'}</span>
                   </button>
                 </td>
               </tr>
@@ -1150,7 +1150,7 @@ export const ReportGeneratorView: React.FC<ReportGeneratorProps> = ({ onNotify, 
       setCompiling(false);
       const now = new Date().toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' });
       setCompiledAt(now);
-      onNotify(`Manuscrit PDF compilé avec succès (${now}) — 0 erreur LaTeX`);
+      onNotify(`Aucun compilateur LaTeX lancé dans le navigateur (${now}) — seul le fichier .tex est généré/téléchargeable.`);
     }, 700);
   };
 
