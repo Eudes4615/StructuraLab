@@ -1,0 +1,6 @@
+{
+  "name": "StructuraLab",
+  "description": "Plateforme scientifique intégrée de simulation numérique, recherche reproductible, pédagogie paramétrée et gouvernance IA.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

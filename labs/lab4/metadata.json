@@ -1,0 +1,6 @@
+{
+  "name": "StructuraLab — Espace Transversal",
+  "description": "Suite scientifique transversale de validation numérique (V&V NAFEMS), historique reproductible des expériences, gestion des imports/exports (STEP, Gmsh, VTK, HDF5), notifications, documentation technique et préférences SI.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

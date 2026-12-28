@@ -1,0 +1,6 @@
+{
+  "name": "StructuraLab",
+  "description": "Plateforme scientifique d'apprentissage adaptatif, espace enseignant et laboratoires interactifs (Mathématiques, Physique, Robotique, Calcul Scientifique, Mécanique Générale).",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

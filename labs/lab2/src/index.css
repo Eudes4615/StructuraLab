@@ -1,0 +1,159 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  /* Light Theme Palette */
+  --color-light-primary: #006194;
+  --color-light-on-primary: #ffffff;
+  --color-light-primary-container: #007bb9;
+  --color-light-on-primary-container: #fdfcff;
+  --color-light-secondary: #6b38d4;
+  --color-light-on-secondary: #ffffff;
+  --color-light-secondary-container: #8455ef;
+  --color-light-on-secondary-container: #fffbff;
+  --color-light-tertiary: #994100;
+  --color-light-on-tertiary: #ffffff;
+  --color-light-tertiary-container: #c05400;
+  --color-light-on-tertiary-container: #fffbff;
+  --color-light-success: #0d7a48;
+  --color-light-on-success: #ffffff;
+  --color-light-success-container: #d1fae5;
+  --color-light-on-success-container: #064e3b;
+  --color-light-error: #ba1a1a;
+  --color-light-on-error: #ffffff;
+  --color-light-error-container: #ffdad6;
+  --color-light-on-error-container: #93000a;
+  --color-light-background: #faf8ff;
+  --color-light-on-background: #131b2e;
+  --color-light-surface: #faf8ff;
+  --color-light-surface-dim: #d2d9f4;
+  --color-light-surface-bright: #faf8ff;
+  --color-light-surface-container-lowest: #ffffff;
+  --color-light-surface-container-low: #f2f3ff;
+  --color-light-surface-container: #eaedff;
+  --color-light-surface-container-high: #e2e7ff;
+  --color-light-surface-container-highest: #dae2fd;
+  --color-light-on-surface: #131b2e;
+  --color-light-surface-variant: #dbe3ee;
+  --color-light-on-surface-variant: #3f4850;
+  --color-light-outline: #707881;
+  --color-light-outline-variant: #bfc7d2;
+  --color-light-inverse-surface: #283044;
+  --color-light-inverse-on-surface: #eef0ff;
+  --color-light-inverse-primary: #93ccff;
+
+  /* Dark Theme Palette */
+  --color-dark-primary: #93ccff;
+  --color-dark-on-primary: #003351;
+  --color-dark-primary-container: #0284c7;
+  --color-dark-on-primary-container: #f0f9ff;
+  --color-dark-secondary: #d0bcff;
+  --color-dark-on-secondary: #3c0091;
+  --color-dark-secondary-container: #571bc1;
+  --color-dark-on-secondary-container: #e9ddff;
+  --color-dark-tertiary: #ffb690;
+  --color-dark-on-tertiary: #552100;
+  --color-dark-tertiary-container: #c45600;
+  --color-dark-on-tertiary-container: #fff7ed;
+  --color-dark-success: #6ee7b7;
+  --color-dark-on-success: #003822;
+  --color-dark-success-container: #065f46;
+  --color-dark-on-success-container: #d1fae5;
+  --color-dark-error: #ffb4ab;
+  --color-dark-on-error: #690005;
+  --color-dark-error-container: #93000a;
+  --color-dark-on-error-container: #ffdad6;
+  --color-dark-background: #0b1326;
+  --color-dark-on-background: #dae2fd;
+  --color-dark-surface: #0b1326;
+  --color-dark-surface-dim: #060e20;
+  --color-dark-surface-bright: #31394d;
+  --color-dark-surface-container-lowest: #060e20;
+  --color-dark-surface-container-low: #131b2e;
+  --color-dark-surface-container: #171f33;
+  --color-dark-surface-container-high: #222a3d;
+  --color-dark-surface-container-highest: #2d3449;
+  --color-dark-on-surface: #dae2fd;
+  --color-dark-surface-variant: #3f4850;
+  --color-dark-on-surface-variant: #bfc7d2;
+  --color-dark-outline: #89929b;
+  --color-dark-outline-variant: #283044;
+  --color-dark-inverse-surface: #dae2fd;
+  --color-dark-inverse-on-surface: #283044;
+  --color-dark-inverse-primary: #006398;
+
+  /* Typography */
+  --font-display: "Space Grotesk", sans-serif;
+  --font-headline: "Space Grotesk", sans-serif;
+  --font-title: "Radio Canada Big", sans-serif;
+  --font-body: "Radio Canada Big", sans-serif;
+  --font-label: "Radio Canada Big", sans-serif;
+  --font-mono: "Space Mono", monospace;
+
+  /* Spacing aliases matching Stitch tokens */
+  --spacing-gutter-xs: 4px;
+  --spacing-gutter-sm: 8px;
+  --spacing-gutter-md: 12px;
+  --spacing-gutter-lg: 16px;
+  --spacing-gutter-xl: 24px;
+  --spacing-section: 32px;
+  --spacing-page-margin: 24px;
+}
+
+@layer base {
+  html,
+  body {
+    min-height: 100%;
+    overflow-x: hidden;
+  }
+
+  /* Custom precision range sliders matching Stitch surfaces */
+  input[type="range"].lab-slider {
+    -webkit-appearance: none;
+    appearance: none;
+    height: 4px;
+    border-radius: 2px;
+    background: #bfc7d2;
+    outline: none;
+    cursor: pointer;
+  }
+
+  .dark input[type="range"].lab-slider {
+    background: #283044;
+  }
+
+  input[type="range"].lab-slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 14px;
+    height: 14px;
+    border-radius: 3px;
+    background: #006194;
+    border: 1.5px solid #ffffff;
+    cursor: pointer;
+    transition: transform 120ms ease-out;
+  }
+
+  .dark input[type="range"].lab-slider::-webkit-slider-thumb {
+    background: #93ccff;
+    border: 1.5px solid #0b1326;
+  }
+
+  input[type="range"].lab-slider::-webkit-slider-thumb:hover {
+    transform: scale(1.15);
+  }
+
+  input[type="range"].lab-slider::-moz-range-thumb {
+    width: 14px;
+    height: 14px;
+    border-radius: 3px;
+    background: #006194;
+    border: 1.5px solid #ffffff;
+    cursor: pointer;
+  }
+
+  .dark input[type="range"].lab-slider::-moz-range-thumb {
+    background: #93ccff;
+    border: 1.5px solid #0b1326;
+  }
+}

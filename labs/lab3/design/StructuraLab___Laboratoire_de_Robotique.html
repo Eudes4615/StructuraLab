@@ -1,0 +1,341 @@
+<!DOCTYPE html><html lang="fr" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>StructuraLab — Laboratoire de Robotique</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="36b11f46c89bdbdd===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'light-primary': '#006194',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#007BB9',
+        'light-on-primary-container': '#FDFCFF',
+        'light-secondary': '#6B38D4',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#8455EF',
+        'light-on-secondary-container': '#FFFBFF',
+        'light-tertiary': '#994100',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#C05400',
+        'light-on-tertiary-container': '#FFFBFF',
+        'light-success': '#0D7A48',
+        'light-on-success': '#FFFFFF',
+        'light-success-container': '#D1FAE5',
+        'light-on-success-container': '#064E3B',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FAF8FF',
+        'light-on-background': '#131B2E',
+        'light-surface': '#FAF8FF',
+        'light-surface-dim': '#D2D9F4',
+        'light-surface-bright': '#FAF8FF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F2F3FF',
+        'light-surface-container': '#EAEDFF',
+        'light-surface-container-high': '#E2E7FF',
+        'light-surface-container-highest': '#DAE2FD',
+        'light-on-surface': '#131B2E',
+        'light-surface-variant': '#DBE3EE',
+        'light-on-surface-variant': '#3F4850',
+        'light-outline': '#707881',
+        'light-outline-variant': '#BFC7D2',
+        'light-inverse-surface': '#283044',
+        'light-inverse-on-surface': '#EEF0FF',
+        'light-inverse-primary': '#93CCFF',
+        'dark-primary': '#93CCFF',
+        'dark-on-primary': '#003351',
+        'dark-primary-container': '#0284C7',
+        'dark-on-primary-container': '#131313',
+        'dark-secondary': '#D0BCFF',
+        'dark-on-secondary': '#3C0091',
+        'dark-secondary-container': '#571BC1',
+        'dark-on-secondary-container': '#E9DDFF',
+        'dark-tertiary': '#FFB690',
+        'dark-on-tertiary': '#552100',
+        'dark-tertiary-container': '#C45600',
+        'dark-on-tertiary-container': '#060606',
+        'dark-success': '#6EE7B7',
+        'dark-on-success': '#003822',
+        'dark-success-container': '#065F46',
+        'dark-on-success-container': '#D1FAE5',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#0B1326',
+        'dark-on-background': '#DAE2FD',
+        'dark-surface': '#0B1326',
+        'dark-surface-dim': '#060E20',
+        'dark-surface-bright': '#31394D',
+        'dark-surface-container-lowest': '#060E20',
+        'dark-surface-container-low': '#131B2E',
+        'dark-surface-container': '#171F33',
+        'dark-surface-container-high': '#222A3D',
+        'dark-surface-container-highest': '#2D3449',
+        'dark-on-surface': '#DAE2FD',
+        'dark-surface-variant': '#3F4850',
+        'dark-on-surface-variant': '#BFC7D2',
+        'dark-outline': '#89929B',
+        'dark-outline-variant': '#283044',
+        'dark-inverse-surface': '#DAE2FD',
+        'dark-inverse-on-surface': '#283044',
+        'dark-inverse-primary': '#006398',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Space Grotesk"', 'sans-serif'],
+        'headline': ['"Space Grotesk"', 'sans-serif'],
+        'title': ['"Radio Canada Big"', 'sans-serif'],
+        'body': ['"Radio Canada Big"', 'sans-serif'],
+        'label': ['"Radio Canada Big"', 'sans-serif'],
+        'mono': ['"Space Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '19px', letterSpacing: '0px', fontWeight: '400' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+        'surface-exit': '140ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Radio+Canada+Big:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col lg:flex-row">
+    <aside id="app-sidebar" class="hidden lg:flex lg:w-64 lg:shrink-0 flex-col justify-between bg-light-surface-container-low dark:bg-dark-surface-container-low border-r border-light-outline-variant dark:border-dark-outline-variant min-h-screen">
+      <div class="flex flex-col gap-gutter-md p-gutter-lg">
+        <div class="flex items-center gap-gutter-sm pb-gutter-md border-b border-light-outline-variant dark:border-dark-outline-variant">
+          <div class="w-8 h-8 rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">architecture</span>
+          </div>
+          <div class="flex flex-col">
+            <span class="font-headline text-title-md leading-tight">StructuraLab</span>
+            <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">v2.4 · Unités SI</span>
+          </div>
+        </div>
+        <nav aria-label="Navigation principale" class="flex flex-col gap-gutter-xs">
+          <span class="px-gutter-sm py-gutter-xs font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant uppercase tracking-wider">Plateforme</span>
+          <a href="../main-dashboard/Main Dashboard.html" class="flex items-center gap-gutter-md px-gutter-md py-gutter-xs rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container font-label text-label-lg"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">dashboard</span><span>Tableau de bord</span></a>
+          <a href="../project-management/Project Management.html" class="flex items-center gap-gutter-md px-gutter-md py-gutter-xs rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container font-label text-label-lg"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">folder_open</span><span>Projets</span></a>
+          <a href="../scientific-library/Scientific Library.html" class="flex items-center gap-gutter-md px-gutter-md py-gutter-xs rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container font-label text-label-lg"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">menu_book</span><span>Bibliothèque</span></a>
+          <a href="../ai-tutor/AI Scientific Tutor Panel.html" class="flex items-center justify-between px-gutter-md py-gutter-xs rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container font-label text-label-lg"><span class="flex items-center gap-gutter-md"><span class="material-symbols-outlined text-[18px] text-light-secondary dark:text-dark-secondary" aria-hidden="true">auto_awesome</span><span>Tuteur IA</span></span><span class="w-2 h-2 rounded-full bg-light-secondary dark:bg-dark-secondary" aria-hidden="true"></span></a>
+        </nav>
+        <nav aria-label="Laboratoires scientifiques" class="flex flex-col gap-gutter-xs pt-gutter-md border-t border-light-outline-variant dark:border-dark-outline-variant">
+          <span class="px-gutter-sm py-gutter-xs font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant uppercase tracking-wider">Laboratoires</span>
+          <a href="Laboratoire de Mathematiques.html" class="flex items-center justify-between px-gutter-md py-gutter-xs rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container font-body text-body-sm"><span>Mathématiques</span><span class="font-mono text-mono-sm">05</span></a>
+          <a href="Laboratoire de Physique.html" class="flex items-center justify-between px-gutter-md py-gutter-xs rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container font-body text-body-sm"><span>Physique</span><span class="font-mono text-mono-sm">06</span></a>
+          <a href="Laboratoire de Robotique.html" aria-current="page" class="flex items-center justify-between px-gutter-md py-gutter-xs rounded bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-primary dark:text-dark-primary font-label text-label-lg"><span>Robotique</span><span class="font-mono text-mono-sm">07</span></a>
+          <a href="Laboratoire de Calcul Scientifique.html" class="flex items-center justify-between px-gutter-md py-gutter-xs rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container font-body text-body-sm"><span>Calcul Scientifique</span><span class="font-mono text-mono-sm">08</span></a>
+          <a href="Laboratoire de Mecanique Generale.html" class="flex items-center justify-between px-gutter-md py-gutter-xs rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container font-body text-body-sm"><span>Mécanique Générale</span><span class="font-mono text-mono-sm">09</span></a>
+        </nav>
+      </div>
+      <div class="p-gutter-lg border-t border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <div class="flex items-center gap-gutter-sm">
+            <span role="status" class="inline-block w-2.5 h-2.5 rounded-full bg-light-success dark:bg-dark-success"></span>
+            <span class="font-mono text-mono-sm">6-DDL · Pinocchio</span>
+          </div>
+          <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">1 kHz</span>
+        </div>
+      </div>
+    </aside>
+
+    <div class="flex-1 flex flex-col min-w-0">
+      <header class="h-14 shrink-0 px-gutter-xl bg-light-surface-container-low dark:bg-dark-surface-container-low border-b border-light-outline-variant dark:border-dark-outline-variant flex items-center justify-between gap-gutter-lg">
+        <div class="flex items-center gap-gutter-md min-w-0">
+          <button id="mobile-nav-toggle" type="button" aria-label="Basculer le menu" class="lg:hidden inline-flex items-center justify-center w-9 h-9 rounded bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant shrink-0">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span>
+          </button>
+          <div class="flex items-center gap-gutter-sm min-w-0">
+            <span class="font-title text-title-sm truncate">Laboratoire de Robotique</span>
+            <span class="hidden sm:inline text-light-outline-variant dark:text-dark-outline-variant">/</span>
+            <span class="hidden sm:inline font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant truncate">Cinématique Inverse &amp; Dynamique 6-DDL</span>
+          </div>
+        </div>
+        <div class="flex items-center gap-gutter-md shrink-0">
+          <span class="hidden md:inline-flex items-center px-gutter-sm py-gutter-xs rounded bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Données d&#39;exemple illustratives</span>
+          <button id="theme-toggle" type="button" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-sm shrink-0">
+            <span id="theme-icon" class="material-symbols-outlined text-[16px]" aria-hidden="true">light_mode</span>
+            <span id="theme-label">Clair</span>
+          </button>
+          <div class="w-8 h-8 rounded-full bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container flex items-center justify-center font-headline text-label-sm font-bold shrink-0">EV</div>
+        </div>
+      </header>
+
+      <div class="px-gutter-xl py-gutter-sm bg-light-surface-container dark:bg-dark-surface-container border-b border-light-outline-variant dark:border-dark-outline-variant flex items-center gap-gutter-sm overflow-x-auto">
+        <a href="Laboratoire de Mathematiques.html" class="px-gutter-md py-gutter-xs rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high font-label text-label-sm whitespace-nowrap shrink-0">05 · Mathématiques</a>
+        <a href="Laboratoire de Physique.html" class="px-gutter-md py-gutter-xs rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high font-label text-label-sm whitespace-nowrap shrink-0">06 · Physique</a>
+        <a href="Laboratoire de Robotique.html" aria-current="page" class="px-gutter-md py-gutter-xs rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-sm whitespace-nowrap shrink-0">07 · Robotique</a>
+        <a href="Laboratoire de Calcul Scientifique.html" class="px-gutter-md py-gutter-xs rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high font-label text-label-sm whitespace-nowrap shrink-0">08 · Calcul Scientifique</a>
+        <a href="Laboratoire de Mecanique Generale.html" class="px-gutter-md py-gutter-xs rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high font-label text-label-sm whitespace-nowrap shrink-0">09 · Mécanique Générale</a>
+      </div>
+
+      <main class="flex-1 grid grid-cols-1 xl:grid-cols-12 gap-gutter-lg p-gutter-xl">
+        <section class="xl:col-span-8 flex flex-col gap-gutter-lg">
+          <!-- 3D Kinematic Chain Viewport -->
+          <div class="p-gutter-lg rounded-lg bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-gutter-md">
+            <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+              <div>
+                <h1 class="font-headline text-title-md">Manipulateur 6-DDL (UR-5e) · Repères DH &amp; Trajectoire</h1>
+                <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Solveur IK DLS (Damped Least Squares) · Conditionnement κ(J) = 4.18</p>
+              </div>
+              <div class="flex items-center gap-gutter-sm">
+                <span class="px-gutter-sm py-gutter-xs rounded bg-light-success-container dark:bg-dark-success-container text-light-on-success-container dark:text-dark-on-success-container font-mono text-mono-sm">Sans singularité</span>
+                <span class="px-gutter-sm py-gutter-xs rounded bg-light-surface-container dark:bg-dark-surface-container font-mono text-mono-sm">w = 0.24</span>
+              </div>
+            </div>
+            <svg viewBox="0 0 640 280" class="w-full h-64 rounded bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant" role="img" aria-label="Chaîne cinématique 6-DDL et enveloppe de travail">
+              <!-- Workspace envelope -->
+              <circle cx="240" cy="220" r="180" fill="none" class="stroke-light-outline-variant dark:stroke-dark-outline-variant" stroke-dasharray="5,5" stroke-width="1.5"></circle>
+              <!-- Base -->
+              <rect x="210" y="220" width="60" height="24" rx="3" class="fill-light-surface-container-high dark:fill-dark-surface-container-high stroke-light-outline-variant dark:stroke-dark-outline-variant"></rect>
+              <!-- Arm segments -->
+              <line x1="240" y1="220" x2="240" y2="165" class="stroke-light-primary dark:stroke-dark-primary" stroke-width="8" stroke-linecap="round"></line>
+              <line x1="240" y1="165" x2="355" y2="95" class="stroke-light-primary dark:stroke-dark-primary" stroke-width="7" stroke-linecap="round"></line>
+              <line x1="355" y1="95" x2="470" y2="135" class="stroke-light-primary dark:stroke-dark-primary" stroke-width="5.5" stroke-linecap="round"></line>
+              <line x1="470" y1="135" x2="510" y2="155" class="stroke-light-tertiary dark:stroke-dark-tertiary" stroke-width="4" stroke-linecap="round"></line>
+              <!-- Joints -->
+              <circle cx="240" cy="165" r="7" class="fill-light-surface dark:fill-dark-surface stroke-light-primary dark:stroke-dark-primary" stroke-width="2.5"></circle>
+              <circle cx="355" cy="95" r="6" class="fill-light-surface dark:fill-dark-surface stroke-light-primary dark:stroke-dark-primary" stroke-width="2.5"></circle>
+              <circle cx="470" cy="135" r="5" class="fill-light-surface dark:fill-dark-surface stroke-light-tertiary dark:stroke-dark-tertiary" stroke-width="2.5"></circle>
+              <!-- Target TCP & Trajectory -->
+              <path d="M 380 200 C 420 140, 480 120, 510 155" fill="none" class="stroke-light-success dark:stroke-dark-success" stroke-width="2" stroke-dasharray="4,3"></path>
+              <circle cx="510" cy="155" r="5" class="fill-light-success dark:fill-dark-success"></circle>
+              <text x="518" y="152" class="fill-light-success dark:fill-dark-success font-mono" font-size="11">TCP (0.58, 0.21, 0.44 m)</text>
+              <text x="248" y="162" class="fill-light-on-surface dark:fill-dark-on-surface font-mono" font-size="10">J2</text>
+              <text x="355" y="82" class="fill-light-on-surface dark:fill-dark-on-surface font-mono" font-size="10">J3</text>
+              <text x="470" y="124" class="fill-light-on-surface dark:fill-dark-on-surface font-mono" font-size="10">J4..J6</text>
+            </svg>
+          </div>
+
+          <!-- Joint Torques & Limits Table -->
+          <div class="p-gutter-lg rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-gutter-md">
+            <h2 class="font-headline text-title-md">État articulaire &amp; Couples dynamiques (RNEA)</h2>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="border-b border-light-outline-variant dark:border-dark-outline-variant font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                    <th class="py-gutter-xs pr-gutter-md">Axe</th>
+                    <th class="py-gutter-xs pr-gutter-md">Angle q (rad)</th>
+                    <th class="py-gutter-xs pr-gutter-md">Vitesse q̇ (rad/s)</th>
+                    <th class="py-gutter-xs pr-gutter-md">Couple τ (N·m)</th>
+                    <th class="py-gutter-xs">Marge</th>
+                  </tr>
+                </thead>
+                <tbody class="font-mono text-mono-sm tabular-nums divide-y divide-light-outline-variant dark:divide-dark-outline-variant">
+                  <tr><td class="py-gutter-sm pr-gutter-md">J1 (Base)</td><td class="py-gutter-sm pr-gutter-md">+0.420</td><td class="py-gutter-sm pr-gutter-md">0.85</td><td class="py-gutter-sm pr-gutter-md">18.4</td><td class="py-gutter-sm text-light-success dark:text-dark-success">12 % τ_max</td></tr>
+                  <tr><td class="py-gutter-sm pr-gutter-md">J2 (Épaule)</td><td class="py-gutter-sm pr-gutter-md">−1.140</td><td class="py-gutter-sm pr-gutter-md">1.12</td><td class="py-gutter-sm pr-gutter-md">64.2</td><td class="py-gutter-sm text-light-tertiary dark:text-dark-tertiary">43 % τ_max</td></tr>
+                  <tr><td class="py-gutter-sm pr-gutter-md">J3 (Coude)</td><td class="py-gutter-sm pr-gutter-md">+1.620</td><td class="py-gutter-sm pr-gutter-md">−0.94</td><td class="py-gutter-sm pr-gutter-md">31.7</td><td class="py-gutter-sm text-light-success dark:text-dark-success">21 % τ_max</td></tr>
+                  <tr><td class="py-gutter-sm pr-gutter-md">J4–J6 (Poignet)</td><td class="py-gutter-sm pr-gutter-md">0.18 / −0.64 / 0.0</td><td class="py-gutter-sm pr-gutter-md">0.42</td><td class="py-gutter-sm pr-gutter-md">6.1</td><td class="py-gutter-sm text-light-success dark:text-dark-success">22 % τ_max</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <aside class="xl:col-span-4 p-gutter-lg rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-gutter-md">
+          <h2 class="font-headline text-title-md">Cible TCP &amp; Contrôleur</h2>
+          <div class="grid grid-cols-2 gap-gutter-sm">
+            <label class="flex flex-col gap-gutter-xs"><span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">X_cible (m)</span><input type="text" value="0.580" class="px-gutter-sm py-gutter-xs rounded bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant font-mono text-mono-sm tabular-nums"></label>
+            <label class="flex flex-col gap-gutter-xs"><span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Y_cible (m)</span><input type="text" value="0.210" class="px-gutter-sm py-gutter-xs rounded bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant font-mono text-mono-sm tabular-nums"></label>
+            <label class="flex flex-col gap-gutter-xs"><span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Z_cible (m)</span><input type="text" value="0.440" class="px-gutter-sm py-gutter-xs rounded bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant font-mono text-mono-sm tabular-nums"></label>
+            <label class="flex flex-col gap-gutter-xs"><span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Charge utile (kg)</span><input type="text" value="3.50" class="px-gutter-sm py-gutter-xs rounded bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant font-mono text-mono-sm tabular-nums"></label>
+          </div>
+          <div class="p-gutter-md rounded bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-gutter-xs font-mono text-mono-sm">
+            <span class="text-light-on-surface-variant dark:text-dark-on-surface-variant">Loi de commande</span>
+            <span>Impédance cartésienne (K_p=450 N/m)</span>
+            <span class="text-light-success dark:text-dark-success">Auto-collision : aucune détectée</span>
+          </div>
+          <button type="button" class="mt-auto inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-lg shrink-0">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">play_arrow</span>
+            <span>Exécuter trajectoire</span>
+          </button>
+        </aside>
+      </main>
+    </div>
+  </div>
+  <script>
+    (function () {
+      var htmlEl = document.documentElement;
+      var themeBtn = document.getElementById('theme-toggle');
+      var themeIcon = document.getElementById('theme-icon');
+      var themeLabel = document.getElementById('theme-label');
+      if (themeBtn) {
+        themeBtn.addEventListener('click', function () {
+          var isDark = htmlEl.classList.toggle('dark');
+          if (themeIcon) themeIcon.textContent = isDark ? 'light_mode' : 'dark_mode';
+          if (themeLabel) themeLabel.textContent = isDark ? 'Clair' : 'Sombre';
+        });
+      }
+      var mobileToggle = document.getElementById('mobile-nav-toggle');
+      var sidebar = document.getElementById('app-sidebar');
+      if (mobileToggle && sidebar) {
+        mobileToggle.addEventListener('click', function () {
+          sidebar.classList.toggle('hidden');
+          sidebar.classList.toggle('fixed');
+          sidebar.classList.toggle('inset-y-0');
+          sidebar.classList.toggle('left-0');
+          sidebar.classList.toggle('z-50');
+          sidebar.classList.toggle('w-64');
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

@@ -1,0 +1,6 @@
+{
+  "name": "StructuraLab",
+  "description": "Scientific & structural mechanics laboratory workbench with a deterministic 2D finite element frame solver, N/V/M and stress visualization, scenario comparison, scientific library, and AI scientific tutor.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
