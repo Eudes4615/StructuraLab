@@ -1,0 +1,179 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  /* Light Theme Colors */
+  --color-light-primary: #006194;
+  --color-light-on-primary: #FFFFFF;
+  --color-light-primary-container: #007BB9;
+  --color-light-on-primary-container: #FDFCFF;
+  --color-light-secondary: #6B38D4;
+  --color-light-on-secondary: #FFFFFF;
+  --color-light-secondary-container: #8455EF;
+  --color-light-on-secondary-container: #FFFBFF;
+  --color-light-tertiary: #994100;
+  --color-light-on-tertiary: #FFFFFF;
+  --color-light-tertiary-container: #C05400;
+  --color-light-on-tertiary-container: #FFFBFF;
+  --color-light-success: #0D7A48;
+  --color-light-on-success: #FFFFFF;
+  --color-light-success-container: #D1FAE5;
+  --color-light-on-success-container: #064E3B;
+  --color-light-error: #BA1A1A;
+  --color-light-on-error: #FFFFFF;
+  --color-light-error-container: #FFDAD6;
+  --color-light-on-error-container: #93000A;
+  --color-light-background: #FAF8FF;
+  --color-light-on-background: #131B2E;
+  --color-light-surface: #FAF8FF;
+  --color-light-surface-dim: #D2D9F4;
+  --color-light-surface-bright: #FAF8FF;
+  --color-light-surface-container-lowest: #FFFFFF;
+  --color-light-surface-container-low: #F2F3FF;
+  --color-light-surface-container: #EAEDFF;
+  --color-light-surface-container-high: #E2E7FF;
+  --color-light-surface-container-highest: #DAE2FD;
+  --color-light-on-surface: #131B2E;
+  --color-light-surface-variant: #DBE3EE;
+  --color-light-on-surface-variant: #3F4850;
+  --color-light-outline: #707881;
+  --color-light-outline-variant: #BFC7D2;
+  --color-light-inverse-surface: #283044;
+  --color-light-inverse-on-surface: #EEF0FF;
+  --color-light-inverse-primary: #93CCFF;
+
+  /* Dark Theme Colors */
+  --color-dark-primary: #93CCFF;
+  --color-dark-on-primary: #003351;
+  --color-dark-primary-container: #0284C7;
+  --color-dark-on-primary-container: #FFFFFF;
+  --color-dark-secondary: #D0BCFF;
+  --color-dark-on-secondary: #3C0091;
+  --color-dark-secondary-container: #571BC1;
+  --color-dark-on-secondary-container: #E9DDFF;
+  --color-dark-tertiary: #FFB690;
+  --color-dark-on-tertiary: #552100;
+  --color-dark-tertiary-container: #C45600;
+  --color-dark-on-tertiary-container: #FFF5EE;
+  --color-dark-success: #6EE7B7;
+  --color-dark-on-success: #003822;
+  --color-dark-success-container: #065F46;
+  --color-dark-on-success-container: #D1FAE5;
+  --color-dark-error: #FFB4AB;
+  --color-dark-on-error: #690005;
+  --color-dark-error-container: #93000A;
+  --color-dark-on-error-container: #FFDAD6;
+  --color-dark-background: #0B1326;
+  --color-dark-on-background: #DAE2FD;
+  --color-dark-surface: #0B1326;
+  --color-dark-surface-dim: #060E20;
+  --color-dark-surface-bright: #31394D;
+  --color-dark-surface-container-lowest: #060E20;
+  --color-dark-surface-container-low: #131B2E;
+  --color-dark-surface-container: #171F33;
+  --color-dark-surface-container-high: #222A3D;
+  --color-dark-surface-container-highest: #2D3449;
+  --color-dark-on-surface: #DAE2FD;
+  --color-dark-surface-variant: #3F4850;
+  --color-dark-on-surface-variant: #BFC7D2;
+  --color-dark-outline: #89929B;
+  --color-dark-outline-variant: #283044;
+  --color-dark-inverse-surface: #DAE2FD;
+  --color-dark-inverse-on-surface: #283044;
+  --color-dark-inverse-primary: #006398;
+
+  /* Typography */
+  --font-display: "Space Grotesk", sans-serif;
+  --font-headline: "Space Grotesk", sans-serif;
+  --font-title: "Radio Canada Big", sans-serif;
+  --font-body: "Radio Canada Big", sans-serif;
+  --font-label: "Radio Canada Big", sans-serif;
+  --font-mono: "Space Mono", monospace;
+
+  /* Spacing Gutters */
+  --spacing-gutter-xs: 4px;
+  --spacing-gutter-sm: 8px;
+  --spacing-gutter-md: 12px;
+  --spacing-gutter-lg: 16px;
+  --spacing-gutter-xl: 24px;
+  --spacing-section: 32px;
+  --spacing-page-margin: 24px;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-body);
+    scroll-behavior: smooth;
+  }
+
+  button,
+  a,
+  select,
+  input {
+    outline-color: var(--color-light-primary);
+  }
+
+  .dark button,
+  .dark a,
+  .dark select,
+  .dark input {
+    outline-color: var(--color-dark-primary);
+  }
+}
+
+/* Custom precision slider styling */
+input[type="range"].structuralab-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 6px;
+  border-radius: 9999px;
+  background: var(--color-light-surface-container-highest);
+  cursor: pointer;
+}
+
+.dark input[type="range"].structuralab-slider {
+  background: var(--color-dark-surface-container-highest);
+}
+
+input[type="range"].structuralab-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 9999px;
+  background: var(--color-light-primary);
+  border: 2px solid var(--color-light-surface-container-lowest);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+  transition: transform 150ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.dark input[type="range"].structuralab-slider::-webkit-slider-thumb {
+  background: var(--color-dark-primary);
+  border-color: var(--color-dark-surface-container-lowest);
+}
+
+input[type="range"].structuralab-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.12);
+}
+
+input[type="range"].structuralab-slider::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border-radius: 9999px;
+  background: var(--color-light-primary);
+  border: 2px solid var(--color-light-surface-container-lowest);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+}
+
+.dark input[type="range"].structuralab-slider::-moz-range-thumb {
+  background: var(--color-dark-primary);
+  border-color: var(--color-dark-surface-container-lowest);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

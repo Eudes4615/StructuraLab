@@ -1,0 +1,380 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>StructuraLab — Hydraulics: Water Surface &amp; Velocity Field</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="36b11f46c89bdbdd===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'light-primary': '#006194',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#007BB9',
+        'light-on-primary-container': '#FDFCFF',
+        'light-secondary': '#6B38D4',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#8455EF',
+        'light-on-secondary-container': '#FFFBFF',
+        'light-tertiary': '#994100',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#C05400',
+        'light-on-tertiary-container': '#FFFBFF',
+        'light-success': '#0D7A48',
+        'light-on-success': '#FFFFFF',
+        'light-success-container': '#D1FAE5',
+        'light-on-success-container': '#064E3B',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FAF8FF',
+        'light-on-background': '#131B2E',
+        'light-surface': '#FAF8FF',
+        'light-surface-dim': '#D2D9F4',
+        'light-surface-bright': '#FAF8FF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F2F3FF',
+        'light-surface-container': '#EAEDFF',
+        'light-surface-container-high': '#E2E7FF',
+        'light-surface-container-highest': '#DAE2FD',
+        'light-on-surface': '#131B2E',
+        'light-surface-variant': '#DBE3EE',
+        'light-on-surface-variant': '#3F4850',
+        'light-outline': '#707881',
+        'light-outline-variant': '#BFC7D2',
+        'light-inverse-surface': '#283044',
+        'light-inverse-on-surface': '#EEF0FF',
+        'light-inverse-primary': '#93CCFF',
+        'dark-primary': '#93CCFF',
+        'dark-on-primary': '#003351',
+        'dark-primary-container': '#0284C7',
+        'dark-on-primary-container': '#131313',
+        'dark-secondary': '#D0BCFF',
+        'dark-on-secondary': '#3C0091',
+        'dark-secondary-container': '#571BC1',
+        'dark-on-secondary-container': '#E9DDFF',
+        'dark-tertiary': '#FFB690',
+        'dark-on-tertiary': '#552100',
+        'dark-tertiary-container': '#C45600',
+        'dark-on-tertiary-container': '#060606',
+        'dark-success': '#6EE7B7',
+        'dark-on-success': '#003822',
+        'dark-success-container': '#065F46',
+        'dark-on-success-container': '#D1FAE5',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#0B1326',
+        'dark-on-background': '#DAE2FD',
+        'dark-surface': '#0B1326',
+        'dark-surface-dim': '#060E20',
+        'dark-surface-bright': '#31394D',
+        'dark-surface-container-lowest': '#060E20',
+        'dark-surface-container-low': '#131B2E',
+        'dark-surface-container': '#171F33',
+        'dark-surface-container-high': '#222A3D',
+        'dark-surface-container-highest': '#2D3449',
+        'dark-on-surface': '#DAE2FD',
+        'dark-surface-variant': '#3F4850',
+        'dark-on-surface-variant': '#BFC7D2',
+        'dark-outline': '#89929B',
+        'dark-outline-variant': '#283044',
+        'dark-inverse-surface': '#DAE2FD',
+        'dark-inverse-on-surface': '#283044',
+        'dark-inverse-primary': '#006398',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Space Grotesk"', 'sans-serif'],
+        'headline': ['"Space Grotesk"', 'sans-serif'],
+        'title': ['"Radio Canada Big"', 'sans-serif'],
+        'body': ['"Radio Canada Big"', 'sans-serif'],
+        'label': ['"Radio Canada Big"', 'sans-serif'],
+        'mono': ['"Space Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '19px', letterSpacing: '0px', fontWeight: '400' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+        'surface-exit': '140ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Radio+Canada+Big:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body antialiased">
+
+  <div class="min-h-screen flex flex-col lg:flex-row">
+    <aside id="app-sidebar" class="hidden lg:flex lg:w-64 lg:shrink-0 flex-col justify-between bg-light-surface-container-low dark:bg-dark-surface-container-low border-r border-light-outline-variant dark:border-dark-outline-variant min-h-screen">
+      <div class="flex flex-col gap-gutter-lg p-gutter-lg">
+        <div class="flex items-center justify-between gap-gutter-sm pb-gutter-md border-b border-light-outline-variant dark:border-dark-outline-variant">
+          <div class="flex items-center gap-gutter-sm">
+            <div class="w-8 h-8 rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">architecture</span>
+            </div>
+            <div class="flex flex-col">
+              <span class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface leading-tight">StructuraLab</span>
+              <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">v2.4 · SI Units</span>
+            </div>
+          </div>
+        </div>
+
+        <nav aria-label="Primary workspace navigation" class="flex flex-col gap-gutter-xs">
+          <span class="px-gutter-sm py-gutter-xs font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant uppercase tracking-wider">Platform</span>
+          <a href="../main-dashboard/Main Dashboard.html" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container font-label text-label-lg">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">dashboard</span>
+            <span>Dashboard</span>
+          </a>
+          <a href="../project-management/Project Management.html" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container font-label text-label-lg">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">folder_open</span>
+            <span>Projects</span>
+          </a>
+          <a href="../scientific-library/Scientific Library.html" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container font-label text-label-lg">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">menu_book</span>
+            <span>Scientific Library</span>
+          </a>
+          <a href="../ai-tutor/AI Scientific Tutor Panel.html" class="flex items-center justify-between gap-gutter-sm px-gutter-md py-gutter-sm rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container font-label text-label-lg">
+            <span class="flex items-center gap-gutter-md">
+              <span class="material-symbols-outlined text-[18px] text-light-secondary dark:text-dark-secondary" aria-hidden="true">auto_awesome</span>
+              <span>AI Tutor</span>
+            </span>
+            <span class="w-2 h-2 rounded-full bg-light-secondary dark:bg-dark-secondary" aria-hidden="true"></span>
+          </a>
+        </nav>
+
+        <nav aria-label="Scientific laboratories" class="flex flex-col gap-gutter-xs pt-gutter-md border-t border-light-outline-variant dark:border-dark-outline-variant">
+          <span class="px-gutter-sm py-gutter-xs font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant uppercase tracking-wider">Laboratories</span>
+          <a href="../structural-mechanics-lab/Structural Mechanics Laboratory Viewport.html" class="flex items-center justify-between px-gutter-md py-gutter-xs rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container font-body text-body-sm">
+            <span>Structural Mechanics</span>
+            <span class="font-mono text-mono-sm">01</span>
+          </a>
+          <a href="../geotechnical-lab/Stratigraphy and Geometry Construction.html" class="flex items-center justify-between px-gutter-md py-gutter-xs rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container font-body text-body-sm">
+            <span>Geotechnical Eng.</span>
+            <span class="font-mono text-mono-sm">02</span>
+          </a>
+          <a href="Channel and Network Construction.html" aria-current="page" class="flex items-center justify-between px-gutter-md py-gutter-xs rounded bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-primary dark:text-dark-primary font-label text-label-lg">
+            <span>Hydraulics</span>
+            <span class="font-mono text-mono-sm">03</span>
+          </a>
+          <a href="../materials-science-lab/Specimen and Microstructure Construction.html" class="flex items-center justify-between px-gutter-md py-gutter-xs rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container font-body text-body-sm">
+            <span>Materials Science</span>
+            <span class="font-mono text-mono-sm">04</span>
+          </a>
+          <a href="#lab-math" class="flex items-center justify-between px-gutter-md py-gutter-xs rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container font-body text-body-sm">
+            <span>Math &amp; Physics</span>
+            <span class="font-mono text-mono-sm">05</span>
+          </a>
+          <a href="#lab-robotics" class="flex items-center justify-between px-gutter-md py-gutter-xs rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container font-body text-body-sm">
+            <span>Robotics &amp; Systems</span>
+            <span class="font-mono text-mono-sm">06</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="p-gutter-lg border-t border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <div class="flex items-center gap-gutter-sm">
+            <span data-component-id="badge-dot" data-component-type="badge" data-component-variant="dot" role="status" aria-label="Results ready" class="inline-block w-2.5 h-2.5 rounded-full bg-light-success dark:bg-dark-success"></span>
+            <span class="font-mono text-mono-sm">t = 45.0 min</span>
+          </div>
+          <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Peak Flow</span>
+        </div>
+      </div>
+    </aside>
+
+    <div class="flex-1 flex flex-col min-w-0">
+      <header class="h-14 shrink-0 px-gutter-xl bg-light-surface-container-low dark:bg-dark-surface-container-low border-b border-light-outline-variant dark:border-dark-outline-variant flex items-center justify-between gap-gutter-lg">
+        <div class="flex items-center gap-gutter-md min-w-0">
+          <button id="mobile-nav-toggle" type="button" aria-label="Toggle navigation menu" class="lg:hidden inline-flex items-center justify-center w-9 h-9 rounded bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span>
+          </button>
+          <div class="flex items-center gap-gutter-sm min-w-0">
+            <span class="font-title text-title-sm truncate">Hydraulics &amp; Fluid Mechanics Lab</span>
+            <span class="hidden sm:inline text-light-outline-variant dark:text-dark-outline-variant">/</span>
+            <span class="hidden sm:inline font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant truncate">Water Surface &amp; Velocity Field</span>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-gutter-md">
+          <button id="theme-toggle" type="button" aria-label="Toggle dark and light theme" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-sm">
+            <span id="theme-icon" class="material-symbols-outlined text-[16px]" aria-hidden="true">light_mode</span>
+            <span id="theme-label">Light</span>
+          </button>
+          <div class="hidden sm:flex items-center gap-gutter-sm pl-gutter-sm border-l border-light-outline-variant dark:border-dark-outline-variant">
+            <div class="w-8 h-8 rounded-full bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container flex items-center justify-center font-headline text-label-sm font-bold">EV</div>
+            <span class="font-label text-label-sm">Dr. Elena Vance</span>
+          </div>
+        </div>
+      </header>
+
+      <nav aria-label="Hydraulics workflow stages" class="px-gutter-xl py-gutter-sm bg-light-surface-container dark:bg-dark-surface-container border-b border-light-outline-variant dark:border-dark-outline-variant flex flex-wrap items-center justify-between gap-gutter-sm">
+        <div class="flex flex-wrap items-center gap-gutter-xs">
+          <a href="Channel and Network Construction.html" class="px-gutter-md py-gutter-xs rounded bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-sm">1. Channel &amp; Network</a>
+          <a href="Fluid Properties and Boundary Inflow.html" class="px-gutter-md py-gutter-xs rounded bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-sm">2. Fluid &amp; Boundary</a>
+          <a href="Hydraulic Solver and Mass Balance.html" class="px-gutter-md py-gutter-xs rounded bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-sm">3. Solver &amp; Mass Balance</a>
+          <a href="Water Surface and Velocity Visualization.html" aria-current="page" class="px-gutter-md py-gutter-xs rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-sm">4. Water Surface &amp; Velocity</a>
+          <a href="Hydraulic Scenario Comparison.html" class="px-gutter-md py-gutter-xs rounded bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-sm">5. Compare</a>
+        </div>
+        <span data-component-id="badge-warning" data-component-type="badge" data-component-variant="warning" role="status" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-0.5 rounded-full bg-light-tertiary-container dark:bg-dark-tertiary-container text-light-on-tertiary-container dark:text-dark-on-tertiary-container font-label text-label-sm shrink-0">
+          <span class="material-symbols-outlined text-[14px]" aria-hidden="true">info</span>
+          <span>Illustrative Sample Data</span>
+        </span>
+      </nav>
+
+      <main class="flex-1 p-gutter-xl grid grid-cols-1 xl:grid-cols-12 gap-gutter-xl">
+        <section class="xl:col-span-8 flex flex-col gap-gutter-lg">
+          <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+            <div>
+              <h1 class="font-headline text-headline-md">Water Surface Profile (HGL), Energy Grade Line (EGL) &amp; Velocity (Sample)</h1>
+              <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Peak discharge Q = 24.5 m³/s · Velocity field &amp; hydraulic jump dissipation at Sta. 0+128 m</p>
+            </div>
+          </div>
+
+          <div class="rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest p-gutter-md flex flex-col gap-gutter-md">
+            <svg viewBox="0 0 740 340" class="w-full h-auto" role="img" aria-label="Energy Grade Line, Water Surface Profile, and Hydraulic Jump Velocity Field">
+              <defs>
+                <linearGradient id="velField" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.25"></stop>
+                  <stop offset="48%" stop-color="#FFB690" stop-opacity="0.45"></stop>
+                  <stop offset="65%" stop-color="#FFB4AB" stop-opacity="0.50"></stop>
+                  <stop offset="100%" stop-color="#38BDF8" stop-opacity="0.25"></stop>
+                </linearGradient>
+              </defs>
+              <!-- Water Volume -->
+              <polygon points="40,105 260,110 340,125 385,205 425,205 455,155 700,165 700,265 540,260 540,245 380,235 340,155 260,155 260,220 40,210" fill="url(#velField)"></polygon>
+              <!-- Channel Bed -->
+              <polyline points="40,210 260,220 260,155 340,155 380,235 540,245 540,260 700,265" fill="none" stroke="#DAE2FD" stroke-width="2.5"></polyline>
+              <!-- Water Surface (HGL) -->
+              <path d="M 40,105 L 260,110 C 300,112 325,118 340,125 L 385,205 L 425,205 Q 440,165 455,155 L 700,165" fill="none" stroke="#38BDF8" stroke-width="2.5"></path>
+              <!-- Energy Grade Line (EGL) -->
+              <path d="M 40,85 L 340,90 L 425,115 L 455,142 L 700,150" fill="none" stroke="#FFB690" stroke-width="1.8" stroke-dasharray="6 4"></path>
+
+              <text x="55" y="78" fill="#FFB690" font-family="Space Mono, monospace" font-size="11">EGL (Total Head)</text>
+              <text x="55" y="124" fill="#38BDF8" font-family="Space Mono, monospace" font-size="11">HGL / Water Surface (y)</text>
+              <text x="395" y="190" fill="#FFB4AB" font-family="Space Mono, monospace" font-size="11">Hydraulic Jump (Fr 2.18 → 0.58)</text>
+            </svg>
+
+            <div class="flex flex-wrap items-center justify-between gap-gutter-md pt-gutter-sm border-t border-light-outline-variant dark:border-dark-outline-variant">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Velocity |v| (m/s):</span>
+                <div class="w-40 h-3 rounded bg-gradient-to-r from-dark-primary via-dark-tertiary to-dark-error"></div>
+                <span class="font-mono text-mono-sm tabular-nums">1.4 → 7.8 m/s</span>
+              </div>
+              <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Peak Bed Shear τ<sub>0</sub> = 68.2 Pa</span>
+            </div>
+          </div>
+        </section>
+
+        <aside class="xl:col-span-4 flex flex-col gap-gutter-lg">
+          <div class="p-gutter-lg rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-low flex flex-col gap-gutter-sm">
+            <h2 class="font-headline text-title-md">Station Metrics (Sample)</h2>
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="border-b border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-sm">
+                  <th class="py-gutter-xs">Station</th>
+                  <th class="py-gutter-xs">y (m)</th>
+                  <th class="py-gutter-xs">v (m/s)</th>
+                  <th class="py-gutter-xs">Fr</th>
+                </tr>
+              </thead>
+              <tbody class="font-mono text-mono-sm divide-y divide-light-outline-variant dark:divide-dark-outline-variant tabular-nums">
+                <tr><td class="py-gutter-xs">0+040m</td><td>1.92</td><td>1.64</td><td>0.42</td></tr>
+                <tr><td class="py-gutter-xs">0+095m</td><td>1.19</td><td>3.43</td><td>1.00</td></tr>
+                <tr><td class="py-gutter-xs text-light-error dark:text-dark-error">0+125m</td><td>0.52</td><td>7.85</td><td>2.18</td></tr>
+                <tr><td class="py-gutter-xs text-light-success dark:text-dark-success">0+180m</td><td>1.56</td><td>2.24</td><td>0.58</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <a href="Hydraulic Scenario Comparison.html" class="mt-auto inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-lg">
+            <span>Next: Compare Scenarios</span>
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+          </a>
+        </aside>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var htmlEl = document.documentElement;
+      var themeBtn = document.getElementById('theme-toggle');
+      var themeIcon = document.getElementById('theme-icon');
+      var themeLabel = document.getElementById('theme-label');
+      if (themeBtn) {
+        themeBtn.addEventListener('click', function () {
+          var isDark = htmlEl.classList.toggle('dark');
+          if (themeIcon) themeIcon.textContent = isDark ? 'light_mode' : 'dark_mode';
+          if (themeLabel) themeLabel.textContent = isDark ? 'Light' : 'Dark';
+        });
+      }
+      var mobileToggle = document.getElementById('mobile-nav-toggle');
+      var sidebar = document.getElementById('app-sidebar');
+      if (mobileToggle && sidebar) {
+        mobileToggle.addEventListener('click', function () {
+          sidebar.classList.toggle('hidden');
+          sidebar.classList.toggle('fixed');
+          sidebar.classList.toggle('inset-y-0');
+          sidebar.classList.toggle('left-0');
+          sidebar.classList.toggle('z-50');
+          sidebar.classList.toggle('w-64');
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

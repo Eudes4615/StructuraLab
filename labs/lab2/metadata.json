@@ -1,0 +1,6 @@
+{
+  "name": "StructuraLab",
+  "description": "Interactive engineering simulation workbench for Geotechnical Engineering, Hydraulics, and Materials Science with live solvers, cross-section visualizations, and scenario comparison.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
