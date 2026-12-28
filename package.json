@@ -2,15 +2,17 @@
   "name": "structuralab",
   "private": true,
   "version": "0.1.0",
+  "type": "module",
   "workspaces": [
     "frontend"
   ],
   "scripts": {
-    "dev": "npm run dev --workspace=structuralab-frontend",
+    "dev": "tsx server.ts",
+    "start": "node server.ts",
     "build": "npm run build --workspace=structuralab-frontend",
-    "typecheck": "npm run typecheck --workspace=structuralab-frontend",
-    "lint": "npm run typecheck --workspace=structuralab-frontend",
-    "test": "npm run test --workspace=structuralab-frontend",
+    "typecheck": "./frontend/node_modules/.bin/tsc --noEmit -p tsconfig.server.json && npm run typecheck --workspace=structuralab-frontend",
+    "lint": "npm run typecheck",
+    "test": "node --test server/beamContract.test.ts && npm run test --workspace=structuralab-frontend",
     "preview": "npm run preview --workspace=structuralab-frontend"
   },
   "devDependencies": {
@@ -18,8 +20,13 @@
     "tailwindcss": "^4.3.5"
   },
   "dependencies": {
+    "@google/genai": "^3.12.0",
+    "@types/express": "^5.0.6",
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
     "lucide-react": "^1.96.0",
     "react-router-dom": "^7.18.8",
-    "recharts": "^3.11.3"
+    "recharts": "^3.11.3",
+    "tsx": "^4.23.16"
   }
 }

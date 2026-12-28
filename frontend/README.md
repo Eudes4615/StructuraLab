@@ -1,22 +1,24 @@
 # Frontend StructuraLab
 
-Scaffold React, TypeScript, Vite et Vitest destiné au laboratoire interactif P2-A1. Il fournit le point d’entrée, le shell provisoire et une configuration de test; l’éditeur, les appels de simulation et les visualisations ne sont pas encore intégrés.
+Application unifiée React 19, TypeScript, Vite et Tailwind CSS v4 intégrant les cinq Labs (`src/labs/lab1` à `src/labs/lab5`) et le laboratoire poutre MVP v1.0 (`/mvp`) sous un routeur central (`react-router-dom`).
 
-Depuis ce dossier, installer les dépendances puis lancer l’application :
+## Structure principale
+
+- `src/App.tsx`, `src/layouts/GlobalLayout.tsx`, `src/navigation/labsRegistry.ts` : navigation globale et routage (`/`, `/lab1/*`..`/lab5/*`, `/mvp`).
+- `src/labs/lab1` .. `src/labs/lab5` : modules intégrés des cinq domaines sans iframe.
+- `src/features/laboratories/` : laboratoire poutre v1.0 (`BeamLaboratory.tsx`) relié à `POST /simulate`.
+- `src/features/visualizations/` : diagrammes SVG `V(x)`, `M(x)` et déformée amplifiée (`BeamVisualizations.tsx`).
+- `src/features/exercises/` : exercice optionnel P4-A2 (`OptionalExercise.tsx`).
+- `src/services/api.ts` : client API typé v1.0 (`SimulationApiClient`) avec validation stricte des enveloppes succès/erreur.
+
+## Commandes (depuis la racine du dépôt ou `frontend/`)
 
 ```bash
-pnpm install
-pnpm dev
+npm install
+npm run dev --workspace=structuralab-frontend   # Vite seul sur le port 3000
+npm run typecheck --workspace=structuralab-frontend
+npm run test --workspace=structuralab-frontend
+npm run build --workspace=structuralab-frontend
 ```
 
-Validation locale :
-
-```bash
-pnpm typecheck
-pnpm test
-pnpm build
-```
-
-Vitest découvre uniquement les fichiers `src/**/*.spec.ts` et `src/**/*.spec.tsx`. Ce filtre évite de lancer les anciens tests auto-exécutés sous `*.test.ts` présents dans la proposition de composants séparée; ceux-ci devront être migrés ou raccordés explicitement lors de l’intégration.
-
-Les composants métier de P2-A1 vont dans `src/features/laboratories/`. Ils devront consommer les types et services partagés validés, afficher les unités explicites et ne jamais présenter de valeurs de démonstration comme des résultats calculés.
+Pour lancer l’application complète avec le backend API sur le même port `3000`, utilisez `npm run dev` à la racine (`tsx server.ts`).

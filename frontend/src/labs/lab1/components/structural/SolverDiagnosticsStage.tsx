@@ -155,7 +155,7 @@ export function SolverDiagnosticsStage({
             <text
               x="490"
               y={tolY - 6}
-              fontFamily="Space Mono, monospace"
+              fontFamily="JetBrains Mono, monospace"
               fontSize="10"
               fill="currentColor"
               className="text-light-success dark:text-dark-success"
@@ -190,16 +190,16 @@ export function SolverDiagnosticsStage({
                 }
               />
             ))}
-            <text x="50" y="170" fontFamily="Space Mono, monospace" fontSize="10" fill="currentColor" className="text-light-on-surface-variant dark:text-dark-on-surface-variant">
+            <text x="50" y="170" fontFamily="JetBrains Mono, monospace" fontSize="10" fill="currentColor" className="text-light-on-surface-variant dark:text-dark-on-surface-variant">
               Iter 1
             </text>
-            <text x="526" y="170" fontFamily="Space Mono, monospace" fontSize="10" fill="currentColor" className="text-light-on-surface-variant dark:text-dark-on-surface-variant">
+            <text x="526" y="170" fontFamily="JetBrains Mono, monospace" fontSize="10" fill="currentColor" className="text-light-on-surface-variant dark:text-dark-on-surface-variant">
               Iter {pts.length}
             </text>
-            <text x="14" y="30" fontFamily="Space Mono, monospace" fontSize="9" fill="currentColor" className="text-light-on-surface-variant dark:text-dark-on-surface-variant">
+            <text x="14" y="30" fontFamily="JetBrains Mono, monospace" fontSize="9" fill="currentColor" className="text-light-on-surface-variant dark:text-dark-on-surface-variant">
               10⁰
             </text>
-            <text x="10" y={tolY + 3} fontFamily="Space Mono, monospace" fontSize="9" fill="currentColor" className="text-light-on-surface-variant dark:text-dark-on-surface-variant">
+            <text x="10" y={tolY + 3} fontFamily="JetBrains Mono, monospace" fontSize="9" fill="currentColor" className="text-light-on-surface-variant dark:text-dark-on-surface-variant">
               10⁻⁸
             </text>
           </svg>

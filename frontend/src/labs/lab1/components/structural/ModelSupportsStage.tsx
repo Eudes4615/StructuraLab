@@ -239,10 +239,10 @@ export function ModelSupportsStage({
               strokeWidth="2"
               className="text-light-success dark:text-dark-success"
             />
-            <text x="96" y="246" fontFamily="Space Mono, monospace" fontSize="10" fill="currentColor" className="text-light-error dark:text-dark-error">
+            <text x="96" y="246" fontFamily="JetBrains Mono, monospace" fontSize="10" fill="currentColor" className="text-light-error dark:text-dark-error">
               X (m)
             </text>
-            <text x="32" y="186" fontFamily="Space Mono, monospace" fontSize="10" fill="currentColor" className="text-light-success dark:text-dark-success">
+            <text x="32" y="186" fontFamily="JetBrains Mono, monospace" fontSize="10" fill="currentColor" className="text-light-success dark:text-dark-success">
               Z (m)
             </text>
 
@@ -308,7 +308,7 @@ export function ModelSupportsStage({
                     x={m.kind === 'beam' ? mx : mx + 12}
                     y={m.kind === 'beam' ? my - 12 : my}
                     textAnchor={m.kind === 'beam' ? 'middle' : 'start'}
-                    fontFamily="Space Mono, monospace"
+                    fontFamily="JetBrains Mono, monospace"
                     fontSize="10"
                     fill="currentColor"
                     className={
@@ -388,7 +388,7 @@ export function ModelSupportsStage({
                     x={cx}
                     y={n.z === 0 ? cy + 32 : cy - 12}
                     textAnchor="middle"
-                    fontFamily="Space Mono, monospace"
+                    fontFamily="JetBrains Mono, monospace"
                     fontSize="10"
                     fill="currentColor"
                     className="text-light-on-surface dark:text-dark-on-surface"

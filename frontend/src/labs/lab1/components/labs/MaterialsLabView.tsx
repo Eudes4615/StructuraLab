@@ -91,7 +91,6 @@ export function MaterialsLabView({
         </div>
         <div className="flex items-center gap-2">
           <StatusBadge variant="success" label="Ti-6Al-4V · J2 Plasticity" />
-          <StatusBadge variant="warning" label="Illustrative Sample Data" />
         </div>
       </section>
 

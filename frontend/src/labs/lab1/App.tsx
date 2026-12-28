@@ -426,7 +426,7 @@ export default function App({
       left:
         solverResult.status === 'unstable'
           ? 'Singular [K]'
-          : `Kernel v2.4 · ${solverResult.runtimeMs.toFixed(1)} ms`,
+          : `Euler-Bernoulli · ${solverResult.runtimeMs.toFixed(1)} ms`,
       right: `${solverResult.dofTotal} DOFs`,
       status: solverResult.status,
     };

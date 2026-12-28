@@ -230,7 +230,7 @@ export const HydraulicsLab: React.FC<HydraulicsLabProps> = ({
                     fill={tertiaryHex}
                     stroke={tertiaryHex}
                   />
-                  <text x="72" y="64" fill={tertiaryHex} fontFamily="Space Mono, monospace" fontSize="11">
+                  <text x="72" y="64" fill={tertiaryHex} fontFamily="JetBrains Mono, monospace" fontSize="11">
                     Sluice Gate (a={params.sluiceOpening.toFixed(1)}m)
                   </text>
                 </g>
@@ -249,7 +249,7 @@ export const HydraulicsLab: React.FC<HydraulicsLabProps> = ({
                     stroke={successHex}
                     strokeWidth="2"
                   />
-                  <text x="562" y="210" fill={successHex} fontFamily="Space Mono, monospace" fontSize="10">
+                  <text x="562" y="210" fill={successHex} fontFamily="JetBrains Mono, monospace" fontSize="10">
                     Box Culvert (D=1.8m)
                   </text>
                 </g>
@@ -260,7 +260,7 @@ export const HydraulicsLab: React.FC<HydraulicsLabProps> = ({
                   x="230"
                   y={weirCrestY - 12}
                   fill={primaryHex}
-                  fontFamily="Space Mono, monospace"
+                  fontFamily="JetBrains Mono, monospace"
                   fontSize="11"
                 >
                   Broad-Crested Weir (Hw = {params.weirHeight.toFixed(1)}m)
@@ -270,18 +270,18 @@ export const HydraulicsLab: React.FC<HydraulicsLabProps> = ({
               {/* Stilling Basin Baffle Blocks */}
               <rect x="430" y="226" width="10" height="14" fill={successHex} />
               <rect x="460" y="228" width="10" height="14" fill={successHex} />
-              <text x="415" y="218" fill={successHex} fontFamily="Space Mono, monospace" fontSize="10">
+              <text x="415" y="218" fill={successHex} fontFamily="JetBrains Mono, monospace" fontSize="10">
                 Stilling Basin
               </text>
 
-              <text x="40" y="310" fill={axisStroke} fontFamily="Space Mono, monospace" fontSize="10">0+000m</text>
-              <text x="260" y="310" fill={axisStroke} fontFamily="Space Mono, monospace" fontSize="10">
+              <text x="40" y="310" fill={axisStroke} fontFamily="JetBrains Mono, monospace" fontSize="10">0+000m</text>
+              <text x="260" y="310" fill={axisStroke} fontFamily="JetBrains Mono, monospace" fontSize="10">
                 0+{Math.round(params.reachLength / 3).toString().padStart(3, '0')}m
               </text>
-              <text x="460" y="310" fill={axisStroke} fontFamily="Space Mono, monospace" fontSize="10">
+              <text x="460" y="310" fill={axisStroke} fontFamily="JetBrains Mono, monospace" fontSize="10">
                 0+{Math.round((params.reachLength * 2) / 3).toString().padStart(3, '0')}m
               </text>
-              <text x="655" y="310" fill={axisStroke} fontFamily="Space Mono, monospace" fontSize="10">
+              <text x="655" y="310" fill={axisStroke} fontFamily="JetBrains Mono, monospace" fontSize="10">
                 0+{Math.round(params.reachLength).toString().padStart(3, '0')}m
               </text>
             </svg>
@@ -357,10 +357,10 @@ export const HydraulicsLab: React.FC<HydraulicsLabProps> = ({
                 strokeWidth="1.5"
                 strokeDasharray="4 3"
               />
-              <text x="95" y="118" fill={axisStroke} fontFamily="Space Mono, monospace" fontSize="10">
+              <text x="95" y="118" fill={axisStroke} fontFamily="JetBrains Mono, monospace" fontSize="10">
                 b = {params.channelWidth.toFixed(1)} m
               </text>
-              <text x="94" y={Math.max(20, waterLineCrossY - 7)} fill={waterHex} fontFamily="Space Mono, monospace" fontSize="10">
+              <text x="94" y={Math.max(20, waterLineCrossY - 7)} fill={waterHex} fontFamily="JetBrains Mono, monospace" fontSize="10">
                 yn = {result.normalDepth.toFixed(2)} m
               </text>
             </svg>
@@ -556,7 +556,7 @@ export const HydraulicsLab: React.FC<HydraulicsLabProps> = ({
                 x={Math.min(255, mapHX(peakPt.tMin) + 10)}
                 y={Math.max(24, mapHY(peakPt.q) + 4)}
                 fill={tertiaryHex}
-                fontFamily="Space Mono, monospace"
+                fontFamily="JetBrains Mono, monospace"
                 fontSize="11"
               >
                 Q_peak = {params.peakDischarge.toFixed(1)} m³/s (t={peakPt.tMin}m)
@@ -577,17 +577,17 @@ export const HydraulicsLab: React.FC<HydraulicsLabProps> = ({
                     x="55"
                     y="214"
                     fill={waterHex}
-                    fontFamily="Space Mono, monospace"
+                    fontFamily="JetBrains Mono, monospace"
                     fontSize="10"
                   >
                     Probe: t = {hoveredPt.tMin} min · Q = {hoveredPt.q.toFixed(2)} m³/s
                   </text>
                 </g>
               )}
-              <text x="380" y="212" fill={axisStroke} fontFamily="Space Mono, monospace" fontSize="10">
+              <text x="380" y="212" fill={axisStroke} fontFamily="JetBrains Mono, monospace" fontSize="10">
                 t (min)
               </text>
-              <text x="8" y="22" fill={axisStroke} fontFamily="Space Mono, monospace" fontSize="10">
+              <text x="8" y="22" fill={axisStroke} fontFamily="JetBrains Mono, monospace" fontSize="10">
                 Q (m³/s)
               </text>
             </svg>
@@ -689,7 +689,7 @@ export const HydraulicsLab: React.FC<HydraulicsLabProps> = ({
                 <line x1="50" y1="145" x2="590" y2="145" stroke={axisStroke} strokeWidth="1" />
                 <line x1="50" y1="145" x2="50" y2="20" stroke={axisStroke} strokeWidth="1" />
                 <polyline points={resPts} fill="none" stroke={successHex} strokeWidth="2.5" />
-                <text x="415" y="122" fill={successHex} fontFamily="Space Mono, monospace" fontSize="11">
+                <text x="415" y="122" fill={successHex} fontFamily="JetBrains Mono, monospace" fontSize="11">
                   Residual &lt; 1e-6 m³/s
                 </text>
               </svg>
@@ -838,15 +838,15 @@ export const HydraulicsLab: React.FC<HydraulicsLabProps> = ({
                     strokeWidth="1.8"
                     strokeDasharray="6 4"
                   />
-                  <text x="55" y="78" fill={tertiaryHex} fontFamily="Space Mono, monospace" fontSize="11">
+                  <text x="55" y="78" fill={tertiaryHex} fontFamily="JetBrains Mono, monospace" fontSize="11">
                     EGL (Total Head)
                   </text>
                 </>
               )}
-              <text x="55" y="124" fill={waterHex} fontFamily="Space Mono, monospace" fontSize="11">
+              <text x="55" y="124" fill={waterHex} fontFamily="JetBrains Mono, monospace" fontSize="11">
                 HGL / Water Surface (y)
               </text>
-              <text x="395" y="190" fill={errorHex} fontFamily="Space Mono, monospace" fontSize="11">
+              <text x="395" y="190" fill={errorHex} fontFamily="JetBrains Mono, monospace" fontSize="11">
                 Hydraulic Jump (Fr {result.chuteFroude.toFixed(2)} → {result.downstreamFroude.toFixed(2)})
               </text>
             </svg>

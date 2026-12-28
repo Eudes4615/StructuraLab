@@ -1,0 +1,8 @@
+{
+  "name": "StructuraLab",
+  "description": "Plateforme scientifique unifiée (Labs 1 à 5 et MVP v1.0) : mécanique des structures Euler-Bernoulli, géotechnique, hydraulique, matériaux, apprentissage adaptatif, validation NAFEMS et tuteur scientifique IA.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

@@ -155,7 +155,7 @@ export default function App({
       case 'validation':
         return 'Suite V&V · NAFEMS';
       case 'docs':
-        return 'Docs v2.4 · SI';
+        return 'Docs · SI';
       default:
         return state.profile.unitSystem === 'si_strict'
           ? 'Espace Transversal · SI Strict'

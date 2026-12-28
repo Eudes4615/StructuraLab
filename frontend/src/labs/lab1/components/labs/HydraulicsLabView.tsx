@@ -133,7 +133,6 @@ export function HydraulicsLabView({
         </div>
         <div className="flex items-center gap-2">
           <StatusBadge variant={solved.cfl <= 1 ? 'success' : 'warning'} label={`CFL ${solved.cfl.toFixed(2)} · Fr ${solved.frChute.toFixed(2)}`} />
-          <StatusBadge variant="warning" label="Illustrative Sample Data" />
         </div>
       </section>
 

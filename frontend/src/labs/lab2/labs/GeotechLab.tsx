@@ -341,7 +341,7 @@ export const GeotechLab: React.FC<GeotechLabProps> = ({
                 x="352"
                 y={(wtMidY + 215) / 2 - 10}
                 fill={waterHex}
-                fontFamily="Space Mono, monospace"
+                fontFamily="JetBrains Mono, monospace"
                 fontSize="11"
               >
                 WT (Phreatic)
@@ -354,7 +354,7 @@ export const GeotechLab: React.FC<GeotechLabProps> = ({
                   <rect x="155" y={crestY} width="10" height={Math.max(20, 185 - crestY)} fill={primaryHex} fillOpacity="0.35" />
                   <rect x="155" y="185" width="10" height="96" fill={tertiaryHex} fillOpacity="0.35" />
                   <rect x="155" y="281" width="10" height="54" fill={successHex} fillOpacity="0.35" />
-                  <text x="142" y={crestY - 16} fill={successHex} fontFamily="Space Mono, monospace" fontSize="11">
+                  <text x="142" y={crestY - 16} fill={successHex} fontFamily="JetBrains Mono, monospace" fontSize="11">
                     BH-01
                   </text>
 
@@ -362,7 +362,7 @@ export const GeotechLab: React.FC<GeotechLabProps> = ({
                   <rect x="555" y="215" width="10" height="30" fill={primaryHex} fillOpacity="0.35" />
                   <rect x="555" y="245" width="10" height="29" fill={tertiaryHex} fillOpacity="0.35" />
                   <rect x="555" y="274" width="10" height="71" fill={successHex} fillOpacity="0.35" />
-                  <text x="542" y="196" fill={successHex} fontFamily="Space Mono, monospace" fontSize="11">
+                  <text x="542" y="196" fill={successHex} fontFamily="JetBrains Mono, monospace" fontSize="11">
                     BH-02
                   </text>
                 </>
@@ -385,7 +385,7 @@ export const GeotechLab: React.FC<GeotechLabProps> = ({
                     x={toeX + 32}
                     y={202}
                     fill={successHex}
-                    fontFamily="Space Mono, monospace"
+                    fontFamily="JetBrains Mono, monospace"
                     fontSize="10"
                   >
                     Sheet Pile
@@ -417,7 +417,7 @@ export const GeotechLab: React.FC<GeotechLabProps> = ({
                     x={278}
                     y={crestY + 12}
                     fill={successHex}
-                    fontFamily="Space Mono, monospace"
+                    fontFamily="JetBrains Mono, monospace"
                     fontSize="10"
                   >
                     {params.soilNailCount}× Soil Nails
@@ -436,32 +436,32 @@ export const GeotechLab: React.FC<GeotechLabProps> = ({
                 x="364"
                 y={crestY + 44}
                 fill={tertiaryHex}
-                fontFamily="Space Mono, monospace"
+                fontFamily="JetBrains Mono, monospace"
                 fontSize="11"
               >
                 β = {params.slopeBatterDeg.toFixed(1)}° ({slopeRatioH.toFixed(1)}H:1V)
               </text>
 
               {/* Stratum Labels */}
-              <text x="58" y={crestY + 26} fill={primaryHex} fontFamily="Space Mono, monospace" fontSize="11">
+              <text x="58" y={crestY + 26} fill={primaryHex} fontFamily="JetBrains Mono, monospace" fontSize="11">
                 L1: Sandy Silt Fill (H = 5.5 m)
               </text>
-              <text x="58" y="235" fill={tertiaryHex} fontFamily="Space Mono, monospace" fontSize="11">
+              <text x="58" y="235" fill={tertiaryHex} fontFamily="JetBrains Mono, monospace" fontSize="11">
                 L2: Stiff Silty Clay (H = 6.0 m)
               </text>
-              <text x="58" y="330" fill={successHex} fontFamily="Space Mono, monospace" fontSize="11">
+              <text x="58" y="330" fill={successHex} fontFamily="JetBrains Mono, monospace" fontSize="11">
                 L3: Weathered Basalt Bedrock (Rigid Base)
               </text>
 
               {/* Elevation Axis */}
               <line x1="28" y1={crestY} x2="28" y2="365" stroke={axisStroke} strokeWidth="1" />
-              <text x="4" y={crestY + 5} fill={axisStroke} fontFamily="Space Mono, monospace" fontSize="10">
+              <text x="4" y={crestY + 5} fill={axisStroke} fontFamily="JetBrains Mono, monospace" fontSize="10">
                 +{(4 + params.slopeHeight).toFixed(0)}m
               </text>
-              <text x="6" y="220" fill={axisStroke} fontFamily="Space Mono, monospace" fontSize="10">
+              <text x="6" y="220" fill={axisStroke} fontFamily="JetBrains Mono, monospace" fontSize="10">
                 +4m
               </text>
-              <text x="6" y="365" fill={axisStroke} fontFamily="Space Mono, monospace" fontSize="10">
+              <text x="6" y="365" fill={axisStroke} fontFamily="JetBrains Mono, monospace" fontSize="10">
                 -10m
               </text>
             </svg>
@@ -839,10 +839,10 @@ export const GeotechLab: React.FC<GeotechLabProps> = ({
             >
               <line x1="40" y1="220" x2="395" y2="220" stroke={axisStroke} strokeWidth="1.5" />
               <line x1="40" y1="220" x2="40" y2="25" stroke={axisStroke} strokeWidth="1.5" />
-              <text x="340" y="242" fill={axisStroke} fontFamily="Space Mono, monospace" fontSize="11">
+              <text x="340" y="242" fill={axisStroke} fontFamily="JetBrains Mono, monospace" fontSize="11">
                 σ′ (kPa)
               </text>
-              <text x="12" y="22" fill={axisStroke} fontFamily="Space Mono, monospace" fontSize="11">
+              <text x="12" y="22" fill={axisStroke} fontFamily="JetBrains Mono, monospace" fontSize="11">
                 τ (kPa)
               </text>
 
@@ -855,7 +855,7 @@ export const GeotechLab: React.FC<GeotechLabProps> = ({
                 stroke={tertiaryHex}
                 strokeWidth="2.5"
               />
-              <text x="145" y={Math.max(40, mapY(c + 160 * Math.tan(phiRad)) - 12)} fill={tertiaryHex} fontFamily="Space Mono, monospace" fontSize="11">
+              <text x="145" y={Math.max(40, mapY(c + 160 * Math.tan(phiRad)) - 12)} fill={tertiaryHex} fontFamily="JetBrains Mono, monospace" fontSize="11">
                 τf = {c.toFixed(0)} + σ′ tan({selectedLayer.frictionAngle.toFixed(0)}°)
               </text>
 
@@ -876,12 +876,12 @@ export const GeotechLab: React.FC<GeotechLabProps> = ({
               />
 
               <circle cx={mapX(0)} cy={mapY(c)} r="3.5" fill={tertiaryHex} />
-              <text x="48" y={Math.min(212, mapY(c) + 12)} fill={tertiaryHex} fontFamily="Space Mono, monospace" fontSize="10">
+              <text x="48" y={Math.min(212, mapY(c) + 12)} fill={tertiaryHex} fontFamily="JetBrains Mono, monospace" fontSize="10">
                 c′ = {c.toFixed(0)} kPa
               </text>
-              <text x={mapX(50) - 8} y="236" fill={primaryHex} fontFamily="Space Mono, monospace" fontSize="10">50</text>
-              <text x={mapX(160) - 10} y="236" fill={primaryHex} fontFamily="Space Mono, monospace" fontSize="10">160</text>
-              <text x={mapX(265) - 10} y="236" fill={successHex} fontFamily="Space Mono, monospace" fontSize="10">265</text>
+              <text x={mapX(50) - 8} y="236" fill={primaryHex} fontFamily="JetBrains Mono, monospace" fontSize="10">50</text>
+              <text x={mapX(160) - 10} y="236" fill={primaryHex} fontFamily="JetBrains Mono, monospace" fontSize="10">160</text>
+              <text x={mapX(265) - 10} y="236" fill={successHex} fontFamily="JetBrains Mono, monospace" fontSize="10">265</text>
 
               {/* Crosshair Probe */}
               {hoverSigma !== null && hoverTau !== null && (
@@ -910,7 +910,7 @@ export const GeotechLab: React.FC<GeotechLabProps> = ({
                     x={Math.min(263, mapX(hoverSigma) + 16)}
                     y="43"
                     fill={surfaceStroke}
-                    fontFamily="Space Mono, monospace"
+                    fontFamily="JetBrains Mono, monospace"
                     fontSize="10"
                   >
                     σ′ = {hoverSigma.toFixed(0)} kPa
@@ -919,7 +919,7 @@ export const GeotechLab: React.FC<GeotechLabProps> = ({
                     x={Math.min(263, mapX(hoverSigma) + 16)}
                     y="57"
                     fill={tertiaryHex}
-                    fontFamily="Space Mono, monospace"
+                    fontFamily="JetBrains Mono, monospace"
                     fontSize="10"
                   >
                     τf = {hoverTau.toFixed(1)} kPa
@@ -1072,22 +1072,22 @@ export const GeotechLab: React.FC<GeotechLabProps> = ({
                   strokeDasharray="5 3"
                 />
                 <circle cx={critX} cy={critY} r="4.5" fill={successHex} />
-                <text x="430" y="30" fill={successHex} fontFamily="Space Mono, monospace" fontSize="11">
+                <text x="430" y="30" fill={successHex} fontFamily="JetBrains Mono, monospace" fontSize="11">
                   Critical SRF = {result.femSsr.toFixed(2)}
                 </text>
-                <text x="546" y="172" fill={axisStroke} fontFamily="Space Mono, monospace" fontSize="10">
+                <text x="546" y="172" fill={axisStroke} fontFamily="JetBrains Mono, monospace" fontSize="10">
                   SRF
                 </text>
-                <text x="10" y="25" fill={axisStroke} fontFamily="Space Mono, monospace" fontSize="10">
+                <text x="10" y="25" fill={axisStroke} fontFamily="JetBrains Mono, monospace" fontSize="10">
                   δmax
                 </text>
-                <text x="50" y="172" fill={axisStroke} fontFamily="Space Mono, monospace" fontSize="10">
+                <text x="50" y="172" fill={axisStroke} fontFamily="JetBrains Mono, monospace" fontSize="10">
                   {minSrf.toFixed(2)}
                 </text>
-                <text x="285" y="172" fill={axisStroke} fontFamily="Space Mono, monospace" fontSize="10">
+                <text x="285" y="172" fill={axisStroke} fontFamily="JetBrains Mono, monospace" fontSize="10">
                   {((minSrf + maxSrf) / 2).toFixed(2)}
                 </text>
-                <text x="518" y="172" fill={successHex} fontFamily="Space Mono, monospace" fontSize="10">
+                <text x="518" y="172" fill={successHex} fontFamily="JetBrains Mono, monospace" fontSize="10">
                   {result.femSsr.toFixed(2)}
                 </text>
               </svg>
@@ -1261,7 +1261,7 @@ export const GeotechLab: React.FC<GeotechLabProps> = ({
               <circle cx="385" cy="40" r="4" fill={errorHex} />
               <line x1="385" y1="40" x2="185" y2="85" stroke={errorHex} strokeWidth="1" strokeDasharray="3 3" />
               <line x1="385" y1="40" x2="455" y2="210" stroke={errorHex} strokeWidth="1" strokeDasharray="3 3" />
-              <text x="395" y="44" fill={errorHex} fontFamily="Space Mono, monospace" fontSize="11">
+              <text x="395" y="44" fill={errorHex} fontFamily="JetBrains Mono, monospace" fontSize="11">
                 Center ({result.criticalCenter.x}, {result.criticalCenter.z}) · R = {result.criticalRadiusM} m
               </text>
 
@@ -1311,7 +1311,7 @@ export const GeotechLab: React.FC<GeotechLabProps> = ({
                 x="268"
                 y="155"
                 fill={result.bishopFos >= 1.3 ? successHex : errorHex}
-                fontFamily="Space Mono, monospace"
+                fontFamily="JetBrains Mono, monospace"
                 fontSize="12"
               >
                 FoS = {result.bishopFos.toFixed(2)}
@@ -1540,7 +1540,7 @@ export const GeotechLab: React.FC<GeotechLabProps> = ({
                   x="345"
                   y={55 + idx * 20}
                   fill={color}
-                  fontFamily="Space Mono, monospace"
+                  fontFamily="JetBrains Mono, monospace"
                   fontSize="11"
                 >
                   Run {String.fromCharCode(65 + idx)}: FoS {res.bishopFos.toFixed(2)}

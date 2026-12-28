@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { BrowserRouter, Route, Routes } from 'react-router-dom';
 import { GlobalLayout } from './layouts/GlobalLayout';
 import { HomeHub } from './app/HomeHub';
+import { GuidePage } from './app/GuidePage';
 import { MvpBeamPage } from './app/MvpBeamPage';
 import { NotFoundPage } from './app/NotFoundPage';
 import {
@@ -43,6 +44,7 @@ export function AppRoutes() {
     <GlobalLayout isDark={isDark} onToggleTheme={toggleTheme}>
       <Routes>
         <Route path="/" element={<HomeHub />} />
+        <Route path="/guide" element={<GuidePage />} />
         <Route path="/mvp" element={<MvpBeamPage />} />
         <Route path="/lab1" element={<Lab1RouteWrapper isDark={isDark} onToggleTheme={toggleTheme} />} />
         <Route path="/lab1/:section" element={<Lab1RouteWrapper isDark={isDark} onToggleTheme={toggleTheme} />} />

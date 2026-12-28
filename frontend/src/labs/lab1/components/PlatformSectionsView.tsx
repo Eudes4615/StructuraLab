@@ -124,7 +124,7 @@ export function PlatformSectionsView({
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
           <InfoCard title="Active Dataset" value={`${model.code} · ${model.nodes.length} Nodes`} detail={`${model.members.length} elements, ${result.dofTotal} DOFs`} />
           <InfoCard title="Equilibrium Residual" value={`${result.equilibriumResidualKN.toExponential(1)} kN`} detail="Direct Stiffness Method (IEEE-754)" />
-          <InfoCard title="Solver Kernel" value="FEA-EB-2D v2.4" detail={`Runtime ${result.runtimeMs.toFixed(1)} ms`} />
+          <InfoCard title="Solver Kernel" value="FEA-EB-2D" detail={`Runtime ${result.runtimeMs.toFixed(1)} ms`} />
         </div>
       </main>
     );

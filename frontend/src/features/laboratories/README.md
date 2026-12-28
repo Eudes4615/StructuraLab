@@ -5,5 +5,5 @@
 Limites assumées :
 
 - Les seules configurations transmises au schéma v1.0 sont `simply_supported` et `cantilever` ; aucun appui individuel arbitraire n’est sérialisé.
-- L’endpoint `POST /simulate` reste la responsabilité du responsable principal des endpoints. Tant qu’il n’est pas implémenté, l’interface affiche une erreur explicite et aucun résultat.
+- L’endpoint `POST /simulate` est relié au backend StructuraLab (`server.ts` et `backend/app/main.py`) ; en cas d’erreur réseau ou de modèle refusé, l’interface affiche une erreur explicite et aucun résultat.
 - Une erreur métier renvoyée en HTTP 200 (`status: "error"`) est affichée comme erreur et ne produit aucun diagramme.

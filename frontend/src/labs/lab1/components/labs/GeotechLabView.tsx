@@ -286,7 +286,6 @@ export function GeotechLabView({
         </div>
         <div className="flex items-center gap-2">
           <StatusBadge variant={fosBadgeVariant} label={fosBadgeLabel} />
-          <StatusBadge variant="warning" label="Illustrative Sample Data" />
         </div>
       </section>
 

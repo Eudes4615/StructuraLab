@@ -388,7 +388,7 @@ export function ViewportStage({
                           x={peakP.sx}
                           y={peakP.sy + peakSample.M * mScaleFactor + (peakSample.M >= 0 ? 13 : -7)}
                           textAnchor="middle"
-                          fontFamily="Space Mono, monospace"
+                          fontFamily="JetBrains Mono, monospace"
                           fontSize="10"
                           fill="currentColor"
                           className="text-light-primary dark:text-dark-primary"
@@ -428,7 +428,7 @@ export function ViewportStage({
                           x={(pStart.sx + pEnd.sx) / 2}
                           y={pStart.sy - 36 * scale}
                           textAnchor="middle"
-                          fontFamily="Space Mono, monospace"
+                          fontFamily="JetBrains Mono, monospace"
                           fontSize="10"
                           fill="currentColor"
                           className="text-light-primary dark:text-dark-primary"
@@ -464,7 +464,7 @@ export function ViewportStage({
                         <text
                           x={p1.sx + w + 5}
                           y={(p1.sy + p2.sy) / 2}
-                          fontFamily="Space Mono, monospace"
+                          fontFamily="JetBrains Mono, monospace"
                           fontSize="10"
                           fill="currentColor"
                           className="text-light-primary dark:text-dark-primary"
@@ -499,7 +499,7 @@ export function ViewportStage({
                           x={mp.sx}
                           y={mp.sy - mid.uGlobalZ * dScaleFactor + 16}
                           textAnchor="middle"
-                          fontFamily="Space Mono, monospace"
+                          fontFamily="JetBrains Mono, monospace"
                           fontSize="10"
                           fill="currentColor"
                           className="text-light-success dark:text-dark-success"
@@ -540,7 +540,7 @@ export function ViewportStage({
                             y={yLine - 6}
                             textAnchor="middle"
                             stroke="none"
-                            fontFamily="Space Mono, monospace"
+                            fontFamily="JetBrains Mono, monospace"
                             fontSize="10"
                           >
                             q = {Math.abs(ld.magnitude).toFixed(1)} kN/m
@@ -560,7 +560,7 @@ export function ViewportStage({
                           y={py - 46}
                           textAnchor="middle"
                           stroke="none"
-                          fontFamily="Space Mono, monospace"
+                          fontFamily="JetBrains Mono, monospace"
                           fontSize="10"
                         >
                           P = {Math.abs(ld.magnitude).toFixed(1)} kN
@@ -626,7 +626,7 @@ export function ViewportStage({
                         <text
                           x={p.sx + 6}
                           y={p.sy - 8}
-                          fontFamily="Space Mono, monospace"
+                          fontFamily="JetBrains Mono, monospace"
                           fontSize="10"
                           fill="currentColor"
                           className="text-light-on-surface-variant dark:text-dark-on-surface-variant"
@@ -670,7 +670,7 @@ export function ViewportStage({
                         x={p.sx}
                         y={p.sy + 31}
                         textAnchor="middle"
-                        fontFamily="Space Mono, monospace"
+                        fontFamily="JetBrains Mono, monospace"
                         fontSize="10"
                         fill="currentColor"
                         className="text-light-success dark:text-dark-success"

@@ -120,7 +120,7 @@ export const ConvergenceChart: React.FC<ConvergenceChartProps> = ({
                 x={padL - 8}
                 y={tick.y + 4}
                 textAnchor="end"
-                className="fill-light-on-surface-variant dark:fill-dark-on-surface-variant font-mono text-[10px]"
+                className="fill-light-on-surface-variant dark:fill-dark-on-surface-variant font-mono text-[10px] tabular-nums"
               >
                 {tick.label}
               </text>
@@ -137,6 +137,13 @@ export const ConvergenceChart: React.FC<ConvergenceChartProps> = ({
               strokeDasharray="4 4"
             />
           )}
+
+          {/* Subtle area envelope beneath primary curve */}
+          <path
+            d={`${toPath(series)} L ${sx(series[series.length - 1].x).toFixed(1)} ${(padT + plotH).toFixed(1)} L ${sx(series[0].x).toFixed(1)} ${(padT + plotH).toFixed(1)} Z`}
+            className="fill-light-primary/10 dark:fill-dark-primary/12"
+            stroke="none"
+          />
 
           {/* Primary solid curve */}
           <path

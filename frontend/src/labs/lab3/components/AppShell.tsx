@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 import {
-  Compass,
+  CheckCircle2,
   FlaskConical,
   GraduationCap,
   Menu,
@@ -76,11 +76,11 @@ export function AppShell({
     if (currentSection === 'labs') {
       return (
         <div className="flex items-center justify-between gap-gutter-sm font-mono text-xs tabular-nums">
-          <div className="flex items-center gap-gutter-sm">
-            <span
+          <div className="flex items-center gap-2">
+            <CheckCircle2
               role="status"
               aria-label="Solveur actif"
-              className="inline-block w-2 h-2 rounded-full bg-light-success dark:bg-dark-success shrink-0"
+              className="w-3.5 h-3.5 text-light-success dark:text-dark-success shrink-0"
             />
             <span className="text-light-on-surface dark:text-dark-on-surface">
               {currentMeta.sidebarFooterLabel}
@@ -104,22 +104,22 @@ export function AppShell({
   const sidebarContent = (
     <div className="flex flex-col justify-between h-full">
       <div className="flex flex-col gap-gutter-md p-gutter-lg overflow-y-auto">
-        {/* Brand Block */}
+        {/* Workspace Context Header */}
         <div className="flex items-center justify-between gap-gutter-sm pb-gutter-md border-b border-light-outline-variant dark:border-dark-outline-variant">
           <button
             type="button"
             onClick={() => handleNav('adaptive-hub')}
             className="flex items-center gap-gutter-sm text-left cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 rounded"
           >
-            <div className="w-8 h-8 rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary flex items-center justify-center shrink-0">
-              <Compass className="w-5 h-5" aria-hidden="true" />
+            <div className="w-7 h-7 rounded-md bg-light-secondary/12 dark:bg-dark-secondary/15 text-light-secondary dark:text-dark-secondary flex items-center justify-center shrink-0">
+              <GraduationCap className="w-4 h-4" aria-hidden="true" />
             </div>
             <div className="flex flex-col">
-              <span className="font-headline text-base font-bold leading-tight text-light-on-surface dark:text-dark-on-surface">
-                StructuraLab
+              <span className="font-headline text-[14px] font-bold leading-tight text-light-on-surface dark:text-dark-on-surface">
+                Pédagogie adaptative
               </span>
               <span className="font-mono text-[11px] text-light-on-surface-variant dark:text-dark-on-surface-variant">
-                {currentSection === 'teacher' ? 'Espace Enseignant' : 'v2.4 · Unités SI'}
+                {currentSection === 'teacher' ? 'Espace Enseignant' : 'Parcours · Unités SI'}
               </span>
             </div>
           </button>
@@ -135,14 +135,14 @@ export function AppShell({
 
         {/* Platform Switcher */}
         <nav aria-label="Navigation principale" className="flex flex-col gap-gutter-xs">
-          <span className="px-gutter-sm py-gutter-xs font-label text-[11px] text-light-on-surface-variant dark:text-dark-on-surface-variant uppercase tracking-wider">
-            Plateforme
+          <span className="px-gutter-sm py-gutter-xs font-title text-[11.5px] font-semibold text-light-on-surface-variant dark:text-dark-on-surface-variant">
+            Espaces
           </span>
           <button
             type="button"
             onClick={() => handleNav('adaptive-hub')}
             aria-current={currentSection === 'learning' ? 'page' : undefined}
-            className={`w-full flex items-center gap-gutter-md px-gutter-md py-2 rounded font-label text-[13px] transition-colors cursor-pointer whitespace-nowrap ${
+            className={`w-full flex items-center gap-gutter-md px-gutter-md py-2 rounded-md font-label text-[13px] transition-colors cursor-pointer whitespace-nowrap ${
               currentSection === 'learning'
                 ? 'bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-primary dark:text-dark-primary font-semibold'
                 : 'text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container'
@@ -155,7 +155,7 @@ export function AppShell({
             type="button"
             onClick={() => handleNav('teacher-dashboard')}
             aria-current={currentSection === 'teacher' ? 'page' : undefined}
-            className={`w-full flex items-center gap-gutter-md px-gutter-md py-2 rounded font-label text-[13px] transition-colors cursor-pointer whitespace-nowrap ${
+            className={`w-full flex items-center gap-gutter-md px-gutter-md py-2 rounded-md font-label text-[13px] transition-colors cursor-pointer whitespace-nowrap ${
               currentSection === 'teacher'
                 ? 'bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-primary dark:text-dark-primary font-semibold'
                 : 'text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container'
@@ -168,7 +168,7 @@ export function AppShell({
             type="button"
             onClick={() => handleNav('lab-math')}
             aria-current={currentSection === 'labs' ? 'page' : undefined}
-            className={`w-full flex items-center gap-gutter-md px-gutter-md py-2 rounded font-label text-[13px] transition-colors cursor-pointer whitespace-nowrap ${
+            className={`w-full flex items-center gap-gutter-md px-gutter-md py-2 rounded-md font-label text-[13px] transition-colors cursor-pointer whitespace-nowrap ${
               currentSection === 'labs'
                 ? 'bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-primary dark:text-dark-primary font-semibold'
                 : 'text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container'
@@ -190,7 +190,7 @@ export function AppShell({
           }
           className="flex flex-col gap-gutter-xs pt-gutter-md border-t border-light-outline-variant dark:border-dark-outline-variant"
         >
-          <span className="px-gutter-sm py-gutter-xs font-label text-[11px] text-light-on-surface-variant dark:text-dark-on-surface-variant uppercase tracking-wider">
+          <span className="px-gutter-sm py-gutter-xs font-title text-[11.5px] font-semibold text-light-on-surface-variant dark:text-dark-on-surface-variant">
             {currentSection === 'learning'
               ? 'Parcours'
               : currentSection === 'teacher'
@@ -205,7 +205,7 @@ export function AppShell({
                 type="button"
                 onClick={() => handleNav(screen.id)}
                 aria-current={isActive ? 'page' : undefined}
-                className={`w-full flex items-center justify-between gap-2 px-gutter-md py-1.5 rounded text-left transition-colors cursor-pointer ${
+                className={`w-full flex items-center justify-between gap-2 px-gutter-md py-1.5 rounded-md text-left transition-colors cursor-pointer ${
                   isActive
                     ? 'bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-primary dark:text-dark-primary font-label text-[13px] font-semibold'
                     : 'text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container font-body text-[13px]'
@@ -232,7 +232,7 @@ export function AppShell({
             aria-label="Accès rapide laboratoires"
             className="flex flex-col gap-gutter-xs pt-gutter-md border-t border-light-outline-variant dark:border-dark-outline-variant"
           >
-            <span className="px-gutter-sm py-gutter-xs font-label text-[11px] text-light-on-surface-variant dark:text-dark-on-surface-variant uppercase tracking-wider">
+            <span className="px-gutter-sm py-gutter-xs font-title text-[11.5px] font-semibold text-light-on-surface-variant dark:text-dark-on-surface-variant">
               Laboratoires actifs
             </span>
             {SCREENS.filter((s) => s.section === 'labs').map((lab) => (
@@ -240,7 +240,7 @@ export function AppShell({
                 key={lab.id}
                 type="button"
                 onClick={() => handleNav(lab.id)}
-                className="w-full flex items-center justify-between gap-2 px-gutter-md py-1.5 rounded text-left text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container font-body text-xs transition-colors cursor-pointer"
+                className="w-full flex items-center justify-between gap-2 px-gutter-md py-1.5 rounded-md text-left text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container font-body text-xs transition-colors cursor-pointer"
               >
                 <span className="truncate">{lab.label}</span>
                 <span className="font-mono text-[11px] tabular-nums opacity-70 shrink-0">
@@ -268,7 +268,7 @@ export function AppShell({
 
       {/* Mobile Drawer Sidebar */}
       {mobileNavOpen && (
-        <div className="fixed inset-0 z-50 lg:hidden flex">
+        <div className="fixed inset-0 top-12 z-50 lg:hidden flex">
           <button
             type="button"
             aria-label="Fermer la navigation"
@@ -284,18 +284,18 @@ export function AppShell({
       {/* Main Column */}
       <div className="flex-1 flex flex-col min-w-0">
         {/* Top Header */}
-        <header className="sticky top-12 z-30 h-14 shrink-0 px-gutter-lg lg:px-gutter-xl bg-light-surface-container-low/95 dark:bg-dark-surface-container-low/95 backdrop-blur-sm border-b border-light-outline-variant dark:border-dark-outline-variant flex items-center justify-between gap-gutter-lg">
+        <header className="sticky top-12 z-30 h-13 shrink-0 px-gutter-lg lg:px-gutter-xl bg-light-surface-container-low/95 dark:bg-dark-surface-container-low/95 backdrop-blur-sm border-b border-light-outline-variant dark:border-dark-outline-variant flex items-center justify-between gap-gutter-lg">
           <div className="flex items-center gap-gutter-md min-w-0">
             <button
               type="button"
               onClick={() => onSetMobileNavOpen(!mobileNavOpen)}
               aria-label="Basculer le menu"
-              className="lg:hidden inline-flex items-center justify-center w-9 h-9 rounded bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface shrink-0 cursor-pointer"
+              className="lg:hidden inline-flex items-center justify-center w-8 h-8 rounded-md bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface shrink-0 cursor-pointer"
             >
-              <Menu className="w-5 h-5" aria-hidden="true" />
+              <Menu className="w-4 h-4" aria-hidden="true" />
             </button>
             <div className="flex items-center gap-gutter-sm min-w-0">
-              <span className="font-title text-sm font-semibold truncate text-light-on-surface dark:text-dark-on-surface">
+              <span className="font-title text-[13.5px] font-semibold truncate text-light-on-surface dark:text-dark-on-surface">
                 {currentMeta.breadcrumbParent}
               </span>
               {currentMeta.breadcrumbLeaf && (
@@ -315,24 +315,21 @@ export function AppShell({
           </div>
 
           <div className="flex items-center gap-gutter-md shrink-0">
-            <span className="hidden md:inline-flex items-center font-mono text-xs text-light-on-surface-variant dark:text-dark-on-surface-variant whitespace-nowrap">
-              Données d&apos;exemple illustratives
-            </span>
             <button
               type="button"
               onClick={onToggleTheme}
               aria-label="Changer de thème"
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high font-label text-xs font-medium text-light-on-surface dark:text-dark-on-surface transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-md bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high font-label text-xs font-medium text-light-on-surface dark:text-dark-on-surface transition-colors whitespace-nowrap shrink-0 cursor-pointer"
             >
               {isDark ? (
                 <Sun className="w-3.5 h-3.5 text-dark-primary" aria-hidden="true" />
               ) : (
                 <Moon className="w-3.5 h-3.5 text-light-primary" aria-hidden="true" />
               )}
-              <span>{isDark ? 'Clair' : 'Sombre'}</span>
+              <span className="hidden sm:inline">{isDark ? 'Clair' : 'Sombre'}</span>
             </button>
             <div
-              className="w-8 h-8 rounded-full bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container flex items-center justify-center font-headline text-xs font-bold shrink-0"
+              className="w-7 h-7 rounded-md bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container flex items-center justify-center font-headline text-[11px] font-bold shrink-0"
               title="Utilisateur StructuraLab"
             >
               EV
@@ -355,7 +352,7 @@ export function AppShell({
                 type="button"
                 aria-selected={isActive}
                 onClick={() => handleNav(screen.id)}
-                className={`px-3 py-1.5 rounded font-label text-xs font-medium whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
+                className={`px-3 py-1.5 rounded-md font-label text-xs font-medium whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
                   isActive
                     ? 'bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary'
                     : 'text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high hover:text-light-on-surface dark:hover:text-dark-on-surface'

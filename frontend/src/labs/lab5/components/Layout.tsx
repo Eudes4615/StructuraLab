@@ -1,6 +1,5 @@
 import React, { useState } from 'react';
 import {
-  Compass,
   LayoutDashboard,
   Menu,
   Moon,
@@ -67,21 +66,21 @@ export const Layout: React.FC<LayoutProps> = ({
   const SidebarContent = (
     <div className="flex flex-col justify-between h-full">
       <div className="flex flex-col gap-3 p-4">
-        {/* Brand Block matching Stitch */}
+        {/* Workspace Header */}
         <div className="flex items-center justify-between gap-2 pb-3 border-b border-light-outline-variant dark:border-dark-outline-variant">
           <button
             type="button"
             onClick={() => handleNav('main-dashboard')}
-            className="flex items-center gap-2.5 text-left min-w-0 cursor-pointer group"
+            className="flex items-center gap-2.5 text-left min-w-0 cursor-pointer"
           >
-            <div className="w-8 h-8 rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary flex items-center justify-center shrink-0 transition-transform group-hover:scale-105">
-              <Compass className="w-5 h-5" aria-hidden="true" />
+            <div className="w-7 h-7 rounded-md bg-sky-600/12 dark:bg-sky-400/15 text-sky-700 dark:text-sky-300 flex items-center justify-center shrink-0">
+              <FlaskConical className="w-4 h-4" aria-hidden="true" />
             </div>
             <div className="flex flex-col min-w-0">
-              <span className="font-headline text-[16px] font-semibold leading-tight text-light-on-surface dark:text-dark-on-surface truncate">
-                StructuraLab
+              <span className="font-headline text-[14px] font-bold leading-tight text-light-on-surface dark:text-dark-on-surface truncate">
+                Recherche &amp; Admin
               </span>
-              <span className="font-mono text-[12px] leading-tight text-light-on-surface-variant dark:text-dark-on-surface-variant truncate">
+              <span className="font-mono text-[11px] leading-tight text-light-on-surface-variant dark:text-dark-on-surface-variant truncate">
                 {sidebarSubtitle}
               </span>
             </div>
@@ -124,9 +123,9 @@ export const Layout: React.FC<LayoutProps> = ({
           <button
             type="button"
             onClick={() => handleNav('main-dashboard')}
-            className={`flex items-center gap-3 px-3 py-2 rounded text-[13px] font-medium text-left transition-colors cursor-pointer ${
+            className={`flex items-center gap-3 px-3 py-2 rounded-md text-[13px] font-medium text-left transition-colors cursor-pointer ${
               activeRoute === 'main-dashboard'
-                ? 'bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-primary dark:text-dark-primary'
+                ? 'bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-primary dark:text-dark-primary font-semibold'
                 : 'text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container hover:text-light-on-surface dark:hover:text-dark-on-surface'
             }`}
           >
@@ -135,7 +134,7 @@ export const Layout: React.FC<LayoutProps> = ({
           </button>
 
           {currentWorkspace === 'overview' && (
-            <div className="px-3 pt-3 pb-1 text-[11px] font-mono text-light-on-surface-variant dark:text-dark-on-surface-variant">
+            <div className="px-3 pt-3 pb-1 font-title text-[11.5px] font-semibold text-light-on-surface-variant dark:text-dark-on-surface-variant">
               Accès rapide modules
             </div>
           )}
@@ -148,10 +147,10 @@ export const Layout: React.FC<LayoutProps> = ({
 
             if (isActive && isSecondary) {
               stateClasses =
-                'bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container font-medium';
+                'bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container font-semibold';
             } else if (isActive) {
               stateClasses =
-                'bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-primary dark:text-dark-primary font-medium';
+                'bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-primary dark:text-dark-primary font-semibold';
             } else if (isSecondary) {
               stateClasses =
                 'text-light-secondary dark:text-dark-secondary hover:bg-light-surface-container dark:hover:bg-dark-surface-container font-medium';
@@ -163,7 +162,7 @@ export const Layout: React.FC<LayoutProps> = ({
                 type="button"
                 aria-current={isActive ? 'page' : undefined}
                 onClick={() => handleNav(route.id)}
-                className={`px-3 py-1.5 rounded text-[12px] text-left transition-colors cursor-pointer whitespace-nowrap truncate ${stateClasses}`}
+                className={`px-3 py-1.5 rounded-md text-[12.5px] text-left transition-colors cursor-pointer whitespace-nowrap truncate ${stateClasses}`}
               >
                 {route.sidebarLabel}
               </button>
@@ -172,7 +171,7 @@ export const Layout: React.FC<LayoutProps> = ({
         </nav>
       </div>
 
-      {/* Footer Context matching Stitch */}
+      {/* Footer Context */}
       <div
         className={`p-4 border-t border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest font-mono text-[12px] ${
           currentMeta.isAccentSecondary
@@ -194,7 +193,7 @@ export const Layout: React.FC<LayoutProps> = ({
 
       {/* Mobile Drawer Overlay */}
       {mobileOpen && (
-        <div className="fixed inset-0 z-50 lg:hidden flex">
+        <div className="fixed inset-0 top-12 z-50 lg:hidden flex">
           <div
             className="fixed inset-0 bg-black/50 backdrop-blur-[1px]"
             onClick={() => setMobileOpen(false)}
@@ -209,47 +208,44 @@ export const Layout: React.FC<LayoutProps> = ({
       {/* Main Content Shell */}
       <div className="flex-1 flex flex-col min-w-0">
         {/* Top Header */}
-        <header className="h-14 shrink-0 px-4 sm:px-6 bg-light-surface-container-low dark:bg-dark-surface-container-low border-b border-light-outline-variant dark:border-dark-outline-variant flex items-center justify-between gap-4 sticky top-12 z-30">
+        <header className="h-13 shrink-0 px-4 sm:px-6 bg-light-surface-container-low/95 dark:bg-dark-surface-container-low/95 backdrop-blur-sm border-b border-light-outline-variant dark:border-dark-outline-variant flex items-center justify-between gap-4 sticky top-12 z-30">
           <div className="flex items-center gap-3 min-w-0">
             <button
               type="button"
               onClick={() => setMobileOpen(true)}
               aria-label="Basculer le menu"
-              className="lg:hidden inline-flex items-center justify-center w-9 h-9 rounded bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant shrink-0 cursor-pointer"
+              className="lg:hidden inline-flex items-center justify-center w-8 h-8 rounded-md bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant shrink-0 cursor-pointer"
             >
-              <Menu className="w-5 h-5" aria-hidden="true" />
+              <Menu className="w-4 h-4" aria-hidden="true" />
             </button>
-            <span className="font-title text-[14px] font-semibold truncate text-light-on-surface dark:text-dark-on-surface">
+            <span className="font-title text-[13.5px] font-semibold truncate text-light-on-surface dark:text-dark-on-surface">
               {currentMeta.headerTitle}
             </span>
           </div>
 
           <div className="flex items-center gap-3 shrink-0">
-            <span className="hidden md:inline-block font-mono text-[12px] text-light-on-surface-variant dark:text-dark-on-surface-variant whitespace-nowrap">
-              Données d’exemple illustratives
-            </span>
             <button
               type="button"
               onClick={onToggleTheme}
               aria-label={isDark ? 'Passer au thème clair' : 'Passer au thème sombre'}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant hover:border-light-primary dark:hover:border-dark-primary font-label text-[12px] font-medium shrink-0 cursor-pointer transition-colors whitespace-nowrap"
+              className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-md bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant hover:border-light-primary dark:hover:border-dark-primary font-label text-[12px] font-medium shrink-0 cursor-pointer transition-colors whitespace-nowrap"
             >
               {isDark ? (
                 <>
-                  <Sun className="w-3.5 h-3.5" aria-hidden="true" />
-                  <span>Clair</span>
+                  <Sun className="w-3.5 h-3.5 text-dark-primary" aria-hidden="true" />
+                  <span className="hidden sm:inline">Clair</span>
                 </>
               ) : (
                 <>
-                  <Moon className="w-3.5 h-3.5" aria-hidden="true" />
-                  <span>Sombre</span>
+                  <Moon className="w-3.5 h-3.5 text-light-primary" aria-hidden="true" />
+                  <span className="hidden sm:inline">Sombre</span>
                 </>
               )}
             </button>
           </div>
         </header>
 
-        {/* Contextual Workspace Sub-navigation Bar matching Stitch */}
+        {/* Contextual Workspace Sub-navigation Bar */}
         {subnavRoutes.length > 0 && (
           <div className="px-4 sm:px-6 py-2 bg-light-surface-container dark:bg-dark-surface-container border-b border-light-outline-variant dark:border-dark-outline-variant flex items-center gap-1.5 overflow-x-auto">
             {subnavRoutes.map((route) => {
@@ -274,7 +270,7 @@ export const Layout: React.FC<LayoutProps> = ({
                   type="button"
                   aria-current={isActive ? 'page' : undefined}
                   onClick={() => handleNav(route.id)}
-                  className={`px-3 py-1 rounded font-label text-[12px] font-medium whitespace-nowrap shrink-0 transition-colors cursor-pointer ${tabClass}`}
+                  className={`px-3 py-1 rounded-md font-label text-[12px] font-medium whitespace-nowrap shrink-0 transition-colors cursor-pointer ${tabClass}`}
                 >
                   {route.tabLabel}
                 </button>

@@ -458,7 +458,7 @@ export const PedagogicalReportsView: React.FC<PedagogicalReportsProps> = ({
                   backgroundColor: isDark ? '#171F33' : '#FFFFFF',
                   border: `1px solid ${isDark ? '#283044' : '#DCE2F0'}`,
                   fontSize: 12,
-                  fontFamily: 'Space Mono, monospace',
+                  fontFamily: 'JetBrains Mono, monospace',
                 }}
               />
               <Bar dataKey="count" name="Étudiants" radius={[4, 4, 0, 0]}>

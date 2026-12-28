@@ -2,93 +2,93 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
-  /* Light Polarity Palette (Stitch Design Tokens shared by Labs 1–5) */
-  --color-light-primary: #006194;
+  /* Light Polarity Palette (Clinical Scientific Slate) */
+  --color-light-primary: #0369A1;
   --color-light-on-primary: #FFFFFF;
-  --color-light-primary-container: #007BB9;
-  --color-light-on-primary-container: #FDFCFF;
-  --color-light-secondary: #6B38D4;
+  --color-light-primary-container: #0284C7;
+  --color-light-on-primary-container: #F8FAFC;
+  --color-light-secondary: #4F46E5;
   --color-light-on-secondary: #FFFFFF;
-  --color-light-secondary-container: #8455EF;
-  --color-light-on-secondary-container: #FFFBFF;
-  --color-light-tertiary: #994100;
+  --color-light-secondary-container: #6366F1;
+  --color-light-on-secondary-container: #FFFFFF;
+  --color-light-tertiary: #B45309;
   --color-light-on-tertiary: #FFFFFF;
-  --color-light-tertiary-container: #C05400;
-  --color-light-on-tertiary-container: #FFFBFF;
-  --color-light-success: #0D7A48;
+  --color-light-tertiary-container: #D97706;
+  --color-light-on-tertiary-container: #FFFFFF;
+  --color-light-success: #047857;
   --color-light-on-success: #FFFFFF;
   --color-light-success-container: #D1FAE5;
   --color-light-on-success-container: #064E3B;
-  --color-light-error: #BA1A1A;
+  --color-light-error: #B91C1C;
   --color-light-on-error: #FFFFFF;
-  --color-light-error-container: #FFDAD6;
-  --color-light-on-error-container: #93000A;
-  --color-light-background: #FAF8FF;
-  --color-light-on-background: #131B2E;
-  --color-light-surface: #FAF8FF;
-  --color-light-surface-dim: #D2D9F4;
-  --color-light-surface-bright: #FAF8FF;
+  --color-light-error-container: #FEE2E2;
+  --color-light-on-error-container: #7F1D1D;
+  --color-light-background: #F8FAFC;
+  --color-light-on-background: #0F172A;
+  --color-light-surface: #F8FAFC;
+  --color-light-surface-dim: #E2E8F0;
+  --color-light-surface-bright: #FFFFFF;
   --color-light-surface-container-lowest: #FFFFFF;
-  --color-light-surface-container-low: #F2F3FF;
-  --color-light-surface-container: #EAEDFF;
-  --color-light-surface-container-high: #E2E7FF;
-  --color-light-surface-container-highest: #DAE2FD;
-  --color-light-on-surface: #131B2E;
-  --color-light-surface-variant: #DBE3EE;
-  --color-light-on-surface-variant: #3F4850;
-  --color-light-outline: #707881;
-  --color-light-outline-variant: #BFC7D2;
-  --color-light-inverse-surface: #283044;
-  --color-light-inverse-on-surface: #EEF0FF;
-  --color-light-inverse-primary: #93CCFF;
+  --color-light-surface-container-low: #F1F5F9;
+  --color-light-surface-container: #E9EFF6;
+  --color-light-surface-container-high: #E2E8F0;
+  --color-light-surface-container-highest: #CBD5E1;
+  --color-light-on-surface: #0F172A;
+  --color-light-surface-variant: #E2E8F0;
+  --color-light-on-surface-variant: #475569;
+  --color-light-outline: #64748B;
+  --color-light-outline-variant: #CBD5E1;
+  --color-light-inverse-surface: #1E293B;
+  --color-light-inverse-on-surface: #F8FAFC;
+  --color-light-inverse-primary: #60B8FF;
 
-  /* Dark Polarity Palette (Stitch Design Tokens shared by Labs 1–5) */
-  --color-dark-primary: #93CCFF;
-  --color-dark-on-primary: #003351;
+  /* Dark Polarity Palette (Deep Midnight Graphite & Scientific Blue) */
+  --color-dark-primary: #60B8FF;
+  --color-dark-on-primary: #042540;
   --color-dark-primary-container: #0284C7;
-  --color-dark-on-primary-container: #131313;
-  --color-dark-secondary: #D0BCFF;
-  --color-dark-on-secondary: #3C0091;
-  --color-dark-secondary-container: #571BC1;
-  --color-dark-on-secondary-container: #E9DDFF;
-  --color-dark-tertiary: #FFB690;
-  --color-dark-on-tertiary: #552100;
-  --color-dark-tertiary-container: #C45600;
-  --color-dark-on-tertiary-container: #060606;
-  --color-dark-success: #6EE7B7;
-  --color-dark-on-success: #003822;
+  --color-dark-on-primary-container: #F0F9FF;
+  --color-dark-secondary: #A5B4FC;
+  --color-dark-on-secondary: #1E1B4B;
+  --color-dark-secondary-container: #4338CA;
+  --color-dark-on-secondary-container: #EEF2FF;
+  --color-dark-tertiary: #FDBA74;
+  --color-dark-on-tertiary: #431407;
+  --color-dark-tertiary-container: #B45309;
+  --color-dark-on-tertiary-container: #FFF7ED;
+  --color-dark-success: #34D399;
+  --color-dark-on-success: #022C22;
   --color-dark-success-container: #065F46;
-  --color-dark-on-success-container: #D1FAE5;
-  --color-dark-error: #FFB4AB;
-  --color-dark-on-error: #690005;
-  --color-dark-error-container: #93000A;
-  --color-dark-on-error-container: #FFDAD6;
-  --color-dark-background: #0B1326;
-  --color-dark-on-background: #DAE2FD;
-  --color-dark-surface: #0B1326;
-  --color-dark-surface-dim: #060E20;
-  --color-dark-surface-bright: #31394D;
-  --color-dark-surface-container-lowest: #060E20;
-  --color-dark-surface-container-low: #131B2E;
-  --color-dark-surface-container: #171F33;
-  --color-dark-surface-container-high: #222A3D;
-  --color-dark-surface-container-highest: #2D3449;
-  --color-dark-on-surface: #DAE2FD;
-  --color-dark-surface-variant: #3F4850;
-  --color-dark-on-surface-variant: #BFC7D2;
-  --color-dark-outline: #89929B;
-  --color-dark-outline-variant: #283044;
-  --color-dark-inverse-surface: #DAE2FD;
-  --color-dark-inverse-on-surface: #283044;
-  --color-dark-inverse-primary: #006398;
+  --color-dark-on-success-container: #ECFDF5;
+  --color-dark-error: #FCA5A5;
+  --color-dark-on-error: #450A0A;
+  --color-dark-error-container: #7F1D1D;
+  --color-dark-on-error-container: #FEF2F2;
+  --color-dark-background: #0A101E;
+  --color-dark-on-background: #E6EDF8;
+  --color-dark-surface: #0A101E;
+  --color-dark-surface-dim: #060B16;
+  --color-dark-surface-bright: #1E293B;
+  --color-dark-surface-container-lowest: #070C18;
+  --color-dark-surface-container-low: #101829;
+  --color-dark-surface-container: #151F33;
+  --color-dark-surface-container-high: #1C2840;
+  --color-dark-surface-container-highest: #263450;
+  --color-dark-on-surface: #E6EDF8;
+  --color-dark-surface-variant: #334155;
+  --color-dark-on-surface-variant: #9BA8BE;
+  --color-dark-outline: #7B8A9E;
+  --color-dark-outline-variant: #23304A;
+  --color-dark-inverse-surface: #E6EDF8;
+  --color-dark-inverse-on-surface: #1E293B;
+  --color-dark-inverse-primary: #0369A1;
 
-  /* Typography */
-  --font-display: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
-  --font-headline: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
-  --font-title: "Radio Canada Big", ui-sans-serif, system-ui, sans-serif;
-  --font-body: "Radio Canada Big", ui-sans-serif, system-ui, sans-serif;
-  --font-label: "Radio Canada Big", ui-sans-serif, system-ui, sans-serif;
-  --font-mono: "Space Mono", ui-monospace, SFMono-Regular, monospace;
+  /* Typography System: Manrope (headings/nav) · Inter (body/UI) · JetBrains Mono (data/formulas) */
+  --font-display: "Manrope", ui-sans-serif, system-ui, sans-serif;
+  --font-headline: "Manrope", ui-sans-serif, system-ui, sans-serif;
+  --font-title: "Manrope", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-label: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
 
   /* Spacing & Gutter Tokens */
   --spacing-gutter-xs: 4px;
@@ -107,8 +107,8 @@
   --radius-xl: 16px;
 
   /* Transitions */
-  --ease-state-change: ease-out;
-  --ease-surface-enter: cubic-bezier(0.2, 0, 0, 1);
+  --ease-state-change: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-surface-enter: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 @layer base {
@@ -117,6 +117,7 @@
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     scroll-behavior: smooth;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
   }
 
   html,
@@ -131,12 +132,30 @@
   body {
     background-color: var(--color-light-surface);
     color: var(--color-light-on-surface);
+    line-height: 1.55;
     transition: background-color 150ms ease, color 150ms ease;
   }
 
   html.dark body {
     background-color: var(--color-dark-surface);
     color: var(--color-dark-on-surface);
+    letter-spacing: 0.008em;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-headline);
+    text-wrap: balance;
+  }
+
+  code,
+  pre,
+  kbd,
+  samp {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
   }
 
   button:focus-visible,
@@ -144,7 +163,7 @@
   input:focus-visible,
   select:focus-visible,
   textarea:focus-visible {
-    outline: 2px solid #006194;
+    outline: 2px solid var(--color-light-primary);
     outline-offset: 2px;
   }
 
@@ -153,7 +172,7 @@
   .dark input:focus-visible,
   .dark select:focus-visible,
   .dark textarea:focus-visible {
-    outline-color: #93CCFF;
+    outline-color: var(--color-dark-primary);
   }
 
   /* Lab 2 precision sliders */
@@ -162,13 +181,13 @@
     appearance: none;
     height: 4px;
     border-radius: 2px;
-    background: #bfc7d2;
+    background: var(--color-light-outline-variant);
     outline: none;
     cursor: pointer;
   }
 
   .dark input[type="range"].lab-slider {
-    background: #283044;
+    background: var(--color-dark-outline-variant);
   }
 
   input[type="range"].lab-slider::-webkit-slider-thumb {
@@ -177,15 +196,15 @@
     width: 14px;
     height: 14px;
     border-radius: 3px;
-    background: #006194;
+    background: var(--color-light-primary);
     border: 1.5px solid #ffffff;
     cursor: pointer;
-    transition: transform 120ms ease-out;
+    transition: transform 140ms cubic-bezier(0.16, 1, 0.3, 1);
   }
 
   .dark input[type="range"].lab-slider::-webkit-slider-thumb {
-    background: #93ccff;
-    border: 1.5px solid #0b1326;
+    background: var(--color-dark-primary);
+    border: 1.5px solid var(--color-dark-surface);
   }
 
   input[type="range"].lab-slider::-webkit-slider-thumb:hover {
@@ -196,14 +215,14 @@
     width: 14px;
     height: 14px;
     border-radius: 3px;
-    background: #006194;
+    background: var(--color-light-primary);
     border: 1.5px solid #ffffff;
     cursor: pointer;
   }
 
   .dark input[type="range"].lab-slider::-moz-range-thumb {
-    background: #93ccff;
-    border: 1.5px solid #0b1326;
+    background: var(--color-dark-primary);
+    border: 1.5px solid var(--color-dark-surface);
   }
 }
 
@@ -271,91 +290,88 @@ input[type="range"].structuralab-slider::-moz-range-thumb {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(112, 120, 129, 0.35);
+  background: rgba(100, 116, 139, 0.35);
   border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(112, 120, 129, 0.55);
+  background: rgba(100, 116, 139, 0.55);
 }
 
-/* Scoped styles preserving the original MVP beam laboratory (P2-A1/P2-A3/P4-A2) without affecting Tailwind utilities in Labs 1–5 */
+/* Theme-reactive workbench styling for MVP Beam Laboratory (/mvp) */
 @layer components {
   .legacy-beam-lab {
-    color: #1f2937;
-    background: #f7f8fa;
+    color: var(--color-light-on-surface);
+    background-color: var(--color-light-surface);
     min-height: calc(100vh - 3rem);
   }
 
+  .dark .legacy-beam-lab {
+    color: var(--color-dark-on-surface);
+    background-color: var(--color-dark-surface);
+  }
+
   .legacy-beam-lab .app-shell {
-    width: min(100% - 2rem, 72rem);
+    width: min(100% - 2rem, 78rem);
     margin-inline: auto;
     padding-block: 2rem 4rem;
   }
 
-  .legacy-beam-lab .app-header {
-    margin-bottom: 2rem;
-  }
-
-  .legacy-beam-lab .app-brand {
-    margin: 0 0 0.5rem;
-    color: #526174;
-    font-size: 0.875rem;
-    font-weight: 700;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-  }
-
-  .legacy-beam-lab .app-header h1 {
-    margin: 0;
-    color: #182230;
-    font-size: clamp(1.75rem, 4vw, 2.5rem);
-    line-height: 1.15;
-    font-weight: 700;
-  }
-
-  .legacy-beam-lab section {
-    margin-block: 2rem;
-    padding: 1.5rem;
-    border: 1px solid #d8dee8;
+  .legacy-beam-lab .mvp-surface {
+    background-color: var(--color-light-surface-container-low);
+    border: 1px solid var(--color-light-outline-variant);
     border-radius: 0.75rem;
-    background: #fff;
   }
 
-  .legacy-beam-lab section h2 {
-    margin-top: 0;
-    color: #182230;
-    font-size: 1.35rem;
-    font-weight: 700;
+  .dark .legacy-beam-lab .mvp-surface {
+    background-color: var(--color-dark-surface-container-low);
+    border-color: var(--color-dark-outline-variant);
   }
 
-  .legacy-beam-lab figure {
-    margin-inline: 0;
-  }
-
-  .legacy-beam-lab input,
-  .legacy-beam-lab select,
-  .legacy-beam-lab textarea {
-    border: 1px solid #cbd5e1;
-    border-radius: 0.375rem;
-    padding: 0.25rem 0.5rem;
-    background: #fff;
-    color: #111827;
-  }
-
-  .legacy-beam-lab button {
-    margin-block: 0.5rem;
-    padding: 0.5rem 1rem;
-    border: 1px solid #182230;
+  .legacy-beam-lab .mvp-card {
+    background-color: var(--color-light-surface-container-lowest);
+    border: 1px solid var(--color-light-outline-variant);
     border-radius: 0.5rem;
-    background: #182230;
-    color: #fff;
-    cursor: pointer;
   }
 
-  .legacy-beam-lab button:disabled {
-    opacity: 0.5;
-    cursor: not-allowed;
+  .dark .legacy-beam-lab .mvp-card {
+    background-color: var(--color-dark-surface-container);
+    border-color: var(--color-dark-outline-variant);
+  }
+
+  .legacy-beam-lab .mvp-input {
+    width: 100%;
+    border: 1px solid var(--color-light-outline-variant);
+    border-radius: 0.375rem;
+    padding: 0.5rem 0.75rem;
+    background-color: var(--color-light-surface-container-lowest);
+    color: var(--color-light-on-surface);
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+    font-size: 0.875rem;
+    transition: border-color 150ms ease;
+  }
+
+  .dark .legacy-beam-lab .mvp-input {
+    border-color: var(--color-dark-outline-variant);
+    background-color: var(--color-dark-surface-container-lowest);
+    color: var(--color-dark-on-surface);
+  }
+
+  .legacy-beam-lab .mvp-input:focus {
+    border-color: var(--color-light-primary);
+  }
+
+  .dark .legacy-beam-lab .mvp-input:focus {
+    border-color: var(--color-dark-primary);
+  }
+
+  .legacy-beam-lab .mvp-input[aria-invalid="true"] {
+    border-color: var(--color-light-error);
+  }
+
+  .dark .legacy-beam-lab .mvp-input[aria-invalid="true"] {
+    border-color: var(--color-dark-error);
   }
 }
 

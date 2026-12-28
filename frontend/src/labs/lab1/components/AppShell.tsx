@@ -3,10 +3,10 @@ import {
   Bell,
   BookOpen,
   CheckCircle2,
-  Compass,
   FlaskConical,
   FolderOpen,
   GraduationCap,
+  Layers,
   LayoutDashboard,
   Menu,
   Moon,
@@ -18,6 +18,7 @@ import {
   X,
   AlertTriangle,
   FileText,
+  XCircle,
 } from 'lucide-react';
 import type { AppRoute, SolverStatus } from '../types';
 
@@ -105,18 +106,22 @@ export function AppShell({
     return () => document.removeEventListener('mousedown', handleOutside);
   }, [notifOpen]);
 
-  const statusColorClass =
-    footerStatus === 'ai'
-      ? 'bg-light-secondary dark:bg-dark-secondary'
-      : footerStatus === 'unstable' || footerStatus === 'error'
-      ? 'bg-light-error dark:bg-dark-error'
-      : footerStatus === 'warning'
-      ? 'bg-light-tertiary dark:bg-dark-tertiary'
-      : 'bg-light-success dark:bg-dark-success';
-
   const handleSelectRoute = (target: AppRoute) => {
     onNavigate(target);
     setMobileMenuOpen(false);
+  };
+
+  const renderFooterStatusIcon = () => {
+    if (footerStatus === 'ai') {
+      return <Sparkles className="w-3.5 h-3.5 text-light-secondary dark:text-dark-secondary shrink-0" aria-hidden="true" />;
+    }
+    if (footerStatus === 'unstable' || footerStatus === 'error') {
+      return <XCircle className="w-3.5 h-3.5 text-light-error dark:text-dark-error shrink-0" aria-hidden="true" />;
+    }
+    if (footerStatus === 'warning') {
+      return <AlertTriangle className="w-3.5 h-3.5 text-light-tertiary dark:text-dark-tertiary shrink-0" aria-hidden="true" />;
+    }
+    return <CheckCircle2 className="w-3.5 h-3.5 text-light-success dark:text-dark-success shrink-0" aria-hidden="true" />;
   };
 
   return (
@@ -134,25 +139,25 @@ export function AppShell({
       <aside
         className={`${
           mobileMenuOpen ? 'fixed inset-y-0 top-12 left-0 z-50 flex w-64 shadow-2xl' : 'hidden'
-        } lg:static lg:flex lg:w-64 lg:shrink-0 flex-col justify-between bg-light-surface-container-low dark:bg-dark-surface-container-low border-r border-light-outline-variant dark:border-dark-outline-variant min-h-[calc(100vh-3rem)]`}
+        } lg:sticky lg:top-12 lg:h-[calc(100vh-3rem)] lg:flex lg:w-64 lg:shrink-0 flex-col justify-between bg-light-surface-container-low dark:bg-dark-surface-container-low border-r border-light-outline-variant dark:border-dark-outline-variant`}
       >
         <div className="flex flex-col gap-4 p-4 overflow-y-auto">
-          {/* Brand Mark */}
+          {/* Workspace Context Header */}
           <div className="flex items-center justify-between gap-2 pb-3 border-b border-light-outline-variant dark:border-dark-outline-variant">
             <button
               type="button"
               onClick={() => handleSelectRoute('dashboard')}
-              className="flex items-center gap-2.5 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary rounded"
+              className="flex items-center gap-2.5 text-left rounded cursor-pointer"
             >
-              <div className="w-8 h-8 rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary flex items-center justify-center shrink-0">
-                <Compass className="w-5 h-5" aria-hidden="true" />
+              <div className="w-7 h-7 rounded-md bg-light-primary/12 dark:bg-dark-primary/15 text-light-primary dark:text-dark-primary flex items-center justify-center shrink-0">
+                <Layers className="w-4 h-4" aria-hidden="true" />
               </div>
               <div className="flex flex-col">
-                <span className="font-headline text-base font-bold text-light-on-surface dark:text-dark-on-surface leading-tight">
-                  StructuraLab
+                <span className="font-headline text-[14px] font-bold text-light-on-surface dark:text-dark-on-surface leading-tight">
+                  Structural Workbench
                 </span>
                 <span className="font-mono text-[11px] text-light-on-surface-variant dark:text-dark-on-surface-variant">
-                  v2.4 · SI Units
+                  SI Units · FEA 2D
                 </span>
               </div>
             </button>
@@ -162,14 +167,14 @@ export function AppShell({
               className="lg:hidden p-1 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container"
               aria-label="Close navigation menu"
             >
-              <X className="w-5 h-5" />
+              <X className="w-4 h-4" />
             </button>
           </div>
 
           {/* Primary Platform Navigation */}
           <nav aria-label="Primary workspace navigation" className="flex flex-col gap-1">
-            <span className="px-2 py-1 text-[11px] font-medium text-light-on-surface-variant dark:text-dark-on-surface-variant uppercase tracking-wider">
-              Platform
+            <span className="px-2.5 py-1 font-title text-[11.5px] font-semibold text-light-on-surface-variant dark:text-dark-on-surface-variant">
+              Workspace
             </span>
             {PLATFORM_NAV.map((item) => {
               const Icon = item.icon;
@@ -180,17 +185,17 @@ export function AppShell({
                   type="button"
                   onClick={() => handleSelectRoute(item.id)}
                   aria-current={isActive ? 'page' : undefined}
-                  className={`flex items-center justify-between gap-2 px-3 py-2 rounded text-[13px] font-medium transition-colors whitespace-nowrap ${
+                  className={`flex items-center justify-between gap-2 px-3 py-2 rounded-md text-[13px] font-medium transition-colors whitespace-nowrap cursor-pointer ${
                     isActive
                       ? item.isAi
-                        ? 'bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-secondary dark:text-dark-secondary'
-                        : 'bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-primary dark:text-dark-primary'
+                        ? 'bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-secondary dark:text-dark-secondary font-semibold'
+                        : 'bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-primary dark:text-dark-primary font-semibold'
                       : 'text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container hover:text-light-on-surface dark:hover:text-dark-on-surface'
                   }`}
                 >
-                  <span className="flex items-center gap-3">
+                  <span className="flex items-center gap-2.5">
                     <Icon
-                      className={`w-[18px] h-[18px] shrink-0 ${
+                      className={`w-[17px] h-[17px] shrink-0 ${
                         item.isAi ? 'text-light-secondary dark:text-dark-secondary' : ''
                       }`}
                     />
@@ -206,7 +211,7 @@ export function AppShell({
             aria-label="Scientific laboratories"
             className="flex flex-col gap-1 pt-3 border-t border-light-outline-variant dark:border-dark-outline-variant"
           >
-            <span className="px-2 py-1 text-[11px] font-medium text-light-on-surface-variant dark:text-dark-on-surface-variant uppercase tracking-wider">
+            <span className="px-2.5 py-1 font-title text-[11.5px] font-semibold text-light-on-surface-variant dark:text-dark-on-surface-variant">
               Laboratories
             </span>
             {LAB_NAV.map((lab) => {
@@ -217,7 +222,7 @@ export function AppShell({
                   type="button"
                   onClick={() => handleSelectRoute(lab.id)}
                   aria-current={isActive ? 'page' : undefined}
-                  className={`flex items-center justify-between px-3 py-1.5 rounded text-xs transition-colors whitespace-nowrap ${
+                  className={`flex items-center justify-between px-3 py-1.5 rounded-md text-[12.5px] transition-colors whitespace-nowrap cursor-pointer ${
                     isActive
                       ? 'bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-primary dark:text-dark-primary font-semibold'
                       : 'text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container hover:text-light-on-surface dark:hover:text-dark-on-surface'
@@ -228,7 +233,7 @@ export function AppShell({
                     className={`font-mono text-[11px] tabular-nums ${
                       lab.id === 'lab-structural' || isActive
                         ? 'text-light-primary dark:text-dark-primary'
-                        : ''
+                        : 'opacity-75'
                     }`}
                   >
                     {lab.code}
@@ -240,13 +245,10 @@ export function AppShell({
         </div>
 
         {/* Solver Kernel Footer */}
-        <div className="p-4 border-t border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest">
+        <div className="p-3.5 border-t border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest">
           <div className="flex items-center justify-between gap-2 text-xs font-mono">
             <div className="flex items-center gap-2 min-w-0">
-              <span
-                className={`inline-block w-2.5 h-2.5 rounded-full shrink-0 ${statusColorClass}`}
-                aria-hidden="true"
-              />
+              {renderFooterStatusIcon()}
               <span className="text-light-on-surface dark:text-dark-on-surface truncate">
                 {footerLeft}
               </span>
@@ -261,18 +263,18 @@ export function AppShell({
       {/* Main Content Area */}
       <div className="flex-1 flex flex-col min-w-0">
         {/* Top Context Bar */}
-        <header className="h-14 shrink-0 px-4 lg:px-6 bg-light-surface-container-low dark:bg-dark-surface-container-low border-b border-light-outline-variant dark:border-dark-outline-variant flex items-center justify-between gap-4">
+        <header className="sticky top-12 z-30 h-13 shrink-0 px-4 lg:px-6 bg-light-surface-container-low/95 dark:bg-dark-surface-container-low/95 backdrop-blur-sm border-b border-light-outline-variant dark:border-dark-outline-variant flex items-center justify-between gap-4">
           <div className="flex items-center gap-3 min-w-0">
             <button
               type="button"
               onClick={() => setMobileMenuOpen(true)}
               aria-label="Toggle navigation menu"
-              className="lg:hidden inline-flex items-center justify-center w-9 h-9 rounded bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface shrink-0"
+              className="lg:hidden inline-flex items-center justify-center w-8 h-8 rounded-md bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface shrink-0 cursor-pointer"
             >
-              <Menu className="w-5 h-5" />
+              <Menu className="w-4 h-4" />
             </button>
             <div className="flex items-center gap-2 min-w-0">
-              <span className="text-sm font-semibold text-light-on-surface dark:text-dark-on-surface truncate">
+              <span className="font-title text-[13.5px] font-semibold text-light-on-surface dark:text-dark-on-surface truncate">
                 {breadcrumbTitle}
               </span>
               <span className="hidden sm:inline text-light-outline-variant dark:text-dark-outline-variant">
@@ -286,8 +288,8 @@ export function AppShell({
 
           <div className="flex items-center gap-2.5 shrink-0">
             {/* Search Bar */}
-            <label className="hidden md:flex items-center gap-2 px-3 py-1.5 rounded bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant w-60 focus-within:border-light-primary dark:focus-within:border-dark-primary">
-              <Search className="w-4 h-4 text-light-on-surface-variant dark:text-dark-on-surface-variant shrink-0" />
+            <label className="hidden md:flex items-center gap-2 px-3 py-1.5 rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant w-60 focus-within:border-light-primary dark:focus-within:border-dark-primary transition-colors">
+              <Search className="w-3.5 h-3.5 text-light-on-surface-variant dark:text-dark-on-surface-variant shrink-0" />
               <input
                 type="search"
                 value={searchQuery}
@@ -303,10 +305,10 @@ export function AppShell({
               type="button"
               onClick={onToggleTheme}
               aria-label="Toggle dark and light theme"
-              className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface text-xs font-medium hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high transition-colors whitespace-nowrap shrink-0"
+              className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-md bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface text-xs font-medium hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high transition-colors whitespace-nowrap shrink-0 cursor-pointer"
             >
-              {isDark ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
-              <span>{isDark ? 'Light' : 'Dark'}</span>
+              {isDark ? <Sun className="w-3.5 h-3.5 text-dark-primary" /> : <Moon className="w-3.5 h-3.5 text-light-primary" />}
+              <span className="hidden sm:inline">{isDark ? 'Light' : 'Dark'}</span>
             </button>
 
             {/* Notifications Popover */}
@@ -316,13 +318,13 @@ export function AppShell({
                 onClick={() => setNotifOpen((prev) => !prev)}
                 aria-label={`${unreadCount} unread notifications`}
                 aria-expanded={notifOpen}
-                className="relative inline-flex items-center justify-center w-9 h-9 rounded bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high transition-colors"
+                className="relative inline-flex items-center justify-center w-8 h-8 rounded-md bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high transition-colors cursor-pointer"
               >
                 <Bell className="w-4 h-4" />
                 {unreadCount > 0 && (
                   <span
                     aria-hidden="true"
-                    className="absolute -top-1 -right-1 inline-flex items-center justify-center min-w-5 h-5 px-1 rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary text-[11px] font-semibold tabular-nums"
+                    className="absolute -top-1 -right-1 inline-flex items-center justify-center min-w-4 h-4 px-1 rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary text-[10px] font-mono font-semibold tabular-nums"
                   >
                     {unreadCount}
                   </span>
@@ -338,7 +340,7 @@ export function AppShell({
                       onClick={() => {
                         onMarkAllRead();
                       }}
-                      className="text-xs text-light-primary dark:text-dark-primary hover:underline"
+                      className="text-xs text-light-primary dark:text-dark-primary hover:underline cursor-pointer"
                     >
                       Mark all read
                     </button>
@@ -370,7 +372,7 @@ export function AppShell({
 
             {/* User Identity */}
             <div className="hidden sm:flex items-center gap-2 pl-2.5 border-l border-light-outline-variant dark:border-dark-outline-variant">
-              <div className="w-8 h-8 rounded-full bg-light-primary-container dark:bg-dark-primary-container text-white flex items-center justify-center font-headline text-xs font-bold shrink-0">
+              <div className="w-7 h-7 rounded-md bg-light-primary-container dark:bg-dark-primary-container text-white flex items-center justify-center font-headline text-[11px] font-bold shrink-0">
                 EV
               </div>
               <div className="flex flex-col">

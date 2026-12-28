@@ -1,4 +1,4 @@
-import { render, screen } from "@testing-library/react";
+import { fireEvent, render, screen } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
 import { describe, expect, it } from "vitest";
 import { App, AppRoutes } from "./App";
@@ -12,16 +12,36 @@ function renderAt(path: string) {
 }
 
 describe("StructuraLab application unifiée (Labs 1–5 + MVP v1.0)", () => {
-  it("affiche la page d’accueil centrale avec l’accès aux cinq Labs et au MVP", () => {
+  it("affiche la page d’accueil centrale avec l’accès aux cinq Labs, au MVP et au Guide", () => {
     render(<App />);
 
     expect(screen.getByRole("heading", { level: 1, name: "StructuraLab" })).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: /Guide d’utilisation/i })).toBeInTheDocument();
     expect(screen.getByRole("link", { name: /Ouvrir LAB 1/i })).toBeInTheDocument();
     expect(screen.getByRole("link", { name: /Ouvrir LAB 2/i })).toBeInTheDocument();
     expect(screen.getByRole("link", { name: /Ouvrir LAB 3/i })).toBeInTheDocument();
     expect(screen.getByRole("link", { name: /Ouvrir LAB 4/i })).toBeInTheDocument();
     expect(screen.getByRole("link", { name: /Ouvrir LAB 5/i })).toBeInTheDocument();
     expect(screen.getByRole("link", { name: /Ouvrir MVP v1\.0/i })).toBeInTheDocument();
+  });
+
+  it("affiche le Guide d’utilisation complet sur /guide avec onglets des 5 Labs et filtre de cours vérifié", () => {
+    renderAt("/guide");
+
+    expect(screen.getByRole("heading", { level: 1, name: "Guide d’utilisation" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: /Comment utiliser les cinq Labs/i })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: /Je cherche un cours sur/i })).toBeInTheDocument();
+
+    // Bascule sur l'onglet Lab 4
+    fireEvent.click(screen.getByRole("tab", { name: /Lab 4 · Validation/i }));
+    expect(
+      screen.getByRole("heading", { name: /Espace transversal, Validation V&V & Documentation technique/i }),
+    ).toBeInTheDocument();
+
+    // Vérifie la transparence du filtre « Béton armé » (absent du dépôt)
+    fireEvent.click(screen.getByRole("button", { name: "Béton armé" }));
+    expect(screen.getByText(/Non disponible dans la bibliothèque actuelle/i)).toBeInTheDocument();
+    expect(screen.queryByText(/Introduction_à_la_méthode_des_Éléments_Finis_CMAP\.pdf/)).not.toBeInTheDocument();
   });
 
   it("préserve le laboratoire poutre MVP et l’exercice à trous sur /mvp sans résultat fabriqué", () => {

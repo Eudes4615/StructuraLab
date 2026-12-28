@@ -1,0 +1,350 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import { GoogleGenAI } from '@google/genai';
+import { makeErrorEnvelope } from './beamContract.ts';
+
+export interface ScientificSheet {
+  documentId: string;
+  anchors: string[];
+  content: string;
+}
+
+const KNOWN_SHEET_FILES = [
+  'beam_ss_point_centre.md',
+  'beam_ss_uniform_load.md',
+  'beam_cantilever_point_end.md',
+  'beam_cantilever_uniform_load.md',
+];
+
+export function loadScientificSheets(rootDir: string): ScientificSheet[] {
+  const dir = path.join(rootDir, 'bibliotheque', 'fiches_scientifiques');
+  const sheets: ScientificSheet[] = [];
+
+  for (const filename of KNOWN_SHEET_FILES) {
+    const filePath = path.join(dir, filename);
+    if (!fs.existsSync(filePath)) continue;
+    const raw = fs.readFileSync(filePath, 'utf8');
+    const idMatch = raw.match(/^document_id:\s*(\S+)/m);
+    const documentId = idMatch ? idMatch[1] : filename.replace(/\.md$/, '');
+    const anchorMatches = Array.from(raw.matchAll(/^##\s+([a-z0-9_]+)\s+[—-]/gm)).map((m) => m[1]);
+    sheets.push({
+      documentId,
+      anchors: anchorMatches.length > 0 ? anchorMatches : ['model', 'reactions', 'internal_forces', 'deflection'],
+      content: raw.slice(0, 2600),
+    });
+  }
+  return sheets;
+}
+
+function isRecord(value: unknown): value is Record<string, unknown> {
+  return typeof value === 'object' && value !== null && !Array.isArray(value);
+}
+
+function isValidSimulationResultShape(value: unknown): value is Record<string, unknown> {
+  if (!isRecord(value)) return false;
+  if (value.schema_version !== '1.0' || typeof value.simulation_id !== 'string' || value.simulation_id.length === 0) {
+    return false;
+  }
+  if (value.status === 'error') {
+    return (
+      isRecord(value.error) &&
+      typeof value.error.code === 'string' &&
+      typeof value.error.message === 'string' &&
+      value.error.message.length > 0
+    );
+  }
+  if (value.status === 'ok') {
+    return (
+      isRecord(value.model) &&
+      isRecord(value.units) &&
+      Array.isArray(value.reactions) &&
+      isRecord(value.diagrams) &&
+      isRecord(value.extrema) &&
+      isRecord(value.validation)
+    );
+  }
+  return false;
+}
+
+function createGeminiClient(): GoogleGenAI | null {
+  const apiKey = process.env.GEMINI_API_KEY?.trim();
+  if (!apiKey) return null;
+  return new GoogleGenAI({
+    apiKey,
+    httpOptions: { headers: { 'User-Agent': 'aistudio-build' } },
+  });
+}
+
+export interface Lab1TutorRequest {
+  question?: unknown;
+  history?: unknown;
+  contextSummary?: unknown;
+  citedDocument?: unknown;
+}
+
+export async function handleLab1TutorRequest(
+  rawBody: unknown,
+): Promise<{ status: number; body: Record<string, unknown> }> {
+  if (!isRecord(rawBody)) {
+    return { status: 400, body: { error: 'Request body must be a JSON object.' } };
+  }
+  const body = rawBody as Lab1TutorRequest;
+  const question = typeof body.question === 'string' ? body.question.trim() : '';
+  if (!question) {
+    return { status: 400, body: { error: 'Please provide a question for the AI Scientific Tutor.' } };
+  }
+  if (question.length > 4000) {
+    return { status: 400, body: { error: 'Question exceeds maximum allowed length (4000 characters).' } };
+  }
+
+  const ai = createGeminiClient();
+  if (!ai) {
+    return {
+      status: 503,
+      body: {
+        error:
+          'GEMINI_API_KEY is not configured on the server. Add it in Settings > Secrets to enable live AI Scientific Tutor explanations.',
+      },
+    };
+  }
+
+  const cited = isRecord(body.citedDocument) ? body.citedDocument : null;
+  const citedExcerpt = cited
+    ? [
+        typeof cited.code === 'string' ? cited.code : '',
+        typeof cited.title === 'string' ? cited.title : '',
+        typeof cited.excerpt === 'string' ? cited.excerpt : '',
+        typeof cited.previewSection === 'string' ? cited.previewSection : '',
+        typeof cited.equationFormula === 'string' ? `Formula: ${cited.equationFormula}` : '',
+      ]
+        .filter(Boolean)
+        .join(' — ')
+    : '';
+
+  const systemInstruction = [
+    'You are the AI Scientific Tutor inside StructuraLab, a structural mechanics and multi-physics engineering workbench.',
+    'Your role is strictly pedagogical interpretation — NEVER claim to replace the deterministic FEA solver.',
+    'Cite the exact verified numerical values supplied in the solver context below whenever referencing moments (Mz), shears (Vy), axial forces (N), reactions, deflection (δ), Von Mises stress (σvM), utilization, or buckling factor (λcr).',
+    'Be concise, rigorous, and clear. Format your response in clean JSON matching the requested schema with: explanation (2-4 clear sentences), equations (array of 1-3 governing formula objects with label, formula, value), hints (array of 3 progressive short pedagogical hints), and citations (array of 1-3 short engineering standard/textbook references).',
+    '',
+    '=== VERIFIED DETERMINISTIC SOLVER CONTEXT ===',
+    typeof body.contextSummary === 'string' && body.contextSummary.trim().length > 0
+      ? body.contextSummary
+      : 'No active solver context provided.',
+    citedExcerpt ? `\n=== ATTACHED LIBRARY REFERENCE ===\n${citedExcerpt}` : '',
+  ]
+    .filter((line) => line !== undefined)
+    .join('\n');
+
+  const recentTurns = Array.isArray(body.history)
+    ? body.history
+        .slice(-6)
+        .filter((m): m is { role: unknown; text: unknown } => isRecord(m) && typeof m.text === 'string')
+        .map((m) => ({
+          type: 'user_input' as const,
+          content: [
+            {
+              type: 'text' as const,
+              text: `${m.role === 'user' ? 'Student' : 'Prior Tutor Summary'}: ${String(m.text).slice(0, 1500)}`,
+            },
+          ],
+        }))
+    : [];
+
+  try {
+    const interaction = await ai.interactions.create({
+      model: 'gemini-helium',
+      input: [
+        ...recentTurns,
+        {
+          type: 'user_input' as const,
+          content: [{ type: 'text' as const, text: question }],
+        },
+      ],
+      system_instruction: systemInstruction,
+      store: false,
+      response_format: {
+        type: 'text',
+        mime_type: 'application/json',
+        schema: {
+          type: 'object',
+          properties: {
+            explanation: { type: 'string' },
+            equations: {
+              type: 'array',
+              items: {
+                type: 'object',
+                properties: {
+                  label: { type: 'string' },
+                  formula: { type: 'string' },
+                  value: { type: 'string' },
+                },
+                required: ['label', 'formula', 'value'],
+              },
+            },
+            hints: { type: 'array', items: { type: 'string' } },
+            citations: { type: 'array', items: { type: 'string' } },
+          },
+          required: ['explanation', 'equations', 'hints', 'citations'],
+        },
+      },
+    });
+
+    const rawText = interaction.output_text?.trim() || '';
+    if (!rawText) {
+      return { status: 502, body: { error: 'Empty response received from the AI service.' } };
+    }
+
+    const parsed = JSON.parse(rawText);
+    return {
+      status: 200,
+      body: {
+        explanation: String(parsed.explanation || ''),
+        equations: Array.isArray(parsed.equations) ? parsed.equations.slice(0, 4) : [],
+        hints: Array.isArray(parsed.hints) ? parsed.hints.slice(0, 3) : [],
+        citations: Array.isArray(parsed.citations) ? parsed.citations.slice(0, 4) : [],
+      },
+    };
+  } catch (err: unknown) {
+    const message = err instanceof Error ? err.message : 'Unexpected server error while querying AI Scientific Tutor.';
+    return { status: 503, body: { error: message } };
+  }
+}
+
+export async function handleContractTutorAsk(
+  rawBody: unknown,
+  sheets: ScientificSheet[],
+): Promise<{ status: number; body: Record<string, unknown> }> {
+  if (!isRecord(rawBody)) {
+    return {
+      status: 422,
+      body: makeErrorEnvelope('tutor-request', 'INVALID_REQUEST', 'Body must be a JSON object.') as unknown as Record<string, unknown>,
+    };
+  }
+
+  const question = typeof rawBody.question === 'string' ? rawBody.question.trim() : '';
+  if (!question) {
+    return {
+      status: 422,
+      body: makeErrorEnvelope('tutor-request', 'INVALID_REQUEST', 'question is required and must be a non-empty string.', {
+        field: 'question',
+      }) as unknown as Record<string, unknown>,
+    };
+  }
+  if (rawBody.question && typeof rawBody.question === 'string' && rawBody.question.length > 2000) {
+    return {
+      status: 422,
+      body: makeErrorEnvelope('tutor-request', 'INVALID_REQUEST', 'question exceeds 2000 characters.', {
+        field: 'question',
+        constraint: 'maxLength: 2000',
+      }) as unknown as Record<string, unknown>,
+    };
+  }
+  if (!isValidSimulationResultShape(rawBody.result)) {
+    return {
+      status: 422,
+      body: makeErrorEnvelope('tutor-request', 'INVALID_REQUEST', 'result must be a valid SimulationResult v1.0.', {
+        field: 'result',
+      }) as unknown as Record<string, unknown>,
+    };
+  }
+
+  const simId = String(rawBody.result.simulation_id);
+  const ai = createGeminiClient();
+  if (!ai) {
+    return {
+      status: 503,
+      body: makeErrorEnvelope(
+        simId,
+        'UNSUPPORTED_MODEL',
+        'GEMINI_API_KEY is not configured on the server; tutor language model is unavailable.',
+      ) as unknown as Record<string, unknown>,
+    };
+  }
+
+  const allowedCitations = sheets.flatMap((s) => s.anchors.map((a) => `${s.documentId}#${a}`));
+  const resultSummary = JSON.stringify(
+    rawBody.result.status === 'ok'
+      ? {
+          status: rawBody.result.status,
+          simulation_id: rawBody.result.simulation_id,
+          model: rawBody.result.model,
+          units: rawBody.result.units,
+          reactions: rawBody.result.reactions,
+          extrema: rawBody.result.extrema,
+          validation: rawBody.result.validation,
+          warnings: rawBody.result.warnings,
+        }
+      : rawBody.result,
+  );
+
+  const systemInstruction = [
+    'Tu es le tuteur scientifique de StructuraLab (contrat API v1.0).',
+    'Règles impératives :',
+    '- Ne recalcule JAMAIS de valeurs numériques : lis exclusivement celles présentes dans SimulationResult.',
+    '- Si une valeur est absente du JSON fourni, déclare-la absente.',
+    '- Si result.status === "error", explique l’erreur métier sans inventer de résultat numérique.',
+    '- Réponds en français clair et concis en JSON: { "answer": string, "citations": string[] }.',
+    `- Chaque citation doit être choisie UNIQUEMENT parmi ces identifiants vérifiés : ${allowedCitations.join(', ')}. N’invente aucune citation.`,
+    '',
+    '=== SIMULATION RESULT ===',
+    resultSummary,
+    '',
+    '=== FICHES SCIENTIFIQUES DISPONIBLES ===',
+    sheets.map((s) => `[${s.documentId}]\n${s.content}`).join('\n---\n'),
+  ].join('\n');
+
+  try {
+    const interaction = await ai.interactions.create({
+      model: 'gemini-helium',
+      input: [
+        {
+          type: 'user_input',
+          content: [{ type: 'text', text: question }],
+        },
+      ],
+      system_instruction: systemInstruction,
+      store: false,
+      response_format: {
+        type: 'text',
+        mime_type: 'application/json',
+        schema: {
+          type: 'object',
+          properties: {
+            answer: { type: 'string' },
+            citations: { type: 'array', items: { type: 'string' } },
+          },
+          required: ['answer', 'citations'],
+        },
+      },
+    });
+
+    const rawText = interaction.output_text?.trim() || '';
+    if (!rawText) {
+      return {
+        status: 503,
+        body: { error: 'Empty response received from the language model provider.' },
+      };
+    }
+
+    const parsed = JSON.parse(rawText);
+    const validSet = new Set(allowedCitations);
+    const citations = Array.isArray(parsed.citations)
+      ? parsed.citations.filter((c: unknown): c is string => typeof c === 'string' && validSet.has(c))
+      : [];
+
+    return {
+      status: 200,
+      body: {
+        answer: String(parsed.answer || ''),
+        citations,
+      },
+    };
+  } catch (err: unknown) {
+    const message = err instanceof Error ? err.message : 'Language model service unavailable.';
+    return {
+      status: 503,
+      body: { error: message },
+    };
+  }
+}

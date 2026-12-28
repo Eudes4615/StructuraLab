@@ -1,4 +1,5 @@
 import { useMemo, useRef, useState } from "react";
+import { AlertCircle, Loader2, Play } from "lucide-react";
 import { LoadEditor } from "../../components/LoadEditor";
 import { SupportSelector } from "../../components/SupportSelector";
 import {
@@ -19,16 +20,6 @@ import { BeamVisualizations } from "../visualizations/BeamVisualizations";
 
 /**
  * Laboratoire interactif P2-A1 + connexion API P2-A5.
- *
- * - Formulaire longueur / E / I en unités SI, configuration d'appuis canonique
- *   v1.0 (`simply_supported` = pin + roller, `cantilever` = fixed + libre) et
- *   éditeur de charges ajoutables/supprimables réutilisé depuis `components/`.
- * - Appel typé via `SimulationApiClient` ; états loading/error/success via
- *   `runWithState`. Une erreur métier renvoyée en HTTP 200 (`status: "error"`)
- *   est affichée comme erreur et ne produit aucun diagramme.
- * - Les endpoints restent la responsabilité du responsable principal (OpenCode) :
- *   tant que `/simulate` n'est pas implémenté côté backend, l'interface affiche
- *   l'erreur réseau/HTTP correspondante sans inventer de résultat.
  */
 
 export interface BeamLaboratoryProps {
@@ -133,8 +124,10 @@ export function BeamLaboratory({ client }: BeamLaboratoryProps) {
   }
 
   const numericField = (label: string, value: number, unit: string, onCommit: (value: number) => void) => (
-    <label style={{ display: "block", marginBlock: "0.5rem" }}>
-      {label} ({unit}){" "}
+    <label className="flex flex-col gap-1.5">
+      <span className="font-label text-[12.5px] font-medium text-light-on-surface-variant dark:text-dark-on-surface-variant">
+        {label} ({unit})
+      </span>
       <input
         type="number"
         inputMode="decimal"
@@ -142,6 +135,7 @@ export function BeamLaboratory({ client }: BeamLaboratoryProps) {
         value={Number.isFinite(value) ? value : ""}
         disabled={requestState.status === "loading"}
         aria-invalid={!isFinitePositive(value) || undefined}
+        className="mvp-input"
         onChange={(event) => {
           const parsed = Number(event.currentTarget.value);
           onCommit(parsed);
@@ -151,14 +145,22 @@ export function BeamLaboratory({ client }: BeamLaboratoryProps) {
   );
 
   return (
-    <div>
-      <section aria-labelledby="beam-form-title">
-        <h2 id="beam-form-title">Paramètres de la poutre</h2>
-        <p>Unités SI uniquement : longueur en m, module d’Young en Pa, moment quadratique en m^4. Les charges positives sont descendantes.</p>
+    <div className="flex flex-col gap-6">
+      <section aria-labelledby="beam-form-title" className="mvp-surface p-6 flex flex-col gap-6">
+        <div className="pb-4 border-b border-light-outline-variant dark:border-dark-outline-variant">
+          <h2 id="beam-form-title" className="font-headline text-xl font-bold text-light-on-surface dark:text-dark-on-surface">
+            Paramètres de la poutre
+          </h2>
+          <p className="mt-1 text-[13px] text-light-on-surface-variant dark:text-dark-on-surface-variant">
+            Unités SI uniquement : longueur en m, module d’Young en Pa, moment quadratique en m^4. Les charges positives sont descendantes.
+          </p>
+        </div>
 
-        {numericField("Longueur L", form.length, "m", (value) => setForm((current) => ({ ...current, length: value })))}
-        {numericField("Module d’Young E", form.youngModulus, "Pa", (value) => setForm((current) => ({ ...current, youngModulus: value })))}
-        {numericField("Moment quadratique I", form.secondMomentOfArea, "m^4", (value) => setForm((current) => ({ ...current, secondMomentOfArea: value })))}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+          {numericField("Longueur L", form.length, "m", (value) => setForm((current) => ({ ...current, length: value })))}
+          {numericField("Module d’Young E", form.youngModulus, "Pa", (value) => setForm((current) => ({ ...current, youngModulus: value })))}
+          {numericField("Moment quadratique I", form.secondMomentOfArea, "m^4", (value) => setForm((current) => ({ ...current, secondMomentOfArea: value })))}
+        </div>
 
         <SupportSelector
           value={form.supportConfiguration}
@@ -174,36 +176,80 @@ export function BeamLaboratory({ client }: BeamLaboratoryProps) {
         />
 
         {formIssues.length > 0 ? (
-          <div role="alert">
-            <strong>Vérifiez les paramètres :</strong>
-            <ul>{formIssues.map((issue) => <li key={issue}>{issue}</li>)}</ul>
+          <div
+            role="alert"
+            className="p-3.5 rounded-md bg-light-error-container/70 dark:bg-dark-error-container/40 border border-light-error/40 dark:border-dark-error/40 text-light-on-error-container dark:text-dark-on-error-container text-[13px]"
+          >
+            <strong className="font-semibold">Vérifiez les paramètres :</strong>
+            <ul className="mt-1.5 list-disc list-inside space-y-0.5">
+              {formIssues.map((issue) => (
+                <li key={issue}>{issue}</li>
+              ))}
+            </ul>
           </div>
         ) : null}
 
-        <button type="button" disabled={!canSimulate} onClick={() => void handleSimulate()}>
-          {requestState.status === "loading" ? "Simulation en cours…" : "Lancer la simulation"}
-        </button>
-        <p>
-          Le bouton appelle <code>POST /simulate</code> (contrat v1.0). Tant que l’endpoint n’est pas
-          implémenté par le responsable principal, le serveur peut refuser la requête : aucun résultat
-          n’est alors affiché.
-        </p>
+        <div className="pt-4 border-t border-light-outline-variant dark:border-dark-outline-variant flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <button
+            type="button"
+            disabled={!canSimulate}
+            onClick={() => void handleSimulate()}
+            className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-md bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-[13.5px] font-semibold hover:opacity-90 transition-opacity disabled:opacity-50 whitespace-nowrap cursor-pointer"
+          >
+            {requestState.status === "loading" ? (
+              <Loader2 className="w-4 h-4 animate-spin" aria-hidden="true" />
+            ) : (
+              <Play className="w-4 h-4" aria-hidden="true" />
+            )}
+            <span>{requestState.status === "loading" ? "Simulation en cours…" : "Lancer la simulation"}</span>
+          </button>
+          <p className="text-[12px] text-light-on-surface-variant dark:text-dark-on-surface-variant">
+            Le bouton appelle <code className="px-1 py-0.5 rounded bg-light-surface-container-high dark:bg-dark-surface-container-high">POST /simulate</code> (contrat v1.0). En cas de refus métier ou
+            d’indisponibilité du serveur, aucun résultat n’est affiché.
+          </p>
+        </div>
       </section>
 
-      {requestState.status === "loading" ? <p role="status">Simulation en cours, veuillez patienter…</p> : null}
+      {requestState.status === "loading" ? (
+        <p
+          role="status"
+          className="flex items-center gap-2.5 p-4 rounded-lg border border-light-primary/40 dark:border-dark-primary/40 bg-light-surface-container-low dark:bg-dark-surface-container-low text-[13.5px] text-light-primary dark:text-dark-primary"
+        >
+          <Loader2 className="w-4 h-4 animate-spin shrink-0" aria-hidden="true" />
+          <span>Simulation en cours, veuillez patienter…</span>
+        </p>
+      ) : null}
 
       {businessError ? (
-        <div role="alert">
-          <strong>Le moteur a refusé ce modèle :</strong> {businessError}
-          <p>Aucun diagramme n’est affiché pour une erreur métier.</p>
+        <div
+          role="alert"
+          className="p-4 rounded-lg bg-light-error-container/70 dark:bg-dark-error-container/40 border border-light-error/40 dark:border-dark-error/40 text-light-on-error-container dark:text-dark-on-error-container text-[13.5px]"
+        >
+          <div className="flex items-start gap-2">
+            <AlertCircle className="w-4 h-4 mt-0.5 shrink-0" aria-hidden="true" />
+            <div>
+              <strong>Le moteur a refusé ce modèle :</strong> {businessError}
+              <p className="mt-1 text-[12.5px] opacity-90">Aucun diagramme n’est affiché pour une erreur métier.</p>
+            </div>
+          </div>
         </div>
       ) : null}
 
       {requestState.status === "error" ? (
-        <div role="alert">
-          <strong>La simulation n’a pas pu aboutir :</strong> {requestState.error.message}
-          {requestState.error.httpStatus ? <span> (HTTP {requestState.error.httpStatus})</span> : null}
-          <p>Vérifiez que le backend est démarré et que l’endpoint <code>/simulate</code> est disponible, puis réessayez.</p>
+        <div
+          role="alert"
+          className="p-4 rounded-lg bg-light-error-container/70 dark:bg-dark-error-container/40 border border-light-error/40 dark:border-dark-error/40 text-light-on-error-container dark:text-dark-on-error-container text-[13.5px]"
+        >
+          <div className="flex items-start gap-2">
+            <AlertCircle className="w-4 h-4 mt-0.5 shrink-0" aria-hidden="true" />
+            <div>
+              <strong>La simulation n’a pas pu aboutir :</strong> {requestState.error.message}
+              {requestState.error.httpStatus ? <span> (HTTP {requestState.error.httpStatus})</span> : null}
+              <p className="mt-1 text-[12.5px] opacity-90">
+                Vérifiez que le backend est démarré et que l’endpoint <code>/simulate</code> est disponible, puis réessayez.
+              </p>
+            </div>
+          </div>
         </div>
       ) : null}
 

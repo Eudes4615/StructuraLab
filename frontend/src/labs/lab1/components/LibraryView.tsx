@@ -7,7 +7,6 @@ import {
   Sparkles,
 } from 'lucide-react';
 import type { LibraryDocument } from '../types';
-import { StatusBadge } from './Badges';
 
 type CategoryFilter = 'all' | 'papers' | 'standards' | 'docs' | 'notes';
 
@@ -98,7 +97,9 @@ export function LibraryView({
           })}
         </div>
 
-        <StatusBadge variant="warning" label="Illustrative Sample Catalog" />
+        <span className="font-mono text-xs text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">
+          {documents.length} Reference Sources
+        </span>
       </section>
 
       {/* Main Split: Catalog List (7 cols) + Document Preview & Citations (5 cols) */}

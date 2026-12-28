@@ -733,7 +733,7 @@ export const ObservabilityView: React.FC<ObservabilityProps> = ({ isDark }) => {
                   backgroundColor: isDark ? '#171F33' : '#FFFFFF',
                   border: `1px solid ${gridColor}`,
                   fontSize: 12,
-                  fontFamily: 'Space Mono, monospace',
+                  fontFamily: 'JetBrains Mono, monospace',
                 }}
               />
               <Legend wrapperStyle={{ fontSize: 12 }} />

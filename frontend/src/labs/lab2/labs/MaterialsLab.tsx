@@ -318,7 +318,7 @@ export const MaterialsLab: React.FC<MaterialsLabProps> = ({
                 textAnchor="end"
                 fill={axisStroke}
                 fontSize="11"
-                fontFamily="Space Mono, monospace"
+                fontFamily="JetBrains Mono, monospace"
               >
                 {Math.round(val)}
               </text>
@@ -337,7 +337,7 @@ export const MaterialsLab: React.FC<MaterialsLabProps> = ({
                 textAnchor="middle"
                 fill={axisStroke}
                 fontSize="11"
-                fontFamily="Space Mono, monospace"
+                fontFamily="JetBrains Mono, monospace"
               >
                 {val.toFixed(1)}
               </text>
@@ -356,7 +356,7 @@ export const MaterialsLab: React.FC<MaterialsLabProps> = ({
           textAnchor="middle"
           fill={axisStroke}
           fontSize="11"
-          fontFamily="Space Mono, monospace"
+          fontFamily="JetBrains Mono, monospace"
         >
           Engineering Strain ε (%)
         </text>
@@ -366,7 +366,7 @@ export const MaterialsLab: React.FC<MaterialsLabProps> = ({
           textAnchor="middle"
           fill={axisStroke}
           fontSize="11"
-          fontFamily="Space Mono, monospace"
+          fontFamily="JetBrains Mono, monospace"
           transform={`rotate(-90 14 ${padT + plotH / 2})`}
         >
           Stress σ (MPa)
@@ -400,7 +400,7 @@ export const MaterialsLab: React.FC<MaterialsLabProps> = ({
               y={padT + 14}
               fill={tertiaryHex}
               fontSize="10"
-              fontFamily="Space Mono, monospace"
+              fontFamily="JetBrains Mono, monospace"
             >
               ε_u={result.considereStrainPct.toFixed(1)}%
             </text>
@@ -543,8 +543,8 @@ export const MaterialsLab: React.FC<MaterialsLabProps> = ({
                     <line x1="580" y1="140" x2="622" y2="140" />
                     <polygon points="622,140 612,134 612,146" />
                   </g>
-                  <text x="16" y="126" fill={tertiaryHex} fontSize="11" fontFamily="Space Mono, monospace">P</text>
-                  <text x="612" y="126" fill={tertiaryHex} fontSize="11" fontFamily="Space Mono, monospace">P</text>
+                  <text x="16" y="126" fill={tertiaryHex} fontSize="11" fontFamily="JetBrains Mono, monospace">P</text>
+                  <text x="612" y="126" fill={tertiaryHex} fontSize="11" fontFamily="JetBrains Mono, monospace">P</text>
 
                   {/* Dogbone specimen silhouette */}
                   <path
@@ -575,21 +575,21 @@ export const MaterialsLab: React.FC<MaterialsLabProps> = ({
                   <line x1="226" y1="232" x2="414" y2="232" stroke={surfaceStroke} strokeWidth="1.2" />
                   <line x1="226" y1="222" x2="226" y2="242" stroke={surfaceStroke} strokeWidth="1.2" />
                   <line x1="414" y1="222" x2="414" y2="242" stroke={surfaceStroke} strokeWidth="1.2" />
-                  <text x="320" y="250" textAnchor="middle" fill={surfaceStroke} fontSize="11" fontFamily="Space Mono, monospace">
+                  <text x="320" y="250" textAnchor="middle" fill={surfaceStroke} fontSize="11" fontFamily="JetBrains Mono, monospace">
                     L₀ = {params.gaugeLength.toFixed(1)} mm (Gauge Length)
                   </text>
 
                   {/* Width dimension w */}
                   <line x1="320" y1={140 - params.gaugeWidth * 2.1} x2="320" y2={140 + params.gaugeWidth * 2.1} stroke={tertiaryHex} strokeWidth="1.2" strokeDasharray="3 2" />
-                  <text x="326" y="144" fill={tertiaryHex} fontSize="11" fontFamily="Space Mono, monospace">
+                  <text x="326" y="144" fill={tertiaryHex} fontSize="11" fontFamily="JetBrains Mono, monospace">
                     w = {params.gaugeWidth.toFixed(1)} mm
                   </text>
 
                   {/* Fillet callout */}
-                  <text x="195" y="64" textAnchor="middle" fill={axisStroke} fontSize="10" fontFamily="Space Mono, monospace">
+                  <text x="195" y="64" textAnchor="middle" fill={axisStroke} fontSize="10" fontFamily="JetBrains Mono, monospace">
                     R12.5 · K_t = {result.ktFillet.toFixed(2)}
                   </text>
-                  <text x="320" y="40" textAnchor="middle" fill={axisStroke} fontSize="11" fontFamily="Space Mono, monospace">
+                  <text x="320" y="40" textAnchor="middle" fill={axisStroke} fontSize="11" fontFamily="JetBrains Mono, monospace">
                     t = {params.thickness.toFixed(1)} mm · Subsize Flat Plate (ASTM E8/E8M)
                   </text>
                 </svg>
@@ -617,7 +617,7 @@ export const MaterialsLab: React.FC<MaterialsLabProps> = ({
                   })}
                   <rect x="14" y="218" width="160" height="28" rx="3" fill={isDark ? 'rgba(6,14,32,0.85)' : 'rgba(255,255,255,0.9)'} stroke={gridStroke} />
                   <line x1="26" y1="234" x2="86" y2="234" stroke={surfaceStroke} strokeWidth="2.5" />
-                  <text x="94" y="238" fill={surfaceStroke} fontSize="11" fontFamily="Space Mono, monospace">
+                  <text x="94" y="238" fill={surfaceStroke} fontSize="11" fontFamily="JetBrains Mono, monospace">
                     {Math.round(params.meanGrainUm * 2)} μm
                   </text>
                 </svg>
@@ -663,16 +663,16 @@ export const MaterialsLab: React.FC<MaterialsLabProps> = ({
                           Array.from({ length: 18 }).map((_, k) => (
                             <line key={k} x1={114 + k * 24} y1={y + 20} x2={96 + k * 24} y2={y + 2} stroke={ply.color} strokeWidth="1" />
                           ))}
-                        <text x="76" y={y + 15} textAnchor="end" fill={axisStroke} fontSize="10" fontFamily="Space Mono, monospace">
+                        <text x="76" y={y + 15} textAnchor="end" fill={axisStroke} fontSize="10" fontFamily="JetBrains Mono, monospace">
                           P{idx + 1}
                         </text>
-                        <text x="556" y={y + 15} fill={surfaceStroke} fontSize="10" fontFamily="Space Mono, monospace">
+                        <text x="556" y={y + 15} fill={surfaceStroke} fontSize="10" fontFamily="JetBrains Mono, monospace">
                           {ply.deg}
                         </text>
                       </g>
                     );
                   })}
-                  <text x="314" y="264" textAnchor="middle" fill={axisStroke} fontSize="11" fontFamily="Space Mono, monospace">
+                  <text x="314" y="264" textAnchor="middle" fill={axisStroke} fontSize="11" fontFamily="JetBrains Mono, monospace">
                     Symmetric Layup [0° / ±45° / 90°]_s · Total t = {params.thickness.toFixed(1)} mm
                   </text>
                 </svg>
@@ -1119,19 +1119,19 @@ export const MaterialsLab: React.FC<MaterialsLabProps> = ({
                   {[0, -2, -4, -6, -8, -10].map((v) => (
                     <g key={v}>
                       <line x1={padL} y1={toRY(v)} x2={resW - padR} y2={toRY(v)} stroke={gridStroke} strokeWidth="1" />
-                      <text x={padL - 8} y={toRY(v) + 4} textAnchor="end" fill={axisStroke} fontSize="11" fontFamily="Space Mono, monospace">
+                      <text x={padL - 8} y={toRY(v) + 4} textAnchor="end" fill={axisStroke} fontSize="11" fontFamily="JetBrains Mono, monospace">
                         1e{v}
                       </text>
                     </g>
                   ))}
                   {/* Tolerance threshold */}
                   <line x1={padL} y1={toRY(-8)} x2={resW - padR} y2={toRY(-8)} stroke={successHex} strokeWidth="1.2" strokeDasharray="5 4" />
-                  <text x={resW - padR - 4} y={toRY(-8) - 5} textAnchor="end" fill={successHex} fontSize="10" fontFamily="Space Mono, monospace">
+                  <text x={resW - padR - 4} y={toRY(-8) - 5} textAnchor="end" fill={successHex} fontSize="10" fontFamily="JetBrains Mono, monospace">
                     tol = 1e-8
                   </text>
 
                   {[1, 2, 3, 4, 5].map((s) => (
-                    <text key={s} x={toRX(s)} y={resH - 10} textAnchor="middle" fill={axisStroke} fontSize="11" fontFamily="Space Mono, monospace">
+                    <text key={s} x={toRX(s)} y={resH - 10} textAnchor="middle" fill={axisStroke} fontSize="11" fontFamily="JetBrains Mono, monospace">
                       Iter {s}
                     </text>
                   ))}
@@ -1398,7 +1398,7 @@ export const MaterialsLab: React.FC<MaterialsLabProps> = ({
                     strokeWidth="1.5"
                   />
                   <line x1="190" y1="16" x2="190" y2="104" stroke={contourColor} strokeWidth="1" strokeDasharray="3 3" />
-                  <text x="190" y="114" textAnchor="middle" fill={axisStroke} fontSize="10" fontFamily="Space Mono, monospace">
+                  <text x="190" y="114" textAnchor="middle" fill={axisStroke} fontSize="10" fontFamily="JetBrains Mono, monospace">
                     {neckFactor > 0.02
                       ? `Localized Neck (-${(neckFactor * 100).toFixed(1)}% width)`
                       : 'Uniform Gauge Deformation'}
@@ -1421,8 +1421,8 @@ export const MaterialsLab: React.FC<MaterialsLabProps> = ({
                   {/* Axes */}
                   <line x1="26" y1={cy} x2={ellW - 22} y2={cy} stroke={axisStroke} strokeWidth="1.1" />
                   <line x1={cx} y1="14" x2={cx} y2={ellH - 18} stroke={axisStroke} strokeWidth="1.1" />
-                  <text x={ellW - 18} y={cy + 4} fill={axisStroke} fontSize="10" fontFamily="Space Mono, monospace">σ₁</text>
-                  <text x={cx + 6} y="20" fill={axisStroke} fontSize="10" fontFamily="Space Mono, monospace">σ₂</text>
+                  <text x={ellW - 18} y={cy + 4} fill={axisStroke} fontSize="10" fontFamily="JetBrains Mono, monospace">σ₁</text>
+                  <text x={cx + 6} y="20" fill={axisStroke} fontSize="10" fontFamily="JetBrains Mono, monospace">σ₂</text>
 
                   {/* Tresca inner hexagon */}
                   <polygon
@@ -1444,7 +1444,7 @@ export const MaterialsLab: React.FC<MaterialsLabProps> = ({
                   {/* Uniaxial loading path */}
                   <line x1={cx} y1={cy} x2={probeDotX} y2={probeDotY} stroke={contourColor} strokeWidth="2" />
                   <circle cx={probeDotX} cy={probeDotY} r="5" fill={contourColor} stroke={isDark ? '#0B1326' : '#FFFFFF'} strokeWidth="1.5" />
-                  <text x={Math.min(ellW - 58, probeDotX + 6)} y={cy - 10} fill={contourColor} fontSize="10" fontFamily="Space Mono, monospace">
+                  <text x={Math.min(ellW - 58, probeDotX + 6)} y={cy - 10} fill={contourColor} fontSize="10" fontFamily="JetBrains Mono, monospace">
                     {(probeNorm).toFixed(2)}·σ_y
                   </text>
                 </svg>
@@ -1600,7 +1600,7 @@ export const MaterialsLab: React.FC<MaterialsLabProps> = ({
               return (
                 <g key={`cy-${f}`}>
                   <line x1={cPadL} y1={toCY(val)} x2={compW - cPadR} y2={toCY(val)} stroke={gridStroke} />
-                  <text x={cPadL - 8} y={toCY(val) + 4} textAnchor="end" fill={axisStroke} fontSize="11" fontFamily="Space Mono, monospace">
+                  <text x={cPadL - 8} y={toCY(val) + 4} textAnchor="end" fill={axisStroke} fontSize="11" fontFamily="JetBrains Mono, monospace">
                     {Math.round(val)}
                   </text>
                 </g>
@@ -1611,7 +1611,7 @@ export const MaterialsLab: React.FC<MaterialsLabProps> = ({
               return (
                 <g key={`cx-${f}`}>
                   <line x1={toCX(val)} y1={cPadT} x2={toCX(val)} y2={cPadT + cPlotH} stroke={gridStroke} />
-                  <text x={toCX(val)} y={compH - 18} textAnchor="middle" fill={axisStroke} fontSize="11" fontFamily="Space Mono, monospace">
+                  <text x={toCX(val)} y={compH - 18} textAnchor="middle" fill={axisStroke} fontSize="11" fontFamily="JetBrains Mono, monospace">
                     {val.toFixed(1)}%
                   </text>
                 </g>

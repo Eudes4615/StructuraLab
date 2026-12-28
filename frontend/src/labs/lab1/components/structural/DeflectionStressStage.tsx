@@ -152,7 +152,7 @@ export function DeflectionStressStage({
                 <text
                   x={pHot.sx + 16}
                   y={pHot.sy - 10}
-                  fontFamily="Space Mono, monospace"
+                  fontFamily="JetBrains Mono, monospace"
                   fontSize="11"
                   fill="currentColor"
                   className="text-light-tertiary dark:text-dark-tertiary"
@@ -163,7 +163,7 @@ export function DeflectionStressStage({
                   x={pDef.sx}
                   y={pDef.sy + 34}
                   textAnchor="middle"
-                  fontFamily="Space Mono, monospace"
+                  fontFamily="JetBrains Mono, monospace"
                   fontSize="11"
                   fill="currentColor"
                   className="text-light-success dark:text-dark-success"
@@ -177,7 +177,7 @@ export function DeflectionStressStage({
           {/* Legend */}
           <rect x="60" y="276" width="260" height="12" rx="3" fill="url(#stressGradLive)" />
           <g
-            fontFamily="Space Mono, monospace"
+            fontFamily="JetBrains Mono, monospace"
             fontSize="10"
             fill="currentColor"
             className="text-light-on-surface-variant dark:text-dark-on-surface-variant"

@@ -644,7 +644,7 @@ export const ExperimentalView: React.FC<ExperimentalProps> = ({
                       backgroundColor: isDark ? '#171F33' : '#FFFFFF',
                       border: `1px solid ${gridColor}`,
                       fontSize: 12,
-                      fontFamily: 'Space Mono, monospace',
+                      fontFamily: 'JetBrains Mono, monospace',
                     }}
                   />
                   <Legend wrapperStyle={{ fontSize: 11 }} />
@@ -671,7 +671,7 @@ export const ExperimentalView: React.FC<ExperimentalProps> = ({
                       backgroundColor: isDark ? '#171F33' : '#FFFFFF',
                       border: `1px solid ${gridColor}`,
                       fontSize: 12,
-                      fontFamily: 'Space Mono, monospace',
+                      fontFamily: 'JetBrains Mono, monospace',
                     }}
                   />
                   <Scatter name="Échantillons LHS" data={lhsPoints} fill={primaryColor} fillOpacity={0.85} />
@@ -856,7 +856,7 @@ export const ComparativeAnalysisView: React.FC<ComparativeProps> = ({ isDark }) 
                   backgroundColor: isDark ? '#171F33' : '#FFFFFF',
                   border: `1px solid ${gridColor}`,
                   fontSize: 12,
-                  fontFamily: 'Space Mono, monospace',
+                  fontFamily: 'JetBrains Mono, monospace',
                 }}
               />
               <Legend wrapperStyle={{ fontSize: 12 }} />
@@ -908,7 +908,7 @@ export const ComparativeAnalysisView: React.FC<ComparativeProps> = ({ isDark }) 
                   backgroundColor: isDark ? '#171F33' : '#FFFFFF',
                   border: `1px solid ${gridColor}`,
                   fontSize: 12,
-                  fontFamily: 'Space Mono, monospace',
+                  fontFamily: 'JetBrains Mono, monospace',
                 }}
               />
               <Area

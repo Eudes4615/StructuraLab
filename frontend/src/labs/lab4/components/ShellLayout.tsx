@@ -1,9 +1,9 @@
 import React, { useState } from 'react';
 import {
-  Compass,
   LayoutDashboard,
   Menu,
   Moon,
+  ShieldCheck,
   Sun,
   X,
   CheckCircle2,
@@ -82,7 +82,7 @@ export const ShellLayout: React.FC<ShellLayoutProps> = ({
         />
       )}
 
-      {/* Left Sidebar (exact Stitch architecture) */}
+      {/* Left Sidebar */}
       <aside
         id="app-sidebar"
         className={`${
@@ -90,19 +90,19 @@ export const ShellLayout: React.FC<ShellLayoutProps> = ({
         } lg:flex lg:w-64 lg:shrink-0 lg:sticky lg:top-12 lg:h-[calc(100vh-3rem)] flex-col justify-between bg-light-surface-container-low dark:bg-dark-surface-container-low border-r border-light-outline-variant dark:border-dark-outline-variant transition-colors`}
       >
         <div className="flex flex-col gap-3 p-4 overflow-y-auto">
-          {/* Brand Block */}
+          {/* Workspace Context Header */}
           <div className="flex items-center justify-between gap-2 pb-3 border-b border-light-outline-variant dark:border-dark-outline-variant">
             <button
               type="button"
               onClick={() => handleSelectView('dashboard')}
-              className="flex items-center gap-2.5 text-left focus-visible:outline-2 focus-visible:outline-offset-2 rounded"
+              className="flex items-center gap-2.5 text-left focus-visible:outline-2 focus-visible:outline-offset-2 rounded cursor-pointer"
             >
-              <div className="w-8 h-8 rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary flex items-center justify-center shrink-0">
-                <Compass className="w-4.5 h-4.5" strokeWidth={2.2} aria-hidden="true" />
+              <div className="w-7 h-7 rounded-md bg-light-success/12 dark:bg-dark-success/15 text-light-success dark:text-dark-success flex items-center justify-center shrink-0">
+                <ShieldCheck className="w-4 h-4" strokeWidth={2.2} aria-hidden="true" />
               </div>
               <div className="flex flex-col min-w-0">
-                <span className="font-headline text-[16px] font-bold leading-tight tracking-tight whitespace-nowrap">
-                  StructuraLab
+                <span className="font-headline text-[14px] font-bold leading-tight tracking-tight whitespace-nowrap">
+                  Validation &amp; V&amp;V
                 </span>
                 <span className="font-mono text-[11px] leading-tight text-light-on-surface-variant dark:text-dark-on-surface-variant whitespace-nowrap">
                   Espace Transversal
@@ -125,7 +125,7 @@ export const ShellLayout: React.FC<ShellLayoutProps> = ({
               type="button"
               onClick={() => handleSelectView('dashboard')}
               aria-current={activeView === 'dashboard' ? 'page' : undefined}
-              className={`w-full flex items-center gap-3 px-3 py-2 rounded text-[13px] transition-colors whitespace-nowrap text-left cursor-pointer ${
+              className={`w-full flex items-center gap-3 px-3 py-2 rounded-md text-[13px] transition-colors whitespace-nowrap text-left cursor-pointer ${
                 activeView === 'dashboard'
                   ? 'bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-primary dark:text-dark-primary font-semibold'
                   : 'text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container font-medium'
@@ -145,7 +145,7 @@ export const ShellLayout: React.FC<ShellLayoutProps> = ({
                   type="button"
                   onClick={() => handleSelectView(item.id)}
                   aria-current={isActive ? 'page' : undefined}
-                  className={`w-full flex items-center justify-between gap-2 px-3 py-1.5 rounded text-[12.5px] transition-colors whitespace-nowrap text-left cursor-pointer ${
+                  className={`w-full flex items-center justify-between gap-2 px-3 py-1.5 rounded-md text-[12.5px] transition-colors whitespace-nowrap text-left cursor-pointer ${
                     isActive
                       ? 'bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-primary dark:text-dark-primary font-semibold'
                       : 'text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container font-normal'
@@ -172,47 +172,44 @@ export const ShellLayout: React.FC<ShellLayoutProps> = ({
       {/* Main Content Area */}
       <div className="flex-1 flex flex-col min-w-0">
         {/* Top Header */}
-        <header className="h-14 shrink-0 px-4 sm:px-6 bg-light-surface-container-low dark:bg-dark-surface-container-low border-b border-light-outline-variant dark:border-dark-outline-variant flex items-center justify-between gap-4 sticky top-12 z-30">
+        <header className="h-13 shrink-0 px-4 sm:px-6 bg-light-surface-container-low/95 dark:bg-dark-surface-container-low/95 backdrop-blur-sm border-b border-light-outline-variant dark:border-dark-outline-variant flex items-center justify-between gap-4 sticky top-12 z-30">
           <div className="flex items-center gap-3 min-w-0">
             <button
               type="button"
               aria-label="Basculer le menu"
               onClick={() => setMobileMenuOpen(true)}
-              className="lg:hidden inline-flex items-center justify-center w-9 h-9 rounded bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface shrink-0 cursor-pointer"
+              className="lg:hidden inline-flex items-center justify-center w-8 h-8 rounded-md bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface shrink-0 cursor-pointer"
             >
-              <Menu className="w-4.5 h-4.5" aria-hidden="true" />
+              <Menu className="w-4 h-4" aria-hidden="true" />
             </button>
-            <span className="font-title text-[14px] font-semibold truncate">
+            <span className="font-title text-[13.5px] font-semibold truncate">
               {VIEW_HEADERS[activeView]}
             </span>
           </div>
 
           <div className="flex items-center gap-3 shrink-0">
-            <span className="hidden md:inline-flex items-center px-2 py-1 rounded bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant font-mono text-[11px] text-light-on-surface-variant dark:text-dark-on-surface-variant whitespace-nowrap shrink-0">
-              Données d&apos;exemple illustratives
-            </span>
             <button
               type="button"
               onClick={onToggleTheme}
               aria-label={isDark ? 'Passer au thème clair' : 'Passer au thème sombre'}
-              className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface font-label text-[12px] font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-md bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface font-label text-[12px] font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer"
             >
               {isDark ? (
                 <>
                   <Sun className="w-3.5 h-3.5 text-dark-primary" aria-hidden="true" />
-                  <span>Clair</span>
+                  <span className="hidden sm:inline">Clair</span>
                 </>
               ) : (
                 <>
                   <Moon className="w-3.5 h-3.5 text-light-primary" aria-hidden="true" />
-                  <span>Sombre</span>
+                  <span className="hidden sm:inline">Sombre</span>
                 </>
               )}
             </button>
           </div>
         </header>
 
-        {/* Secondary Horizontal Quick-Switch Ribbon (exact Stitch pattern) */}
+        {/* Secondary Horizontal Quick-Switch Ribbon */}
         <div
           role="tablist"
           aria-label="Raccourcis transversaux"
@@ -227,7 +224,7 @@ export const ShellLayout: React.FC<ShellLayoutProps> = ({
                 type="button"
                 aria-selected={isActive}
                 onClick={() => handleSelectView(tab.id)}
-                className={`px-3 py-1 rounded font-label text-[12px] font-medium whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
+                className={`px-3 py-1 rounded-md font-label text-[12px] font-medium whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
                   isActive
                     ? 'bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary'
                     : 'text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high hover:text-light-on-surface dark:hover:text-dark-on-surface'

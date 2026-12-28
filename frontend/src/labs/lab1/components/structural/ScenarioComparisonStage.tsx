@@ -132,7 +132,7 @@ export function ScenarioComparisonStage({
             x="220"
             y="162"
             textAnchor="middle"
-            fontFamily="Space Mono, monospace"
+            fontFamily="JetBrains Mono, monospace"
             fontSize="11"
             fill="currentColor"
             className="text-light-tertiary dark:text-dark-tertiary"

@@ -299,7 +299,7 @@ export function LoadsMaterialsStage({
                           </g>
                         );
                       })}
-                      <text x={(x1 + x2) / 2} y={y - 38} textAnchor="middle" stroke="none" fontFamily="Space Mono, monospace" fontSize="10">
+                      <text x={(x1 + x2) / 2} y={y - 38} textAnchor="middle" stroke="none" fontFamily="JetBrains Mono, monospace" fontSize="10">
                         q = {Math.abs(ld.magnitude).toFixed(1)} kN/m
                       </text>
                     </g>
@@ -311,7 +311,7 @@ export function LoadsMaterialsStage({
                   <g key={ld.id}>
                     <line x1={px} y1={y - 46} x2={px} y2={y - 7} strokeWidth="2.5" />
                     <polygon points={`${px - 5},${y - 11} ${px + 5},${y - 11} ${px},${y - 2}`} />
-                    <text x={px} y={y - 53} textAnchor="middle" stroke="none" fontFamily="Space Mono, monospace" fontSize="10">
+                    <text x={px} y={y - 53} textAnchor="middle" stroke="none" fontFamily="JetBrains Mono, monospace" fontSize="10">
                       P = {Math.abs(ld.magnitude).toFixed(1)} kN
                     </text>
                   </g>
@@ -324,7 +324,7 @@ export function LoadsMaterialsStage({
               return (
                 <g key={ld.id}>
                   <path d={`M ${cx - 12} ${cy - 12} A 14 14 0 1 1 ${cx + 12} ${cy - 12}`} fill="none" strokeWidth="2" />
-                  <text x={cx} y={cy + 24} textAnchor="middle" stroke="none" fontFamily="Space Mono, monospace" fontSize="9">
+                  <text x={cx} y={cy + 24} textAnchor="middle" stroke="none" fontFamily="JetBrains Mono, monospace" fontSize="9">
                     M={ld.magnitude.toFixed(0)} kN·m
                   </text>
                 </g>

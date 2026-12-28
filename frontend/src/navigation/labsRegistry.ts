@@ -79,14 +79,16 @@ export const LAB5_ROUTES: readonly Lab5Route[] = [
 
 export interface UnifiedLabEntry {
   id: 'lab1' | 'lab2' | 'lab3' | 'lab4' | 'lab5' | 'mvp';
+  index: string;
   code: string;
+  domain: string;
   title: string;
   shortTitle: string;
   path: string;
   defaultPath: string;
   summary: string;
-  accentClass: string;
-  badgeClass: string;
+  codeToneClass: string;
+  hoverBorderClass: string;
   quickLinks: Array<{ label: string; to: string }>;
   note?: string;
 }
@@ -94,15 +96,17 @@ export interface UnifiedLabEntry {
 export const UNIFIED_LABS: readonly UnifiedLabEntry[] = [
   {
     id: 'lab1',
+    index: '01',
     code: 'LAB 1',
+    domain: 'Mécanique des structures',
     title: 'Mécanique des structures & Workbench',
     shortTitle: 'Lab 1 · Structures',
     path: '/lab1',
     defaultPath: '/lab1/lab-structural',
     summary:
       'Solveur éléments finis 2D déterministe (N/V/M, contraintes Von Mises, déformée), comparaison de scénarios, projets, bibliothèque scientifique et tuteur IA.',
-    accentClass: 'border-l-4 border-l-light-primary dark:border-l-dark-primary',
-    badgeClass: 'bg-light-primary/10 text-light-primary dark:bg-dark-primary/15 dark:text-dark-primary',
+    codeToneClass: 'text-light-primary dark:text-dark-primary',
+    hoverBorderClass: 'hover:border-light-primary/60 dark:hover:border-dark-primary/60',
     quickLinks: [
       { label: 'Labo structures', to: '/lab1/lab-structural' },
       { label: 'Tableau de bord', to: '/lab1/dashboard' },
@@ -114,15 +118,17 @@ export const UNIFIED_LABS: readonly UnifiedLabEntry[] = [
   },
   {
     id: 'lab2',
+    index: '02',
     code: 'LAB 2',
+    domain: 'Multi-physique appliquée',
     title: 'Géotechnique, Hydraulique & Matériaux',
     shortTitle: 'Lab 2 · Multi-physique',
     path: '/lab2',
     defaultPath: '/lab2/geotech',
     summary:
       'Workbench 5 étapes pour la stabilité de pente (Bishop/Mohr-Coulomb), l’hydraulique à surface libre (Manning/Froude) et les lois de comportement matériaux.',
-    accentClass: 'border-l-4 border-l-light-tertiary dark:border-l-dark-tertiary',
-    badgeClass: 'bg-light-tertiary/10 text-light-tertiary dark:bg-dark-tertiary/15 dark:text-dark-tertiary',
+    codeToneClass: 'text-light-tertiary dark:text-dark-tertiary',
+    hoverBorderClass: 'hover:border-light-tertiary/60 dark:hover:border-dark-tertiary/60',
     quickLinks: [
       { label: 'Géotechnique', to: '/lab2/geotech' },
       { label: 'Hydraulique', to: '/lab2/hydraulics' },
@@ -133,15 +139,17 @@ export const UNIFIED_LABS: readonly UnifiedLabEntry[] = [
   },
   {
     id: 'lab3',
+    index: '03',
     code: 'LAB 3',
+    domain: 'Pédagogie scientifique',
     title: 'Apprentissage adaptatif & Sciences',
     shortTitle: 'Lab 3 · Pédagogie',
     path: '/lab3',
     defaultPath: '/lab3/adaptive-hub',
     summary:
       'Hub d’apprentissage adaptatif, diagnostic cognitif, exercices, graphe des connaissances, espace enseignant et 5 laboratoires (Maths, Physique, Robotique, HPC, Mécanique).',
-    accentClass: 'border-l-4 border-l-light-secondary dark:border-l-dark-secondary',
-    badgeClass: 'bg-light-secondary/10 text-light-secondary dark:bg-dark-secondary/15 dark:text-dark-secondary',
+    codeToneClass: 'text-light-secondary dark:text-dark-secondary',
+    hoverBorderClass: 'hover:border-light-secondary/60 dark:hover:border-dark-secondary/60',
     quickLinks: [
       { label: 'Hub adaptatif', to: '/lab3/adaptive-hub' },
       { label: 'Diagnostic', to: '/lab3/diagnostic' },
@@ -152,15 +160,17 @@ export const UNIFIED_LABS: readonly UnifiedLabEntry[] = [
   },
   {
     id: 'lab4',
+    index: '04',
     code: 'LAB 4',
+    domain: 'Vérification & Validation',
     title: 'Espace transversal & Validation V&V',
     shortTitle: 'Lab 4 · Validation',
     path: '/lab4',
     defaultPath: '/lab4/dashboard',
     summary:
       'Validation scientifique NAFEMS, historique reproductible des expériences, imports/exports (STEP, Gmsh, VTK, HDF5), notifications, profil SI et documentation.',
-    accentClass: 'border-l-4 border-l-light-success dark:border-l-dark-success',
-    badgeClass: 'bg-light-success/10 text-light-success dark:bg-dark-success/15 dark:text-dark-success',
+    codeToneClass: 'text-light-success dark:text-dark-success',
+    hoverBorderClass: 'hover:border-light-success/60 dark:hover:border-dark-success/60',
     quickLinks: [
       { label: 'Tableau de bord', to: '/lab4/dashboard' },
       { label: 'Validation V&V', to: '/lab4/validation' },
@@ -171,15 +181,17 @@ export const UNIFIED_LABS: readonly UnifiedLabEntry[] = [
   },
   {
     id: 'lab5',
+    index: '05',
     code: 'LAB 5',
+    domain: 'Recherche & Gouvernance',
     title: 'Recherche, Pédagogie & Gouvernance IA',
     shortTitle: 'Lab 5 · Gouvernance',
     path: '/lab5',
     defaultPath: '/lab5/researcher-dashboard',
     summary:
       'Tableau de bord chercheur, analyse Sobol/comparative, rapports scientifiques, devoirs pédagogiques, administration, registre des moteurs/plugins et gouvernance IA.',
-    accentClass: 'border-l-4 border-l-sky-600 dark:border-l-sky-400',
-    badgeClass: 'bg-sky-600/10 text-sky-700 dark:bg-sky-400/15 dark:text-sky-300',
+    codeToneClass: 'text-sky-700 dark:text-sky-400',
+    hoverBorderClass: 'hover:border-sky-600/60 dark:hover:border-sky-400/60',
     quickLinks: [
       { label: 'Chercheur', to: '/lab5/researcher-dashboard' },
       { label: 'Analyse comparative', to: '/lab5/comparative' },
@@ -190,18 +202,20 @@ export const UNIFIED_LABS: readonly UnifiedLabEntry[] = [
   },
   {
     id: 'mvp',
+    index: '06',
     code: 'MVP v1.0',
+    domain: 'Contrat analytique SI',
     title: 'Laboratoire poutre API v1.0 & Exercice P4-A2',
     shortTitle: 'MVP Poutre',
     path: '/mvp',
     defaultPath: '/mvp',
     summary:
       'Interface initiale du dépôt reliée au contrat API v1.0 (POST /simulate), visualisations SVG V/M/déformée et exercice optionnel à trous SS-01 → C-02.',
-    accentClass: 'border-l-4 border-l-slate-500 dark:border-l-slate-400',
-    badgeClass: 'bg-slate-500/10 text-slate-700 dark:bg-slate-400/15 dark:text-slate-300',
+    codeToneClass: 'text-light-on-surface-variant dark:text-dark-on-surface-variant',
+    hoverBorderClass: 'hover:border-light-primary/60 dark:hover:border-dark-primary/60',
     quickLinks: [
       { label: 'Ouvrir le laboratoire MVP', to: '/mvp' },
     ],
-    note: 'Le bouton de simulation requiert un backend exposant POST /simulate (non implémenté dans backend/app/main.py).',
+    note: 'Relié aux endpoints backend POST /simulate et POST /tutor/ask (contrat v1.0).',
   },
 ];

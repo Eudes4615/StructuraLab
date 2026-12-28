@@ -229,15 +229,17 @@ export function AiTutorView({
   return (
     <div className="flex-1 flex flex-col min-w-0">
       {/* Tutor Role & Integrity Banner */}
-      <section className="px-4 lg:px-6 py-3 bg-light-surface-container dark:bg-dark-surface-container border-b border-light-outline-variant dark:border-dark-outline-variant flex flex-wrap items-center justify-between gap-3">
+      <section className="px-4 lg:px-6 py-3 bg-light-surface-container-low dark:bg-dark-surface-container-low border-b border-light-outline-variant dark:border-dark-outline-variant flex flex-wrap items-center justify-between gap-3">
         <div className="flex flex-wrap items-center gap-3">
           <StatusBadge variant="ai" label="AI Interpretation · Not a Solver" />
-          <p className="text-xs text-light-on-surface-variant dark:text-dark-on-surface-variant">
+          <p className="text-[12.5px] text-light-on-surface-variant dark:text-dark-on-surface-variant">
             All numerical values are computed by the deterministic FEA Kernel; AI Tutor explains physical phenomena and cites verified outputs.
           </p>
         </div>
 
-        <StatusBadge variant="warning" label="Live Solver Context Synced" />
+        <span className="font-mono text-[11.5px] text-light-primary dark:text-dark-primary whitespace-nowrap">
+          Run #{runNumber} · Context Synced
+        </span>
       </section>
 
       {/* Main Split: Conversation (8 cols) + Verified Experiment Context (4 cols) */}
@@ -249,38 +251,38 @@ export function AiTutorView({
               msg.role === 'user' ? (
                 <div
                   key={msg.id}
-                  className="flex flex-col gap-1.5 self-end max-w-2xl p-4 rounded-md bg-light-surface-container-high dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant"
+                  className="flex flex-col gap-1.5 self-end max-w-2xl p-4 rounded-lg bg-light-surface-container-high dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant"
                 >
                   <div className="flex items-center justify-between gap-4">
-                    <span className="text-xs font-medium text-light-primary dark:text-dark-primary">
+                    <span className="font-title text-xs font-semibold text-light-primary dark:text-dark-primary">
                       Dr. Elena Vance
                     </span>
-                    <span className="font-mono text-xs text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">
+                    <span className="font-mono text-[11.5px] text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">
                       {msg.timestamp}
                     </span>
                   </div>
-                  <p className="text-sm text-light-on-surface dark:text-dark-on-surface leading-relaxed">
+                  <p className="text-[14px] text-light-on-surface dark:text-dark-on-surface leading-relaxed">
                     {msg.text}
                   </p>
                 </div>
               ) : (
                 <article
                   key={msg.id}
-                  className={`flex flex-col gap-4 p-4 rounded-md bg-light-surface-container dark:bg-dark-surface-container border ${
+                  className={`flex flex-col gap-4 p-5 rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container-low border ${
                     msg.error
-                      ? 'border-light-error dark:border-dark-error'
-                      : 'border-light-secondary dark:border-dark-secondary'
+                      ? 'border-light-error/50 dark:border-dark-error/50'
+                      : 'border-light-secondary/45 dark:border-dark-secondary/45'
                   }`}
                 >
                   <header className="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-light-outline-variant dark:border-dark-outline-variant">
                     <div className="flex items-center gap-2">
                       {msg.error ? (
-                        <AlertCircle className="w-[18px] h-[18px] text-light-error dark:text-dark-error" />
+                        <AlertCircle className="w-4 h-4 text-light-error dark:text-dark-error" />
                       ) : (
-                        <Sparkles className="w-[18px] h-[18px] text-light-secondary dark:text-dark-secondary" />
+                        <Sparkles className="w-4 h-4 text-light-secondary dark:text-dark-secondary" />
                       )}
                       <span
-                        className={`text-sm font-semibold ${
+                        className={`font-title text-[13.5px] font-semibold ${
                           msg.error
                             ? 'text-light-error dark:text-dark-error'
                             : 'text-light-secondary dark:text-dark-secondary'
@@ -289,27 +291,27 @@ export function AiTutorView({
                         {msg.error ? 'Tutor Service Notice' : 'AI Scientific Interpretation'}
                       </span>
                     </div>
-                    <span className="font-mono text-xs text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                    <span className="font-mono text-[11.5px] text-light-on-surface-variant dark:text-dark-on-surface-variant">
                       {msg.contextLabel || msg.timestamp}
                     </span>
                   </header>
 
-                  <p className="text-sm text-light-on-surface dark:text-dark-on-surface max-w-prose leading-relaxed whitespace-pre-wrap">
+                  <p className="text-[14px] text-light-on-surface dark:text-dark-on-surface max-w-prose leading-relaxed whitespace-pre-wrap">
                     {msg.text}
                   </p>
 
                   {msg.equations && msg.equations.length > 0 && (
-                    <div className="p-3.5 rounded bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-2.5">
-                      <span className="text-xs font-medium text-light-on-surface-variant dark:text-dark-on-surface-variant uppercase tracking-wider">
+                    <div className="p-4 rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-3">
+                      <span className="font-title text-[12px] font-semibold text-light-on-surface-variant dark:text-dark-on-surface-variant">
                         Governing Equations &amp; Verified Values
                       </span>
-                      <div className="grid grid-cols-1 md:grid-cols-2 gap-3 font-mono text-xs">
+                      <div className="grid grid-cols-1 md:grid-cols-2 gap-4 font-mono text-[12px]">
                         {msg.equations.map((eq, idx) => (
-                          <div key={idx} className="flex flex-col gap-0.5">
+                          <div key={idx} className="flex flex-col gap-1">
                             <span className="text-light-on-surface-variant dark:text-dark-on-surface-variant">
                               {eq.label}
                             </span>
-                            <span className="text-light-primary dark:text-dark-primary font-semibold">
+                            <span className="text-light-primary dark:text-dark-primary font-semibold text-[12.5px]">
                               {eq.formula}
                             </span>
                             <span className="text-light-on-surface dark:text-dark-on-surface tabular-nums">
@@ -323,10 +325,10 @@ export function AiTutorView({
 
                   {msg.hints && msg.hints.length > 0 && (
                     <div className="flex flex-col gap-2">
-                      <span className="text-xs font-medium text-light-secondary dark:text-dark-secondary uppercase tracking-wider">
+                      <span className="font-title text-[12px] font-semibold text-light-secondary dark:text-dark-secondary">
                         Progressive Pedagogical Hints
                       </span>
-                      <div className="grid grid-cols-1 md:grid-cols-3 gap-2">
+                      <div className="grid grid-cols-1 md:grid-cols-3 gap-2.5">
                         {msg.hints.slice(0, 3).map((hint, idx) => {
                           const unlockedIdx = activeHintsByMsg[msg.id] ?? 0;
                           const isUnlocked = idx <= unlockedIdx;
@@ -340,14 +342,14 @@ export function AiTutorView({
                                   [msg.id]: Math.max(prev[msg.id] ?? 0, idx),
                                 }))
                               }
-                              className={`text-left p-3 rounded border flex flex-col gap-1 transition-colors ${
+                              className={`text-left p-3 rounded-md border flex flex-col gap-1 transition-colors cursor-pointer ${
                                 isUnlocked
-                                  ? 'bg-light-surface-container-high dark:bg-dark-surface-container-high border-light-secondary dark:border-dark-secondary'
-                                  : 'bg-light-surface-container-low dark:bg-dark-surface-container-low border-light-outline-variant dark:border-dark-outline-variant hover:border-light-secondary dark:hover:border-dark-secondary'
+                                  ? 'bg-light-surface-container-high dark:bg-dark-surface-container-high border-light-secondary/50 dark:border-dark-secondary/50'
+                                  : 'bg-light-surface-container dark:bg-dark-surface-container border-light-outline-variant dark:border-dark-outline-variant hover:border-light-secondary dark:hover:border-dark-secondary'
                               }`}
                             >
                               <span
-                                className={`font-mono text-xs ${
+                                className={`font-mono text-[11.5px] font-medium ${
                                   isUnlocked
                                     ? 'text-light-secondary dark:text-dark-secondary'
                                     : 'text-light-on-surface-variant dark:text-dark-on-surface-variant'
@@ -356,7 +358,7 @@ export function AiTutorView({
                                 Hint {idx + 1} · {isUnlocked ? 'Active' : 'Unlock'}
                               </span>
                               <span
-                                className={`text-xs leading-snug ${
+                                className={`text-[12.5px] leading-snug ${
                                   isUnlocked
                                     ? 'text-light-on-surface dark:text-dark-on-surface'
                                     : 'text-light-on-surface-variant dark:text-dark-on-surface-variant blur-[2px] select-none'
@@ -372,7 +374,7 @@ export function AiTutorView({
                   )}
 
                   {msg.citations && msg.citations.length > 0 && (
-                    <div className="flex flex-wrap items-center gap-2 pt-2.5 border-t border-light-outline-variant dark:border-dark-outline-variant">
+                    <div className="flex flex-wrap items-center gap-2 pt-3 border-t border-light-outline-variant dark:border-dark-outline-variant">
                       <span className="text-xs font-medium text-light-on-surface-variant dark:text-dark-on-surface-variant">
                         Citations:
                       </span>
@@ -381,7 +383,7 @@ export function AiTutorView({
                           key={idx}
                           type="button"
                           onClick={onOpenLibrary}
-                          className="px-2 py-0.5 rounded bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant font-mono text-xs text-light-primary dark:text-dark-primary hover:underline"
+                          className="px-2.5 py-1 rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant font-mono text-xs text-light-primary dark:text-dark-primary hover:underline cursor-pointer"
                         >
                           [{idx + 1}] {cite}
                         </button>
@@ -393,7 +395,7 @@ export function AiTutorView({
             )}
 
             {loading && (
-              <div className="flex items-center gap-2.5 p-4 rounded-md bg-light-surface-container dark:bg-dark-surface-container border border-light-secondary dark:border-dark-secondary text-sm text-light-secondary dark:text-dark-secondary">
+              <div className="flex items-center gap-2.5 p-4 rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-secondary/45 dark:border-dark-secondary/45 text-sm text-light-secondary dark:text-dark-secondary">
                 <Loader2 className="w-4 h-4 animate-spin shrink-0" />
                 <span>Interpreting verified solver outputs…</span>
               </div>
@@ -407,10 +409,10 @@ export function AiTutorView({
               e.preventDefault();
               void sendQuestion(input);
             }}
-            className="flex flex-col gap-2.5 p-3.5 rounded-md bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant"
+            className="flex flex-col gap-3 p-4 rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant"
           >
             {errorBanner && (
-              <div className="flex items-center gap-2 px-3 py-2 rounded bg-light-error-container dark:bg-dark-error-container text-light-on-error-container dark:text-dark-on-error-container text-xs">
+              <div className="flex items-center gap-2 px-3 py-2 rounded-md bg-light-error-container/75 dark:bg-dark-error-container/45 text-light-on-error-container dark:text-dark-error text-xs">
                 <AlertCircle className="w-4 h-4 shrink-0" />
                 <span>{errorBanner}</span>
               </div>
@@ -422,7 +424,7 @@ export function AiTutorView({
                   type="button"
                   disabled={loading}
                   onClick={() => void sendQuestion(prompt)}
-                  className="px-2.5 py-1 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface-variant dark:text-dark-on-surface-variant text-xs font-medium hover:text-light-on-surface dark:hover:text-dark-on-surface disabled:opacity-50 transition-colors"
+                  className="px-2.5 py-1 rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container text-light-on-surface-variant dark:text-dark-on-surface-variant text-xs font-medium hover:border-light-secondary dark:hover:border-dark-secondary hover:text-light-on-surface dark:hover:text-dark-on-surface disabled:opacity-50 transition-colors cursor-pointer whitespace-nowrap"
                 >
                   {prompt}
                 </button>
@@ -436,12 +438,12 @@ export function AiTutorView({
                 disabled={loading}
                 placeholder={`Ask about Run #${runNumber} results, equations, or physical assumptions...`}
                 aria-label="Ask AI Tutor a scientific question"
-                className="flex-1 min-w-0 px-3 py-2 rounded bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant text-sm text-light-on-surface dark:text-dark-on-surface placeholder:text-light-on-surface-variant dark:placeholder:text-dark-on-surface-variant focus:outline-none focus:ring-1 focus:ring-light-secondary dark:focus:ring-dark-secondary"
+                className="flex-1 min-w-0 px-3 py-2 rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant text-sm text-light-on-surface dark:text-dark-on-surface placeholder:text-light-on-surface-variant dark:placeholder:text-dark-on-surface-variant focus:outline-none focus:ring-1 focus:ring-light-secondary dark:focus:ring-dark-secondary"
               />
               <button
                 type="submit"
                 disabled={loading || !input.trim()}
-                className="shrink-0 inline-flex items-center justify-center gap-2 px-4 py-2 rounded bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container text-[13px] font-medium hover:opacity-90 disabled:opacity-50 transition-opacity whitespace-nowrap"
+                className="shrink-0 inline-flex items-center justify-center gap-2 px-4 py-2 rounded-md bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container text-[13px] font-medium hover:opacity-90 disabled:opacity-50 transition-opacity whitespace-nowrap cursor-pointer"
               >
                 <Send className="w-4 h-4" />
                 <span>Ask Tutor</span>
@@ -462,9 +464,9 @@ export function AiTutorView({
             <StatusBadge variant={badgeVariant} label={badgeLabel} />
           </div>
 
-          <div className="p-3.5 rounded bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-2.5">
+          <div className="p-4 rounded-md bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-2.5">
             <span className="font-mono text-xs text-light-primary dark:text-dark-primary">
-              {model.code} · Run #{runNumber} (FEA Kernel v2.4)
+              {model.code} · Run #{runNumber}
             </span>
             <span className="text-sm font-semibold text-light-on-surface dark:text-dark-on-surface">
               {model.name} — {section.name} ({material.name})
@@ -474,7 +476,7 @@ export function AiTutorView({
                 <span className="text-light-on-surface-variant dark:text-dark-on-surface-variant">
                   Max Mz
                 </span>
-                <span className="tabular-nums text-light-on-surface dark:text-dark-on-surface">
+                <span className="tabular-nums font-semibold text-light-on-surface dark:text-dark-on-surface">
                   {result.maxMomentSignedKNm.toFixed(1)} kN·m
                 </span>
               </div>
@@ -482,7 +484,7 @@ export function AiTutorView({
                 <span className="text-light-on-surface-variant dark:text-dark-on-surface-variant">
                   Max Vy
                 </span>
-                <span className="tabular-nums text-light-on-surface dark:text-dark-on-surface">
+                <span className="tabular-nums font-semibold text-light-on-surface dark:text-dark-on-surface">
                   {result.maxShearKN.toFixed(1)} kN
                 </span>
               </div>
@@ -490,7 +492,7 @@ export function AiTutorView({
                 <span className="text-light-on-surface-variant dark:text-dark-on-surface-variant">
                   Max δz
                 </span>
-                <span className="tabular-nums text-light-success dark:text-dark-success">
+                <span className="tabular-nums font-semibold text-light-success dark:text-dark-success">
                   {result.maxDeflectionMm.toFixed(1)} mm
                 </span>
               </div>
@@ -498,7 +500,7 @@ export function AiTutorView({
                 <span className="text-light-on-surface-variant dark:text-dark-on-surface-variant">
                   Buckling λcr
                 </span>
-                <span className="tabular-nums text-light-success dark:text-dark-success">
+                <span className="tabular-nums font-semibold text-light-success dark:text-dark-success">
                   {result.bucklingFactor.toFixed(2)}
                 </span>
               </div>
@@ -506,16 +508,16 @@ export function AiTutorView({
           </div>
 
           {attachedDoc && (
-            <div className="p-3.5 rounded bg-light-surface-container-high dark:bg-dark-surface-container-high border border-light-secondary dark:border-dark-secondary flex flex-col gap-1.5">
+            <div className="p-3.5 rounded-md bg-light-surface-container-high dark:bg-dark-surface-container-high border border-light-secondary/50 dark:border-dark-secondary/50 flex flex-col gap-1.5">
               <div className="flex items-center justify-between gap-2">
                 <span className="font-mono text-xs text-light-secondary dark:text-dark-secondary">
-                  ATTACHED REFERENCE
+                  Attached Reference
                 </span>
                 <button
                   type="button"
                   onClick={onDetachDoc}
                   aria-label="Detach reference"
-                  className="text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface"
+                  className="text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface cursor-pointer"
                 >
                   <X className="w-3.5 h-3.5" />
                 </button>
@@ -530,13 +532,13 @@ export function AiTutorView({
           )}
 
           <div className="flex flex-col gap-2.5">
-            <h3 className="text-xs font-medium text-light-on-surface-variant dark:text-dark-on-surface-variant uppercase tracking-wider">
+            <h3 className="font-title text-xs font-semibold text-light-on-surface-variant dark:text-dark-on-surface-variant">
               Referenced Knowledge
             </h3>
             <button
               type="button"
               onClick={onOpenLibrary}
-              className="text-left p-3.5 rounded bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant hover:border-light-primary dark:hover:border-dark-primary flex flex-col gap-1 transition-colors"
+              className="text-left p-3.5 rounded-md bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant hover:border-light-primary dark:hover:border-dark-primary flex flex-col gap-1 transition-colors cursor-pointer"
             >
               <span className="text-sm font-semibold text-light-on-surface dark:text-dark-on-surface">
                 EN 1993-1-1: Eurocode 3
@@ -548,7 +550,7 @@ export function AiTutorView({
             <button
               type="button"
               onClick={onOpenLibrary}
-              className="text-left p-3.5 rounded bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant hover:border-light-primary dark:hover:border-dark-primary flex flex-col gap-1 transition-colors"
+              className="text-left p-3.5 rounded-md bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant hover:border-light-primary dark:hover:border-dark-primary flex flex-col gap-1 transition-colors cursor-pointer"
             >
               <span className="text-sm font-semibold text-light-on-surface dark:text-dark-on-surface">
                 Timoshenko — Elastic Stability
@@ -562,7 +564,7 @@ export function AiTutorView({
           <button
             type="button"
             onClick={onReturnToLab}
-            className="inline-flex items-center justify-center gap-2 px-4 py-2 rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary text-[13px] font-medium hover:opacity-90 transition-opacity whitespace-nowrap"
+            className="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-md bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary text-[13px] font-medium hover:opacity-90 transition-opacity whitespace-nowrap cursor-pointer"
           >
             <ArrowLeft className="w-4 h-4" />
             <span>Return to Structural Lab</span>
