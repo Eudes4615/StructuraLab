@@ -52,6 +52,27 @@ const validResult: SimulationResultSuccess = {
   solver: { method: "analytical", version: "test" },
 };
 
+async function assertInvalidSimulationPayload(body: unknown, message: string): Promise<void> {
+  const client = new SimulationApiClient({ fetchImpl: async () => response(body) });
+  let rejected = false;
+  try {
+    await client.simulate({
+      schema_version: "1.0",
+      model: {
+        type: "beam_2d_euler_bernoulli",
+        support_configuration: "simply_supported",
+        geometry: { length: { value: 6, unit: "m" } },
+        material: {},
+        section: { second_moment_of_area: { value: 8e-5, unit: "m^4" } },
+      },
+      loads: [{ id: "P1", type: "point_force", magnitude: { value: 12_000, unit: "N" }, position: { value: 3, unit: "m" } }],
+    });
+  } catch (error) {
+    rejected = error instanceof ApiError;
+  }
+  assert(rejected, message);
+}
+
 async function main(): Promise<void> {
   let capturedUrl = "";
   let capturedInit: RequestInit | undefined;
@@ -84,6 +105,41 @@ async function main(): Promise<void> {
   assert(mapped.simulationId === "test-1", "simulation id must be retained");
   assert(mapped.shearForce[1].leftValue === 6 && mapped.shearForce[1].rightValue === -6, "shear discontinuity must be preserved");
   assert(mapped.bendingMoment[1].unit === "N.m", "SI unit must be preserved");
+
+  const missingSolver = { ...validResult } as unknown as Record<string, unknown>;
+  delete missingSolver.solver;
+  await assertInvalidSimulationPayload(missingSolver, "success result must include the required solver metadata");
+
+  const outOfRangePosition = {
+    ...validResult,
+    diagrams: {
+      ...validResult.diagrams,
+      bending_moment: [
+        { ...validResult.diagrams.bending_moment[0], x: { value: 8, unit: "m" } },
+        ...validResult.diagrams.bending_moment.slice(1),
+      ],
+    },
+  };
+  await assertInvalidSimulationPayload(outOfRangePosition, "series positions outside the requested beam length must be rejected");
+
+  const malformedCheck = {
+    ...validResult,
+    validation: { state: "valid", checks: [{ name: "equilibrium", passed: "yes" }] },
+  };
+  await assertInvalidSimulationPayload(malformedCheck, "validation checks must match the required field types");
+
+  await assertInvalidSimulationPayload(
+    { schema_version: "1.0", simulation_id: "bad-2", status: "error", error: { code: "INVALID_REQUEST" } },
+    "error responses must include a non-empty message",
+  );
+  await assertInvalidSimulationPayload(
+    { schema_version: "1.0", simulation_id: "bad-3", status: "error", error: { code: "NOT_A_CONTRACT_CODE", message: "Erreur" } },
+    "error responses must use a contract code",
+  );
+  await assertInvalidSimulationPayload(
+    { schema_version: "1.0", simulation_id: "bad-4", status: "error", error: { code: "INVALID_REQUEST", message: "Erreur", details: null } },
+    "error details must be omitted or an object, not null",
+  );
 
   const businessError = {
     schema_version: "1.0",

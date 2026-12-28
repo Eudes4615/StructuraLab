@@ -234,32 +234,145 @@ export interface SimulationApiOptions {
 }
 
 function isRecord(value: unknown): value is Record<string, unknown> {
-  return typeof value === "object" && value !== null;
+  return typeof value === "object" && value !== null && !Array.isArray(value);
+}
+
+const ERROR_CODES: readonly string[] = [
+  "UNSTABLE",
+  "INSUFFICIENT_SUPPORTS",
+  "INVALID_GEOMETRY",
+  "SINGULAR",
+  "INVALID_LOAD",
+  "MISSING_MATERIAL",
+  "INVALID_REQUEST",
+  "UNSUPPORTED_MODEL",
+];
+
+function hasOnlyKeys(value: Record<string, unknown>, allowed: readonly string[]): boolean {
+  return Object.keys(value).every((key) => allowed.includes(key));
+}
+
+function isFiniteNumber(value: unknown): value is number {
+  return typeof value === "number" && Number.isFinite(value);
+}
+
+function isStringArray(value: unknown): value is string[] {
+  return Array.isArray(value) && value.every((item) => typeof item === "string");
+}
+
+function isQuantity(value: unknown, unit: string): value is Quantity {
+  return isRecord(value) && hasOnlyKeys(value, ["value", "unit"]) &&
+    isFiniteNumber(value.value) && value.unit === unit;
+}
+
+function isPosition(value: unknown, beamLength: number): value is Quantity {
+  return isQuantity(value, "m") && value.value >= 0 && value.value <= beamLength;
+}
+
+function isErrorBody(body: unknown): body is SimulationResultError {
+  if (!isRecord(body) || !hasOnlyKeys(body, ["schema_version", "simulation_id", "status", "error"]) ||
+      body.schema_version !== "1.0" || typeof body.simulation_id !== "string" || body.simulation_id.length === 0 ||
+      body.status !== "error" || !isRecord(body.error) ||
+      !hasOnlyKeys(body.error, ["code", "message", "details"])) return false;
+
+  const error = body.error;
+  if (typeof error.code !== "string" || !ERROR_CODES.includes(error.code) ||
+      typeof error.message !== "string" || error.message.length === 0) return false;
+  if (!("details" in error)) return true;
+  if (!isRecord(error.details)) return false;
+  return (! ("field" in error.details) || typeof error.details.field === "string") &&
+    (! ("constraint" in error.details) || typeof error.details.constraint === "string");
 }
 
 function asApiErrorBody(body: unknown): ApiError | undefined {
-  if (!isRecord(body) || body.status !== "error" || !isRecord(body.error)) return undefined;
-  const error = body.error;
+  if (!isErrorBody(body)) return undefined;
   return new ApiError(
-    typeof error.message === "string" ? error.message : "La requête a échoué.",
+    body.error.message,
     undefined,
-    typeof error.code === "string" ? error.code : undefined,
-    isRecord(error.details) ? error.details : undefined,
+    body.error.code,
+    isRecord(body.error.details) ? body.error.details : undefined,
   );
 }
 
-function isSimulationResult(body: unknown): body is SimulationResult {
-  if (!isRecord(body) || body.schema_version !== "1.0" || typeof body.simulation_id !== "string") {
-    return false;
+function isSeriesPoint(value: unknown, unit: string, beamLength: number): boolean {
+  return isRecord(value) && hasOnlyKeys(value, ["x", "value", "unit"]) &&
+    isPosition(value.x, beamLength) && isFiniteNumber(value.value) && value.unit === unit;
+}
+
+function isShearEntry(value: unknown, beamLength: number): boolean {
+  if (!isRecord(value) || value.unit !== "N" || !isPosition(value.x, beamLength)) return false;
+  if ("left_value" in value || "right_value" in value) {
+    return hasOnlyKeys(value, ["x", "left_value", "right_value", "unit"]) &&
+      isFiniteNumber(value.left_value) && isFiniteNumber(value.right_value);
   }
-  if (body.status === "error") return asApiErrorBody(body) !== undefined;
-  if (body.status !== "ok" || !isRecord(body.diagrams) || !isRecord(body.validation)) return false;
-  return (
-    Array.isArray(body.diagrams.shear_force) &&
-    Array.isArray(body.diagrams.bending_moment) &&
-    Array.isArray(body.diagrams.deflection) &&
-    (body.validation.state === "valid" || body.validation.state === "numerical_warning")
-  );
+  return hasOnlyKeys(value, ["x", "value", "unit"]) && isFiniteNumber(value.value);
+}
+
+function isExtremum(value: unknown, unit: string, beamLength: number): boolean {
+  return isRecord(value) && hasOnlyKeys(value, ["value", "position", "unit"]) &&
+    isFiniteNumber(value.value) && value.value >= 0 &&
+    isPosition(value.position, beamLength) && value.unit === unit;
+}
+
+function isValidationCheck(value: unknown): boolean {
+  if (!isRecord(value) || !hasOnlyKeys(value, ["name", "passed", "relative_error", "absolute_error", "tolerance", "message"]) ||
+      typeof value.name !== "string" || typeof value.passed !== "boolean") return false;
+  for (const key of ["relative_error", "absolute_error"] as const) {
+    if (key in value && (!isFiniteNumber(value[key]) || value[key] < 0)) return false;
+  }
+  if ("tolerance" in value && (!isFiniteNumber(value.tolerance) || value.tolerance <= 0)) return false;
+  return !("message" in value) || typeof value.message === "string";
+}
+
+function isSuccessBody(value: unknown, beamLength: number): value is SimulationResultSuccess {
+  if (!isRecord(value)) return false;
+  const body = value;
+  if (!hasOnlyKeys(body, ["schema_version", "simulation_id", "status", "model", "units", "reactions", "diagrams", "extrema", "validation", "warnings", "solver"]) ||
+      body.schema_version !== "1.0" || typeof body.simulation_id !== "string" || body.simulation_id.length === 0 ||
+      body.status !== "ok" || !isRecord(body.model) || !hasOnlyKeys(body.model, ["type", "assumptions"]) ||
+      body.model.type !== "beam_2d_euler_bernoulli" || !isStringArray(body.model.assumptions) ||
+      !isRecord(body.units) || !hasOnlyKeys(body.units, ["length", "force", "moment", "distributed_load", "stress", "deflection", "rotation"]) ||
+      body.units.length !== "m" || body.units.force !== "N" || body.units.moment !== "N.m" ||
+      body.units.distributed_load !== "N/m" || body.units.stress !== "Pa" ||
+      body.units.deflection !== "m" || body.units.rotation !== "rad" ||
+      !Array.isArray(body.reactions) || !isRecord(body.diagrams) ||
+      !hasOnlyKeys(body.diagrams, ["shear_force", "bending_moment", "deflection"]) ||
+      !Array.isArray(body.diagrams.shear_force) || body.diagrams.shear_force.length < 2 ||
+      !body.diagrams.shear_force.every((point) => isShearEntry(point, beamLength)) ||
+      !Array.isArray(body.diagrams.bending_moment) || body.diagrams.bending_moment.length < 2 ||
+      !body.diagrams.bending_moment.every((point) => isSeriesPoint(point, "N.m", beamLength)) ||
+      !Array.isArray(body.diagrams.deflection) || body.diagrams.deflection.length < 2 ||
+      !body.diagrams.deflection.every((point) => isSeriesPoint(point, "m", beamLength)) ||
+      !isRecord(body.extrema) || !hasOnlyKeys(body.extrema, ["max_abs_shear", "max_abs_moment", "max_abs_deflection"]) ||
+      !isExtremum(body.extrema.max_abs_shear, "N", beamLength) ||
+      !isExtremum(body.extrema.max_abs_moment, "N.m", beamLength) ||
+      !isExtremum(body.extrema.max_abs_deflection, "m", beamLength) ||
+      !isRecord(body.validation) || !hasOnlyKeys(body.validation, ["state", "checks"]) ||
+      (body.validation.state !== "valid" && body.validation.state !== "numerical_warning") ||
+      !Array.isArray(body.validation.checks) || !body.validation.checks.every(isValidationCheck) ||
+      !isStringArray(body.warnings) || !isRecord(body.solver) ||
+      !hasOnlyKeys(body.solver, ["method", "version"]) ||
+      typeof body.solver.method !== "string" || typeof body.solver.version !== "string") return false;
+
+  return body.reactions.every((reaction) => isRecord(reaction) &&
+    hasOnlyKeys(reaction, ["support_id", "position", "component", "value", "unit"]) &&
+    typeof reaction.support_id === "string" && isPosition(reaction.position, beamLength) &&
+    isFiniteNumber(reaction.value) &&
+    ((reaction.component === "vertical_force" && reaction.unit === "N") ||
+      (reaction.component === "moment" && reaction.unit === "N.m")));
+}
+
+function isSimulationResult(body: unknown, beamLength: number | undefined): body is SimulationResult {
+  if (isErrorBody(body)) return true;
+  if (!isRecord(body) || beamLength === undefined || !Number.isFinite(beamLength) || beamLength <= 0) return false;
+  return isSuccessBody(body, beamLength);
+}
+
+function requestedBeamLength(request: SimulationRequest): number | undefined {
+  const model = isRecord(request) ? request.model : undefined;
+  const geometry = isRecord(model) ? model.geometry : undefined;
+  const length = isRecord(geometry) ? geometry.length : undefined;
+  return isQuantity(length, "m") && length.value > 0 ? length.value : undefined;
 }
 
 export class SimulationApiClient {
@@ -285,7 +398,7 @@ export class SimulationApiClient {
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(request),
     });
-    if (!isSimulationResult(body)) {
+    if (!isSimulationResult(body, requestedBeamLength(request))) {
       throw new ApiError("Réponse /simulate invalide ou incompatible avec le contrat v1.0.");
     }
     return body;
