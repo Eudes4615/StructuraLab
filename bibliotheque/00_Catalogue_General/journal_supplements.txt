@@ -1,0 +1,41 @@
+TELECHARGE_VERIFIE | Cours de béton armé (USTO) | 74 p
+TELECHARGE_VERIFIE | Mécanique des sols — 2e année (Univ. Constantine) | 115 p
+ECHEC: No PDF link in HTML https://cel.hal.science/hal-04975821v1/file/polycopie.pdf | Mécanique des sols — Initiation à la géotechnique (HAL) |  p
+TELECHARGE_VERIFIE | Cours de charpente métallique (Univ. Béjaïa) | 117 p
+TELECHARGE_VERIFIE | Construction métallique Tome 1 — Généralités (Univ. Pau) | 143 p
+== MIT OCW 16.20 Assignments: 36 candidates
+TELECHARGE_VERIFIE | MIT OCW 16.20 Assignments — d their solutions generally will be posted | 11 p
+TELECHARGE_VERIFIE | MIT OCW 16.20 Assignments — 1 (<a | 2 p
+TELECHARGE_VERIFIE | MIT OCW 16.20 Assignments — Warm-Up Exercises (<a | 5 p
+TELECHARGE_VERIFIE | MIT OCW 16.20 Assignments — Warm-Up Exercises ( PDF ) Practice Problem | 6 p
+TELECHARGE_VERIFIE | MIT OCW 16.20 Assignments — 2 (<a | 2 p
+  déjà présent: Warm-Up_Exercises_a.pdf
+  déjà présent: Warm-Up_Exercises_PDF_Practice_Problems_a.pdf
+TELECHARGE_VERIFIE | MIT OCW 16.20 Assignments — 3 (<a | 3 p
+  déjà présent: Warm-Up_Exercises_a.pdf
+  déjà présent: Warm-Up_Exercises_PDF_Practice_Problems_a.pdf
+TELECHARGE_VERIFIE | MIT OCW 16.20 Assignments — 4 (<a | 4 p
+  déjà présent: Warm-Up_Exercises_a.pdf
+  déjà présent: Warm-Up_Exercises_PDF_Practice_Problems_a.pdf
+TELECHARGE_VERIFIE | MIT OCW 16.20 Assignments — 5 (<a | 4 p
+  déjà présent: Warm-Up_Exercises_a.pdf
+  déjà présent: Warm-Up_Exercises_PDF_Practice_Problems_a.pdf
+TELECHARGE_VERIFIE | MIT OCW 16.20 Assignments — 6 (<a | 3 p
+  déjà présent: Warm-Up_Exercises_a.pdf
+  déjà présent: Warm-Up_Exercises_PDF_Practice_Problems_a.pdf
+TELECHARGE_VERIFIE | MIT OCW 16.20 Assignments — 7 (<a | 3 p
+  déjà présent: Warm-Up_Exercises_a.pdf
+  déjà présent: Warm-Up_Exercises_PDF_Practice_Problems_a.pdf
+TELECHARGE_VERIFIE | MIT OCW 16.20 Assignments — 8 (Part A) (<a | 2 p
+TELECHARGE_VERIFIE | MIT OCW 16.20 Assignments — 8 (Part A) ( PDF ) Â Â (Part B) (<a | 2 p
+  déjà présent: Warm-Up_Exercises_a.pdf
+  déjà présent: Warm-Up_Exercises_PDF_Practice_Problems_a.pdf
+TELECHARGE_VERIFIE | MIT OCW 16.20 Assignments — 9 (<a | 2 p
+TELECHARGE_VERIFIE | MIT OCW 16.20 Assignments — 10 (<a | 3 p
+== MIT OCW 2.080J Quizzes: 0 candidates
+== MIT OCW 2.092 Exams: 4 candidates
+TELECHARGE_VERIFIE | MIT OCW 2.092 Exams — b2816524" aria-labelledby="nav-button_desktop_e4 | 3 p
+TELECHARGE_VERIFIE | MIT OCW 2.092 Exams — Exams This page contains both exams and their so | 5 p
+TELECHARGE_VERIFIE | MIT OCW 2.092 Exams — ="card"> Exams This page contains both exams and | 4 p
+TELECHARGE_VERIFIE | MIT OCW 2.092 Exams — n"> Exams This page contains both exams and thei | 4 p
+Nouveaux vérifiés: 22 | journal: bibliotheque/00_Catalogue_General/catalogue_supplements.csv
