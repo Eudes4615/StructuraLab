@@ -420,3 +420,39 @@ def test_unknown_nested_fields_are_invalid_requests():
     r = request()
     r["model"]["geometry"]["unknown"] = 1
     assert solve(r)["error"]["code"] == "INVALID_REQUEST"
+
+
+def test_cantilever_validation_state_is_valid():
+    """Regression: the boundary check must not force numerical_warning.
+
+    The free end of a cantilever has a non-zero deflection; only the fixed
+    end (v=0, v'=0) and the natural condition M(L)=0 constrain the check.
+    """
+    point_loads = [{"id": "P", "type": "point_force", "magnitude": {"value": 5000.0, "unit": "N"},
+                    "position": {"value": 3.0, "unit": "m"}}]
+    udl_loads = [{"id": "W", "type": "uniformly_distributed_load",
+                  "magnitude": {"value": 4000.0, "unit": "N/m"},
+                  "start_position": {"value": 0.0, "unit": "m"},
+                  "end_position": {"value": 3.0, "unit": "m"}}]
+    for loads in (point_loads, udl_loads):
+        result = solve(request(support="cantilever", length=3.0, loads=loads, E=200e9, I=8e-5))
+        assert result["status"] == "ok"
+        assert result["validation"]["state"] == "valid"
+        assert result["warnings"] == []
+        boundary = next(c for c in result["validation"]["checks"]
+                        if c["name"] == "support_boundary_conditions")
+        assert boundary["passed"] is True
+        # Free-end deflection stays non-zero and matches the reference.
+        assert result["diagrams"]["deflection"][-1]["value"] > 0
+
+
+def test_simply_supported_validation_state_is_valid():
+    point = solve(request())
+    assert point["validation"]["state"] == "valid"
+
+    udl_loads = [{"id": "q", "type": "uniformly_distributed_load",
+                  "magnitude": {"value": 4000.0, "unit": "N/m"},
+                  "start_position": {"value": 0.0, "unit": "m"},
+                  "end_position": {"value": 6.0, "unit": "m"}}]
+    udl = solve(request(length=6.0, loads=udl_loads, E=200e9, I=8e-5))
+    assert udl["validation"]["state"] == "valid"

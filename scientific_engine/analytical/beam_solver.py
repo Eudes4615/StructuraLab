@@ -7,7 +7,7 @@ import uuid
 from typing import Any, Dict, Iterable, List, Mapping, Optional, Tuple
 
 
-SOLVER_VERSION = "0.1.0"
+SOLVER_VERSION = "0.1.1"
 SCHEMA_VERSION = "1.0"
 ABS_TOLERANCE = 1e-9
 
@@ -207,7 +207,26 @@ def _rotation_from_deflection(deflection: List[Tuple[float, float]]) -> List[Tup
         return []
     rotations: List[Tuple[float, float]] = []
     for i, (x, value) in enumerate(deflection):
-        if i == 0:
+        if i == 0 and len(deflection) >= 3:
+            # One-sided second-order difference: the first-order forward
+            # difference overestimates the fixed-end slope (v'(0)=0) by
+            # O(h), which alone could exceed the 1e-6 rad check on C-01.
+            x1, v1 = deflection[1]
+            x2, v2 = deflection[2]
+            h1 = x1 - x
+            h2 = x2 - x
+            theta = (-v2 * h1 / (h2 * (h2 - h1))
+                     + v1 * h2 / (h1 * (h2 - h1))
+                     - value * (h2 + h1) / (h1 * h2))
+        elif i == len(deflection) - 1 and len(deflection) >= 3:
+            x1, v1 = deflection[i - 1]
+            x2, v2 = deflection[i - 2]
+            h1 = x - x1
+            h2 = x - x2
+            theta = (v2 * h1 / (h2 * (h2 - h1))
+                     - v1 * h2 / (h1 * (h2 - h1))
+                     + value * (h2 + h1) / (h1 * h2))
+        elif i == 0:
             next_x, next_value = deflection[i + 1]
             theta = (next_value - value) / (next_x - x)
         elif i == len(deflection) - 1:
@@ -427,15 +446,48 @@ def solve(request: Mapping[str, Any]) -> Dict[str, Any]:
     def relative_error(actual: float, reference: float) -> float:
         return abs(actual - reference) / max(abs(reference), ABS_TOLERANCE)
 
+    # Conditions aux limites (docs/scientific/conventions.md §5) :
+    # - simplement appuyée : v(0)=0 et v(L)=0 ;
+    # - console encastrée en x=0 : v(0)=0 et v'(0)=0 uniquement. L'extrémité
+    #   libre x=L est une condition naturelle (M(L)=0, et V(L)=0 seulement en
+    #   l'absence d'action terminale), jamais v(L)=0 : y imposer une flèche
+    #   nulle faisait passer toutes les consoles en numerical_warning.
+    deflection_by_x = dict(solution["deflection"])
+    moment_by_x = dict(solution["moment"])
+    shear_by_x = dict(solution["shear"])
+    if support == "cantilever":
+        fixed_rotation = abs(_rotation_from_deflection(solution["deflection"])[0][1])
+        boundary_ok = (
+            abs(deflection_by_x.get(0.0, math.inf)) <= ABS_TOLERANCE
+            and fixed_rotation <= 1e-6
+            and abs(moment_by_x.get(length, math.inf)) <= ABS_TOLERANCE
+        )
+        # C-01 applique la force à l'extrémité libre : V(L)=P, pas 0 (§5.2).
+        # C-02 (charge répartie pleine portée) n'a pas d'action ponctuelle
+        # terminale : V(L)=0 doit alors être respecté.
+        if load["type"] != "point_force":
+            boundary_ok = boundary_ok and abs(shear_by_x.get(length, math.inf)) <= ABS_TOLERANCE
+        boundary_error = max(
+            abs(deflection_by_x.get(0.0, 0.0)),
+            abs(moment_by_x.get(length, 0.0)),
+        )
+    else:
+        boundary_ok = all(
+            abs(value) <= ABS_TOLERANCE
+            for x, value in solution["deflection"]
+            if x in (0.0, length)
+        )
+        boundary_error = max(
+            abs(deflection_by_x.get(0.0, 0.0)),
+            abs(deflection_by_x.get(length, 0.0)),
+        )
+
     checks = [
         _check("vertical_force_equilibrium", force_error <= max(ABS_TOLERANCE, tolerance * max(abs(total_load), 1.0)),
                tolerance, force_error),
         _check("moment_equilibrium", moment_error <= max(ABS_TOLERANCE, tolerance * max(reference_m, 1.0)),
                tolerance, moment_error),
-            _check("support_boundary_conditions",
-               all(abs(value) <= ABS_TOLERANCE for x, value in solution["deflection"] if x in (0.0, length))
-               and (support != "cantilever" or abs(_rotation_from_deflection(solution["deflection"])[0][1]) <= 1e-6),
-               tolerance, 0.0),
+        _check("support_boundary_conditions", boundary_ok, tolerance, boundary_error),
         _check("analytical_reference_Mmax", relative_error(moment_calc, reference_m) <= tolerance,
                tolerance, relative_error=relative_error(moment_calc, reference_m)),
         _check("analytical_reference_vmax", relative_error(deflection_calc, reference_w) <= tolerance,
