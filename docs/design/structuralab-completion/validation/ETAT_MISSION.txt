@@ -26,3 +26,11 @@ VERIFICATION P0 — 2026-12-28 (lecture seule, origin/main 45e3ad1)
 - PR #12: residu absolu d'equilibre des moments max 7,45e-9 N.m > seuil absolu 1e-9 N.m (erreurs relatives < 5e-16 sur 448 scenarios). Seuils absolus provisoires, non reproductibles tels quels depuis les artefacts fournis.
 - PR #5 (FEM, non fusionnee): incompatibilite solver.method contrat/wrapper relevee; hors P0 main tant que non fusionnee.
 VERDICT: P0 NON certifiable stable en l'etat. Suite de tests verte (22/22) mais defaut de validation cantilever + tolerances absolues provisoires. Correction du controle de bord + repetition de l'etude requises avant certification (decision du responsable moteur, revue scientifique PR #12). P4-A2 reste en attente de confirmation humaine explicite.
+
+CORRECTION P0 + TRAVAUX EN ATTENTE — 2026-12-28 (a la demande de Kira)
+- Branche fix/p0-cantilever-boundary-conditions depuis origin/main (45e3ad1), PR #19 OUVERTE, NON fusionnee (regle: pas de fusion directe dans main).
+  Correction support_boundary_conditions (beam_solver.py): console = v(0)=0, v'(0)=0 (difference finie ordre 2), M(L)=0, V(L)=0 seulement sans action terminale; simplement appuye inchange. Version solveur 0.1.1.
+  Tests: 24 passed sur la branche (22 + 2 regression valid). Etude 448 scenarios repetee via scientific_engine/validation/scale_sweep.py (nouveau, reproductible): 448/448 valid, 0 echec de bord, erreurs relatives < 5e-16, residu moment max 9,313e-10 N.m sur cette grille. Rapport: scientific_engine/validation/P0_STABILITY_REPORT.md.
+- P4-A2 (exercice optionnel, etait WAITING_DEPENDENCY): GENERE. docs/pedagogy/p4-a2-optional-exercise.md + scientific_engine/tests/test_p4_a2_exercise.py (4 tests). Branche feat/p4-a2-optional-exercise chainee sur la PR #19, PR #20 OUVERTE, NON fusionnee. Suite complete avec P4-A2: 28 passed.
+- Reste bloque (hors correction P0, non modifies): PR #5 FEM (incompatibilite solver.method contrat/wrapper); PR #6 droits de redistribution categorie B (decision humaine); PR #10/#12/#13/#14/#15/#16 NEEDS_REVIEW (aucune review humaine formelle); PR #17/#18 design NON fusionnees, originaux Stitch intacts.
+- Verdict: P0 stable sur le perimetre Phase 1 apres correction, sous reserve de la revue scientifique humaine de la PR #19 avant fusion. Seuils absolus = criteres de regression des cas de base, pas garanties universelles.
