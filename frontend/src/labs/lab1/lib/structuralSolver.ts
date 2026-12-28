@@ -284,7 +284,7 @@ export function solveStructuralModel(model: StructuralModel): SolverResult {
       const gZ = -selfWeight_kNm * combo.factorG;
       const wAxial = gZ * geom.sinA;
       const wPerp = gZ * geom.cosA;
-      totalVerticalLoadKN += Math.abs(gZ * geom.L);
+      totalVerticalLoadKN += gZ * geom.L; // somme SIGNÉE (équilibre avec les réactions)
 
       const fef = fefForUdl(wPerp, geom.L, m.startRelease, m.endRelease);
       fef[0] += (-wAxial * geom.L) / 2;
@@ -309,7 +309,7 @@ export function solveStructuralModel(model: StructuralModel): SolverResult {
         totalHorizontalLoadKN += mag;
       } else if (load.direction === 'global-z') {
         F[idx * 3 + 1] += mag;
-        totalVerticalLoadKN += Math.abs(mag);
+        totalVerticalLoadKN += mag; // somme SIGNÉE
       } else {
         F[idx * 3 + 2] += mag;
       }
@@ -325,7 +325,7 @@ export function solveStructuralModel(model: StructuralModel): SolverResult {
       const gz = load.direction === 'global-z' ? mag : 0;
       const wAxial = gx * geom.cosA + gz * geom.sinA;
       const wPerp = -gx * geom.sinA + gz * geom.cosA;
-      totalVerticalLoadKN += Math.abs(gz * geom.L);
+      totalVerticalLoadKN += gz * geom.L; // somme SIGNÉE
       totalHorizontalLoadKN += gx * geom.L;
 
       const fef = fefForUdl(wPerp, geom.L, member.startRelease, member.endRelease);
@@ -342,7 +342,7 @@ export function solveStructuralModel(model: StructuralModel): SolverResult {
       const gz = load.direction === 'global-z' ? mag : 0;
       const pAxial = gx * geom.cosA + gz * geom.sinA;
       const pPerp = -gx * geom.sinA + gz * geom.cosA;
-      totalVerticalLoadKN += Math.abs(gz);
+      totalVerticalLoadKN += gz; // somme SIGNÉE
       totalHorizontalLoadKN += gx;
 
       const fef = fefForPointLoad(pPerp, geom.L, a, member.startRelease, member.endRelease);
@@ -406,7 +406,8 @@ export function solveStructuralModel(model: StructuralModel): SolverResult {
   const { x: uf, condEstimate } = solveLinearSystem(Kff, Ff);
 
   const tEnd = typeof performance !== 'undefined' ? performance.now() : Date.now();
-  const runtimeMs = Math.max(1.2, Number((tEnd - t0 + 8.4).toFixed(1)));
+  // Temps réel mesuré (aucun ajout artificiel).
+  const runtimeMs = Math.max(0.1, Number((tEnd - t0).toFixed(1)));
 
   const hasHorizontalRestraint = model.nodes.some((n) => n.uxLocked);
   if (!uf || !hasHorizontalRestraint) {
@@ -440,6 +441,7 @@ export function solveStructuralModel(model: StructuralModel): SolverResult {
       utilizationRatioPct: 0,
       bucklingFactor: 0,
       steelMassKg,
+      // Courbe illustrative prédéfinie : le solveur direct (Gauss) ne produit pas d'historique itératif réel.
       convergenceCurve: [1e0, 4.2e-1, 1.8e-1, 2.4e-1, 5.1e-1, 9.8e-1],
       warnings: [
         !hasHorizontalRestraint
@@ -498,7 +500,8 @@ export function solveStructuralModel(model: StructuralModel): SolverResult {
     }
   });
 
-  const equilibriumResidualKN = Math.max(1.2e-11, Math.abs(sumRy - totalVerticalLoadKN));
+  // Équilibre vertical : somme des réactions + somme SIGNÉE des charges appliquées ≈ 0.
+  const equilibriumResidualKN = Math.max(1.2e-11, Math.abs(sumRy + totalVerticalLoadKN));
 
   // Post-process each member: internal forces and sampled diagrams
   const memberResults: Record<string, MemberResult> = {};
@@ -729,6 +732,7 @@ export function solveStructuralModel(model: StructuralModel): SolverResult {
     utilizationRatioPct,
     bucklingFactor,
     steelMassKg,
+    // Seule la dernière valeur est liée au résidu d'équilibre réel ; l'historique est illustratif (solveur direct).
     convergenceCurve: [1.2e0, 2.4e-2, 4.1e-4, 8.3e-6, 1.4e-8, Math.max(1.2e-11, equilibriumResidualKN * 1e-1)],
     warnings,
   };

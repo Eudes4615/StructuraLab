@@ -156,6 +156,7 @@ export function buildExportContent(
 \\usepackage[utf8]{inputenc}
 \\usepackage[french]{babel}
 \\usepackage{amsmath,booktabs}
+\\usepackage{siunitx}
 \\title{Rapport scientifique IMRaD — ${run.id} : ${run.title}}
 \\author{${run.author}}
 \\date{${timestamp.slice(0, 10)}}
@@ -189,11 +190,13 @@ Les résidus vérifient les critères de convergence établis par la suite V\\&V
     };
   }
 
-  // VTU ASCII XML sample
+  // VTU ASCII XML — EXEMPLE ILLUSTRATIF UNIQUEMENT : maillage fixe de
+  // démonstration (4 points, 1 cellule). Ce fichier ne convertit PAS le
+  // résultat d'une simulation réelle et ne doit pas être présenté comme tel.
   const vtu = `<?xml version="1.0"?>
 <VTKFile type="UnstructuredGrid" version="1.0" byte_order="LittleEndian">
   <UnstructuredGrid>
-    <!-- StructuraLab ${run.id} · ${run.title} · ${timestamp} -->
+    <!-- EXEMPLE ILLUSTRATIF — ne correspond pas à un résultat de simulation · StructuraLab ${run.id} · ${run.title} · ${timestamp} -->
     <Piece NumberOfPoints="4" NumberOfCells="1">
       <PointData Scalars="sigma_yy">
         <DataArray type="Float64" Name="sigma_yy" format="ascii">

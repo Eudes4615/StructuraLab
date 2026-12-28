@@ -982,10 +982,10 @@ export const GeotechLab: React.FC<GeotechLabProps> = ({
           <div className="flex flex-wrap items-center justify-between gap-gutter-sm">
             <div>
               <h1 className="font-headline text-[20px] leading-[26px] font-semibold">
-                Deterministic Geotech Solver — Bishop Simplified &amp; FEM SSR
+                Geotech Solver (demonstration) — Bishop Simplified
               </h1>
               <p className="font-body text-[12px] text-light-on-surface-variant dark:text-dark-on-surface-variant mt-0.5">
-                Limit Equilibrium Method (24 slices, 400-center grid) paired with 2D Finite Element Strength Reduction
+                Limit Equilibrium Method (24 slices, 400-center grid). No FEM/SSR calculation is performed — see derived estimate below.
               </p>
             </div>
             <button
@@ -1020,13 +1020,13 @@ export const GeotechLab: React.FC<GeotechLabProps> = ({
             </div>
             <div className="p-gutter-md rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-low">
               <span className="font-label text-[12px] text-light-on-surface-variant dark:text-dark-on-surface-variant">
-                FEM SSR Factor
+                SSR Estimate (derived from Bishop FoS)
               </span>
               <div className="font-mono text-[22px] font-bold text-light-primary dark:text-dark-primary tabular-nums mt-1">
                 {result.femSsr.toFixed(2)}
               </div>
               <span className="font-mono text-[11px] text-light-on-surface-variant dark:text-dark-on-surface-variant">
-                1,842 Tri-6 Elements
+                Not a FEM result — FoS − 0.03
               </span>
             </div>
             <div className="p-gutter-md rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-low">
@@ -1046,10 +1046,10 @@ export const GeotechLab: React.FC<GeotechLabProps> = ({
           <div className="p-gutter-lg rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-low flex flex-col gap-gutter-md">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <span className="font-title text-[14px] font-semibold">
-                Strength Reduction Convergence (Displacement vs. SRF)
+                Illustrative SRF Curve (analytical shape — no FEM run)
               </span>
               <span className="font-mono text-[12px] text-light-success dark:text-dark-success tabular-nums">
-                Converged at SRF = {result.femSsr.toFixed(2)}
+                Estimated SRF = {result.femSsr.toFixed(2)} (derived)
               </span>
             </div>
             <div className="rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest p-gutter-md">
@@ -1057,7 +1057,7 @@ export const GeotechLab: React.FC<GeotechLabProps> = ({
                 viewBox="0 0 640 190"
                 className="w-full h-auto"
                 role="img"
-                aria-label="FEM Strength Reduction Factor convergence curve"
+                aria-label="Illustrative strength reduction curve (not a FEM result)"
               >
                 <line x1="55" y1="155" x2="600" y2="155" stroke={axisStroke} strokeWidth="1" />
                 <line x1="55" y1="155" x2="55" y2="20" stroke={axisStroke} strokeWidth="1" />
@@ -1073,7 +1073,7 @@ export const GeotechLab: React.FC<GeotechLabProps> = ({
                 />
                 <circle cx={critX} cy={critY} r="4.5" fill={successHex} />
                 <text x="430" y="30" fill={successHex} fontFamily="JetBrains Mono, monospace" fontSize="11">
-                  Critical SRF = {result.femSsr.toFixed(2)}
+                  Estimated SRF = {result.femSsr.toFixed(2)}
                 </text>
                 <text x="546" y="172" fill={axisStroke} fontFamily="JetBrains Mono, monospace" fontSize="10">
                   SRF
@@ -1096,7 +1096,7 @@ export const GeotechLab: React.FC<GeotechLabProps> = ({
             <div className="p-gutter-md rounded bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant font-mono text-[12px] flex flex-col gap-1.5 tabular-nums">
               {solverStep >= 1 && (
                 <div className="text-light-on-surface-variant dark:text-dark-on-surface-variant">
-                  [00.04s] Seepage steady-state Laplace head field converged (max Δh = 2.1e-6 m)
+                  Note: no seepage Laplace field is solved in this demonstration module.
                 </div>
               )}
               {solverStep >= 2 && (
@@ -1107,7 +1107,7 @@ export const GeotechLab: React.FC<GeotechLabProps> = ({
               )}
               {solverStep >= 3 && (
                 <div className="text-light-success dark:text-dark-success">
-                  [{result.runtimeSec.toFixed(2)}s] FEM SSR (Mohr-Coulomb non-associated) converged · Critical SRF ={' '}
+                  [{result.runtimeSec.toFixed(2)}s] Derived SSR estimate (no FEM run) · Estimated SRF ={' '}
                   {result.femSsr.toFixed(2)} · δ_max = {result.deltaMaxMm.toFixed(1)} mm
                 </div>
               )}
@@ -1203,7 +1203,7 @@ export const GeotechLab: React.FC<GeotechLabProps> = ({
                 Critical Slip Surface &amp; Effective Stress Field
               </h1>
               <p className="font-body text-[12px] text-light-on-surface-variant dark:text-dark-on-surface-variant mt-0.5">
-                Bishop Simplified critical arc (FoS = {result.bishopFos.toFixed(2)}) overlaid with stress contours
+                Bishop Simplified critical arc (FoS = {result.bishopFos.toFixed(2)}) — schematic stress field
               </p>
             </div>
             <div className="flex items-center gap-gutter-xs">
@@ -1585,7 +1585,7 @@ export const GeotechLab: React.FC<GeotechLabProps> = ({
                   ))}
                 </tr>
                 <tr>
-                  <td className="px-gutter-md py-gutter-sm">FEM SSR</td>
+                  <td className="px-gutter-md py-gutter-sm">SSR estimate (derived)</td>
                   {scenarioResults.map(({ res, scenario }) => (
                     <td key={scenario.id} className="px-gutter-md py-gutter-sm">
                       {res.femSsr.toFixed(2)}

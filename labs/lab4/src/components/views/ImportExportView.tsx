@@ -59,17 +59,18 @@ export const ImportExportView: React.FC<ImportExportViewProps> = ({
         format: validExt,
         sizeBytes: file.size,
         importedAt: new Date().toISOString().slice(0, 16).replace('T', ' '),
-        status: isSupported ? 'Validé' : 'Avertissement',
-        nodes: validExt === '.msh' ? 4120 : undefined,
-        elements: validExt === '.msh' ? 1380 : undefined,
+        // Seul un extrait (4 Ko) est lu côté client : aucune géométrie
+        // STEP/IGES/Gmsh n'est interprétée. Le fichier est donc marqué
+        // « Reçu — non validé », jamais « Validé » sur la seule extension.
+        status: isSupported ? 'Reçu — non validé' : 'Avertissement',
         previewText,
         notes: isSupported
-          ? `Format ${validExt} reconnu et inspecté côté client.`
-          : `Extension ${ext} importée en mode texte générique.`,
+          ? `Extension ${validExt} reconnue ; seul un extrait texte a été lu, aucune interprétation de géométrie.`
+          : `Extension ${ext} non reconnue ; extrait texte générique uniquement.`,
       };
       onAddImport(newRecord);
       setPreviewImportId(newRecord.id);
-      onNotify(`Fichier ${file.name} importé avec succès.`, 'success');
+      onNotify(`Fichier ${file.name} reçu (extrait lu, non validé comme géométrie).`, 'info');
     };
     reader.readAsText(file.slice(0, 4096));
   };
@@ -326,8 +327,8 @@ export const ImportExportView: React.FC<ImportExportViewProps> = ({
                   </td>
                   <td
                     className={`py-2.5 pr-4 text-right whitespace-nowrap ${
-                      imp.status === 'Validé'
-                        ? 'text-light-success dark:text-dark-success'
+                      imp.status === 'Reçu — non validé'
+                        ? 'text-light-tertiary dark:text-dark-tertiary'
                         : imp.status === 'Avertissement'
                         ? 'text-light-tertiary dark:text-dark-tertiary'
                         : 'text-light-error dark:text-dark-error'

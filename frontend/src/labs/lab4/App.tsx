@@ -17,7 +17,6 @@ import {
   ValidationCase,
   ViewId,
 } from './types/structuralab';
-import { generateConvergenceCurve } from './utils/scientific';
 import { ShellLayout } from './components/ShellLayout';
 import { DashboardView } from './components/views/DashboardView';
 import { ProfileView } from './components/views/ProfileView';
@@ -197,22 +196,27 @@ export default function App({
     }));
   };
 
+  /**
+   * Duplication locale d'une fiche existante. Aucun solveur n'est exécuté
+   * dans l'espace transversal : la copie est donc marquée « Brouillon »,
+   * conserve les métriques d'origine sans les modifier et ne génère
+   * aucune courbe de convergence. Pour un vrai rejeu, relancer le calcul
+   * dans le labo d'origine (Lab 1 ou MVP poutre).
+   */
   const handleRerunExperiment = (source: ExperimentRun) => {
     const nextNum = 9043 + state.experiments.length;
     const newRun: ExperimentRun = {
       ...source,
       id: `EXP-${nextNum}`,
       executedAt: new Date().toISOString().slice(0, 16).replace('T', ' '),
-      durationSec: Number((source.durationSec * (0.94 + Math.random() * 0.12)).toFixed(2)),
-      status: 'Convergé',
-      statusNote: 'Rejeu reproductible vérifié',
-      finalResidual: Math.min(source.finalResidual, 6.2e-9),
-      convergence: generateConvergenceCurve(
-        Math.max(8, source.iterations),
-        6.2e-9,
-        'Convergé'
-      ),
-      checksum: Math.random().toString(16).slice(2, 18),
+      status: 'Brouillon',
+      statusNote: `Copie de ${source.id} — aucun solveur exécuté ici`,
+      convergence: [],
+      parameters: {
+        ...source.parameters,
+        copie_de: source.id,
+        recalcul: 'Non exécuté (espace transversal)',
+      },
     };
     setState((prev) => ({
       ...prev,
@@ -221,13 +225,13 @@ export default function App({
         {
           id: `NOTIF-${Date.now()}`,
           category: 'solver',
-          sourceLabel: 'SOLVEUR REJEU',
+          sourceLabel: 'FICHE DUPLIQUÉE',
           timestampLabel: 'À L’INSTANT',
           createdAt: new Date().toISOString(),
-          title: `Exécution ${newRun.id} terminée (rejeu de ${source.id})`,
-          summary: `Convergence confirmée en ${newRun.durationSec.toFixed(2)} s (${newRun.solver}).`,
-          details: `Le rejeu reproductible basé sur ${source.id} a convergé avec un résidu final de ${newRun.finalResidual.toExponential(2)}.`,
-          severity: 'success',
+          title: `Copie ${newRun.id} créée depuis ${source.id}`,
+          summary: 'Aucun solveur exécuté : fiche en brouillon, métriques reprises de la source.',
+          details: `Pour obtenir un résultat recalculé, relancer le modèle dans son labo d'origine (${source.labName}).`,
+          severity: 'info',
           read: false,
           targetView: 'history',
           targetRefId: newRun.id,
@@ -236,9 +240,18 @@ export default function App({
       ],
     }));
     setSelectedRefId(newRun.id);
-    showToast(`Rejeu lancé et archivé : ${newRun.id}.`, 'success');
+    showToast(
+      `Copie ${newRun.id} enregistrée en brouillon (aucun calcul exécuté).`,
+      'info'
+    );
   };
 
+  /**
+   * Crée une fiche « Brouillon » : le formulaire ne lance aucun moteur
+   * scientifique, donc aucune métrique ni courbe n'est inventée.
+   * Les champs numériques restent à 0 et la métrique principale est
+   * explicitement « non calculée ».
+   */
   const handleCreateExperiment = (payload: {
     labName: string;
     title: string;
@@ -251,18 +264,18 @@ export default function App({
       id: `EXP-${nextNum}`,
       labCode,
       labName: payload.labName,
-      module: 'Simulation manuelle',
+      module: 'Fiche manuelle (non calculée)',
       title: payload.title,
       solver: payload.solver,
       meshNodes: payload.meshNodes,
-      meshElements: Math.round(payload.meshNodes * 0.48),
-      durationSec: Number((0.45 + (payload.meshNodes / 12000) * 0.9).toFixed(2)),
-      iterations: 16,
-      finalResidual: 4.8e-9,
-      status: 'Convergé',
-      statusNote: 'Convergence nominale',
-      primaryMetricLabel: 'Contrainte max',
-      primaryMetricValueSi: -4820000,
+      meshElements: 0,
+      durationSec: 0,
+      iterations: 0,
+      finalResidual: 0,
+      status: 'Brouillon',
+      statusNote: 'Non calculée — aucun solveur exécuté',
+      primaryMetricLabel: 'Non calculée',
+      primaryMetricValueSi: 0,
       primaryMetricKind: 'stress',
       executedAt: new Date().toISOString().slice(0, 16).replace('T', ' '),
       author: state.profile.fullName,
@@ -270,16 +283,20 @@ export default function App({
         maillage: `${payload.meshNodes} nœuds`,
         tolerance: state.profile.defaultTolerance,
         solveur: payload.solver,
+        calcul: 'Non exécuté',
       },
-      convergence: generateConvergenceCurve(16, 4.8e-9, 'Convergé'),
-      checksum: Math.random().toString(16).slice(2, 18),
+      convergence: [],
+      checksum: '',
     };
     setState((prev) => ({
       ...prev,
       experiments: [newRun, ...prev.experiments],
     }));
     setSelectedRefId(newRun.id);
-    showToast(`Simulation ${newRun.id} exécutée et enregistrée.`, 'success');
+    showToast(
+      `Fiche ${newRun.id} enregistrée en brouillon (aucun calcul exécuté).`,
+      'info'
+    );
   };
 
   const handleDeleteExperiment = (id: string) => {
@@ -290,25 +307,17 @@ export default function App({
     showToast(`Exécution ${id} supprimée de la session.`, 'info');
   };
 
+  /**
+   * La suite V&V NAFEMS n'est PAS exécutée depuis l'espace transversal :
+   * aucun solveur n'est lancé et aucun écart n'est modifié. Cette action
+   * se contente d'ouvrir la vue de validation et de le signaler.
+   */
   const handleRunValidationSuite = () => {
-    const nowLabel = new Date().toISOString().slice(0, 16).replace('T', ' ');
-    setState((prev) => ({
-      ...prev,
-      validationCases: prev.validationCases.map((c) => {
-        const refreshedErr =
-          c.code === 'HPC-POISSON'
-            ? Number((0.68 + Math.random() * 0.14).toFixed(2))
-            : c.relativeErrorPct;
-        return {
-          ...c,
-          lastRunAt: nowLabel,
-          relativeErrorPct: refreshedErr,
-          status: refreshedErr <= c.tolerancePct ? 'PASS' : 'WARN',
-        };
-      }),
-    }));
     setActiveView('validation');
-    showToast('Suite V&V NAFEMS exécutée — tous les cas analytiques sont conformes.', 'success');
+    showToast(
+      'Suite V&V non exécutée depuis cet espace : les écarts affichés sont les valeurs archivées des cas, à vérifier dans les labos sources.',
+      'warning'
+    );
   };
 
   return (

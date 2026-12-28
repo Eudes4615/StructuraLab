@@ -128,7 +128,7 @@ export function SolverDiagnosticsStage({
         <div className="p-5 rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-3">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <h2 className="font-headline text-base font-semibold">
-              Force Residual Norm ||R|| vs. Iteration
+              Force Residual Norm ||R|| vs. Iteration (illustrative — direct solver)
             </h2>
             <span className="font-mono text-xs text-light-success dark:text-dark-success">
               Tolerance: 1.0e-8

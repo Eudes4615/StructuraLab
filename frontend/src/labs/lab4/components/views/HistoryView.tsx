@@ -152,7 +152,7 @@ export const HistoryView: React.FC<HistoryViewProps> = ({
           className="inline-flex items-center gap-1.5 px-4 py-2 rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-[13px] font-medium hover:opacity-90 whitespace-nowrap shrink-0 cursor-pointer"
         >
           <Plus className="w-4 h-4" aria-hidden="true" />
-          <span>Nouvelle exécution</span>
+          <span>Nouvelle fiche (non calculée)</span>
         </button>
       </div>
 
@@ -325,10 +325,12 @@ export const HistoryView: React.FC<HistoryViewProps> = ({
                           ? 'text-light-success dark:text-dark-success'
                           : run.status === 'Limite'
                           ? 'text-light-tertiary dark:text-dark-tertiary'
+                          : run.status === 'Brouillon'
+                          ? 'text-light-on-surface-variant dark:text-dark-on-surface-variant'
                           : 'text-light-error dark:text-dark-error'
                       }`}
                     >
-                      {run.status === 'Limite' ? run.statusNote : run.status}
+                      {run.status === 'Limite' || run.status === 'Brouillon' ? run.statusNote : run.status}
                     </td>
                   </tr>
                 );
@@ -428,7 +430,7 @@ export const HistoryView: React.FC<HistoryViewProps> = ({
                 className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-[12px] font-medium hover:opacity-90 cursor-pointer"
               >
                 <Play className="w-3.5 h-3.5" />
-                <span>Rejouer</span>
+                <span>Dupliquer en brouillon</span>
               </button>
               <button
                 type="button"

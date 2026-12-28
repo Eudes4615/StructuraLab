@@ -50,10 +50,10 @@ Le MVP **exclut** explicitement : moteur FEM général, structures 3D complètes
 
 ```
 StructuraLab/
-├── backend/                 # Squelette FastAPI + modèles Pydantic v1.0 (routes métier à implémenter)
-│   ├── app/main.py          #   Application FastAPI sans endpoint métier
+├── backend/                 # FastAPI + modèles Pydantic v1.0 (routes /health, /simulate, /tutor/ask implémentées)
+│   ├── app/main.py          #   Application FastAPI (contrat v1.0 + routes Lab 1, rate-limit tuteur)
 │   ├── app/models/          #   DTO SimulationRequest / SimulationResult
-│   └── tests/               #   Tests des modèles
+│   └── tests/               #   Tests des modèles et des endpoints
 ├── contracts/               # Contrat API v1.0 et schéma de simulation
 ├── scientific_engine/       # Moteur analytique Python
 │   ├── analytical/          #   Solveur de poutres (solve())
@@ -106,7 +106,7 @@ PYTHONPATH=. python -m pytest -q backend/tests scientific_engine/tests
 uvicorn backend.app.main:app --reload
 ```
 
-Le serveur démarre le **squelette uniquement** (documentation FastAPI sur `/docs`, `/redoc`, `/openapi.json`). Les routes StructuraLab `/health`, `/simulate` et `/tutor/ask` ne sont **pas encore exposées** : leur implémentation relève du responsable principal des endpoints (OpenCode) et doit être coordonnée. En attendant, le solveur reste utilisable directement en Python via `scientific_engine/analytical/beam_solver.py` (`solve(request)`).
+Le serveur FastAPI expose réellement les routes du contrat v1.0 (`/health`, `/simulate`, `/tutor/ask`) ainsi que les routes Lab 1 (`/api/health`, `/api/tutor`), avec documentation interactive sur `/docs`. Le tuteur exige la clé serveur `GEMINI_API_KEY` (erreur 503 explicite sans clé) et les routes Gemini sont bornées par un rate-limit mémoire par IP (défaut 20 req/min, `TUTOR_RATE_LIMIT_PER_MIN` ; clé optionnelle `TUTOR_API_KEY`). Un second serveur Node/Express (`server.ts`, `server/beamContract.ts`, `server/tutorService.ts`) sert le même contrat — voir §6 pour la source de vérité unique des moteurs.
 
 ### Frontend principal
 
@@ -121,7 +121,7 @@ pnpm build       # build de production Vite
 pnpm dev         # http://localhost:5173 par défaut
 ```
 
-Parcours réel : choisir une configuration canonique (simplement appuyée ou console), renseigner L (m), E (Pa) et I (m^4), ajouter des charges ponctuelles ou uniformément réparties, lancer la simulation. Sans backend exposant réellement `/simulate`, l'interface affiche une erreur explicite et **ne présente aucun diagramme** — ni résultat précédent réutilisé, ni valeur inventée. C'est le comportement attendu tant que l'endpoint n'est pas livré.
+Parcours réel : choisir une configuration canonique (simplement appuyée ou console), renseigner L (m), E (Pa) et I (m^4), ajouter des charges ponctuelles ou uniformément réparties, lancer la simulation contre un backend exposant `/simulate` (FastAPI ou serveur Node racine). Si le backend est indisponible, l'interface affiche une erreur explicite et **ne présente aucun diagramme** — ni résultat précédent réutilisé, ni valeur inventée.
 
 ### Labs 1 à 5
 
@@ -136,15 +136,18 @@ pnpm build       # vérification de production
 
 ## 6. Contrat API v1.0
 
-Le contrat (`contracts/api.md`, `contracts/simulation.schema.md`) définit trois routes **prévues** — aucune n'est encore implémentée côté HTTP :
+Le contrat (`contracts/api.md`, `contracts/simulation.schema.md`) définit trois routes, **toutes implémentées** côté HTTP dans les deux serveurs (FastAPI `backend/app/main.py` et Node racine `server.ts`) :
 
-| Méthode | Route | Rôle prévu | État |
+| Méthode | Route | Rôle | État |
 |---|---|---|---|
-| `GET` | `/health` | Vérifier que le serveur répond | Non implémentée |
-| `POST` | `/simulate` | Valider la requête et appeler le moteur | Non implémentée (solveur Python interne disponible) |
-| `POST` | `/tutor/ask` | Question + `SimulationResult` → explication avec citations | Non implémentée (aucun service tuteur/RAG) |
+| `GET` | `/health` | Vérifier que le serveur répond | Implémentée (les deux serveurs) |
+| `POST` | `/simulate` | Valider la requête et appeler le moteur | Implémentée (les deux serveurs) |
+| `POST` | `/tutor/ask` | Question + `SimulationResult` → explication avec citations filtrées sur les fiches connues | Implémentée (clé `GEMINI_API_KEY` requise, rate-limit par IP) |
+| `POST` | `/api/tutor` | Tuteur Lab 1 (contexte fourni par le client, non recalculé côté serveur) | Implémentée (clé requise, rate-limit par IP) |
 
-Points clés du contrat v1.0 : modèle `beam_2d_euler_bernoulli` ; configurations canoniques uniquement — `pin@0 + roller@L` → `simply_supported`, `fixed@0 + extrémité libre@L` → `cantilever` (le payload ne transporte **pas** de liste `supports[]` arbitraire) ; quantités typées `{value, unit}` en unités SI ; réponses `status: "ok"` ou `status: "error"` avec codes métier (`UNSTABLE`, `INVALID_GEOMETRY`, `SINGULAR`, `INVALID_LOAD`, `MISSING_MATERIAL`, `INVALID_REQUEST`, `UNSUPPORTED_MODEL`, `INSUFFICIENT_SUPPORTS`). Le flux frontend actuel est : laboratoire → `SimulationApiClient.simulate()` → `POST /simulate` (contrat v1.0) → `mapSimulationResult` → visualisations. Le maillon HTTP backend reste à livrer ; le moteur est la source des valeurs numériques et le futur LLM devra expliquer ces valeurs sans les recalculer. Voir [docs/api.md](docs/api.md) pour le détail et un exemple de requête.
+**Source de vérité des moteurs (audit 2026-12-29).** Deux implémentations du même contrat coexistent : le solveur Python (`scientific_engine/analytical/beam_solver.py`, utilisé par FastAPI) est la référence ; le solveur Node (`server/beamContract.ts`) doit produire des résultats identiques. Depuis la correction d'audit, les deux appliquent la **superposition générale** (charges ponctuelles décentrées ou multiples, charges réparties partielles) par la méthode de Macaulay ; les quatre cas de référence Phase 1 restent vérifiés par les tests des deux côtés. Toute divergence future doit être traitée comme un défaut de parité.
+
+Points clés du contrat v1.0 : modèle `beam_2d_euler_bernoulli` ; configurations canoniques uniquement — `pin@0 + roller@L` → `simply_supported`, `fixed@0 + extrémité libre@L` → `cantilever` (le payload ne transporte **pas** de liste `supports[]` arbitraire) ; quantités typées `{value, unit}` en unités SI ; réponses `status: "ok"` ou `status: "error"` avec codes métier (`UNSTABLE`, `INVALID_GEOMETRY`, `SINGULAR`, `INVALID_LOAD`, `MISSING_MATERIAL`, `INVALID_REQUEST`, `UNSUPPORTED_MODEL`, `INSUFFICIENT_SUPPORTS`). Le flux frontend actuel est : laboratoire → `SimulationApiClient.simulate()` → `POST /simulate` (contrat v1.0) → `mapSimulationResult` → visualisations. Le moteur est la source des valeurs numériques ; le tuteur explique ces valeurs sans les recalculer et ne cite que les ancres des fiches connues. Voir [docs/api.md](docs/api.md) pour le détail et un exemple de requête.
 
 ## 7. Documentation
 
@@ -162,10 +165,12 @@ Points clés du contrat v1.0 : modèle `beam_2d_euler_bernoulli` ; configuration
 
 ## 8. Limites, responsabilités et prochaines étapes
 
-- **Endpoints principaux** (`/health`, `/simulate`, `/tutor/ask`) : responsabilité du responsable principal (OpenCode). Le moteur analytique, la MEF, les contrats et ces endpoints ne doivent pas être modifiés sans coordination ; toute modification de contrat exige une revue humaine et un schéma versionné.
-- **Tuteur IA / RAG** : absent de la plateforme principale. Les quatre fiches `NEEDS_REVIEW` devront être relues scientifiquement avant de constituer le corpus RAG de 10–15 fiches visé par le MVP.
+- **Endpoints principaux** (`/health`, `/simulate`, `/tutor/ask`) : implémentés dans les deux serveurs (FastAPI et Node). Le moteur analytique Python (`scientific_engine/`) est la source de vérité ; le moteur Node doit rester en parité (tests des deux côtés). Toute modification de contrat exige une revue humaine et un schéma versionné.
+- **Tuteur IA / RAG** : présent (routes Gemini avec rate-limit), mais le « RAG » reste limité aux **quatre fiches `NEEDS_REVIEW`** injectées au contexte du modèle — aucune indexation ni recherche sémantique n'est implémentée. Ces fiches devront être relues scientifiquement avant de constituer le corpus de 10–15 fiches visé par le MVP.
 - **Profil apprenant** : mécanisme absent du dépôt ; l'exercice P4-A2 corrige localement sans mettre à jour de profil.
 - **Labs** : prototypes isolés non unifiés (pas de navigation commune, d'API partagée ni de moteur unique). Le tuteur de lab1 exige une clé `GEMINI_API_KEY` côté serveur, jamais commitée.
 - **Revues documentaires** : les PR de contrat et de conventions restent à finaliser (voir `docs/architecture.md`).
 
-Prochaines étapes de livraison : (1) coordonner puis implémenter les endpoints sur le contrat v1.0 ; (2) relier le frontend déployé à un backend réel et tester le parcours complet de bout en bout ; (3) faire relire les fiches scientifiques, puis construire le tuteur contextualisé sur résultats réels ; (4) décider du mécanisme de profil apprenant avant d'étendre l'exercice. Les contributions se font par branches dédiées et pull requests — pas de fusion directe dans `main`.
+Prochaines étapes de livraison : (1) relier le frontend déployé à un backend réel et tester le parcours complet de bout en bout ; (2) faire relire les fiches scientifiques, puis étendre le corpus du tuteur ; (3) décider du mécanisme de profil apprenant avant d'étendre l'exercice ; (4) vérifier les droits de redistribution des entrées de bibliothèque signalées dans la PR #6 (une licence libre affichée ne vaut pas vérification individuelle). Les contributions se font par branches dédiées et pull requests — pas de fusion directe dans `main`.
+
+**Déploiement statique (Vercel).** Le fichier `vercel.json` à la racine configure un déploiement **statique** du frontend (`frontend/dist`) avec réécriture SPA vers `index.html`. Les routes API (`/simulate`, `/tutor/ask`, `/api/tutor`) ne sont **pas** servies par ce déploiement : elles exigent l'un des deux serveurs (FastAPI ou Node racine) déployé séparément. Ne pas présenter le site statique comme un déploiement full-stack fonctionnel.

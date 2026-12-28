@@ -46,7 +46,12 @@ export interface NotificationItem {
   targetRefId?: string;
 }
 
-export type ExperimentStatus = 'Convergé' | 'Limite' | 'Divergé';
+/**
+ * 'Brouillon' désigne une fiche créée localement SANS qu'aucun solveur
+ * ait été exécuté : ses métriques sont vides ou reprises telles quelles
+ * de la fiche source, jamais présentées comme un résultat calculé.
+ */
+export type ExperimentStatus = 'Convergé' | 'Limite' | 'Divergé' | 'Brouillon';
 
 export interface ConvergencePoint {
   step: number;
@@ -85,7 +90,7 @@ export interface ImportRecord {
   format: '.msh' | '.step' | '.iges' | '.inp' | '.csv' | '.json';
   sizeBytes: number;
   importedAt: string;
-  status: 'Validé' | 'Avertissement' | 'Erreur';
+  status: 'Validé' | 'Reçu — non validé' | 'Avertissement' | 'Erreur';
   nodes?: number;
   elements?: number;
   previewText: string;

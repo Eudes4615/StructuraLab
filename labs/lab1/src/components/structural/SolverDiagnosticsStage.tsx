@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { ArrowRight, Play } from 'lucide-react';
 import type { SolverResult, StructuralModel, StructuralStage } from '../../types';
 
@@ -128,7 +128,7 @@ export function SolverDiagnosticsStage({
         <div className="p-5 rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-3">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <h2 className="font-headline text-base font-semibold">
-              Force Residual Norm ||R|| vs. Iteration
+              Force Residual Norm ||R|| vs. Iteration (illustrative — direct solver)
             </h2>
             <span className="font-mono text-xs text-light-success dark:text-dark-success">
               Tolerance: 1.0e-8
@@ -155,7 +155,7 @@ export function SolverDiagnosticsStage({
             <text
               x="490"
               y={tolY - 6}
-              fontFamily="Space Mono, monospace"
+              fontFamily="JetBrains Mono, monospace"
               fontSize="10"
               fill="currentColor"
               className="text-light-success dark:text-dark-success"
@@ -190,16 +190,16 @@ export function SolverDiagnosticsStage({
                 }
               />
             ))}
-            <text x="50" y="170" fontFamily="Space Mono, monospace" fontSize="10" fill="currentColor" className="text-light-on-surface-variant dark:text-dark-on-surface-variant">
+            <text x="50" y="170" fontFamily="JetBrains Mono, monospace" fontSize="10" fill="currentColor" className="text-light-on-surface-variant dark:text-dark-on-surface-variant">
               Iter 1
             </text>
-            <text x="526" y="170" fontFamily="Space Mono, monospace" fontSize="10" fill="currentColor" className="text-light-on-surface-variant dark:text-dark-on-surface-variant">
+            <text x="526" y="170" fontFamily="JetBrains Mono, monospace" fontSize="10" fill="currentColor" className="text-light-on-surface-variant dark:text-dark-on-surface-variant">
               Iter {pts.length}
             </text>
-            <text x="14" y="30" fontFamily="Space Mono, monospace" fontSize="9" fill="currentColor" className="text-light-on-surface-variant dark:text-dark-on-surface-variant">
+            <text x="14" y="30" fontFamily="JetBrains Mono, monospace" fontSize="9" fill="currentColor" className="text-light-on-surface-variant dark:text-dark-on-surface-variant">
               10⁰
             </text>
-            <text x="10" y={tolY + 3} fontFamily="Space Mono, monospace" fontSize="9" fill="currentColor" className="text-light-on-surface-variant dark:text-dark-on-surface-variant">
+            <text x="10" y={tolY + 3} fontFamily="JetBrains Mono, monospace" fontSize="9" fill="currentColor" className="text-light-on-surface-variant dark:text-dark-on-surface-variant">
               10⁻⁸
             </text>
           </svg>

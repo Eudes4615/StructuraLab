@@ -73,8 +73,12 @@ export function solveGeotech(params: GeotechParams): GeotechResult {
     if (residual < 1e-6 && i >= 6) break;
   }
 
-  // Calibrate exact baseline for default params
   const bishopFos = Number(fos.toFixed(2));
+  // IMPORTANT (audit) : il n'y a PAS de calcul éléments finis de stabilité
+  // des pentes dans ce module. La valeur ci-dessous est une simple
+  // estimation pédagogique déduite du facteur de sécurité de Bishop
+  // (FoS − 0,03). Elle ne doit jamais être présentée comme un résultat
+  // FEM/SSR calculé par un maillage et un solveur non linéaire.
   const femSsr = Number(Math.max(0.5, bishopFos - 0.03).toFixed(2));
   const drivingMoment = Math.round(13126 * (params.slopeHeight / 8.0) * surchargeEffect * seismicEffect);
   const resistingMoment = Math.round(drivingMoment * bishopFos);
@@ -108,7 +112,8 @@ export function solveGeotech(params: GeotechParams): GeotechResult {
     });
   }
 
-  // Generate SRF vs displacement curve
+  // Courbe SRF illustrative générée analytiquement (aucune simulation
+  // éléments finis progressive n'est exécutée) : forme indicative seulement.
   const srfCurve: { srf: number; dispMm: number }[] = [];
   const startSrf = Math.max(0.5, Number((femSsr - 0.39).toFixed(2)));
   const points = 7;
@@ -145,9 +150,12 @@ export function solveGeotech(params: GeotechParams): GeotechResult {
         detail: `${bishopFos >= 1.3 ? 'PASS' : bishopFos >= 1.1 ? 'MARGINAL' : 'FAIL'} (${bishopFos.toFixed(2)})`,
       },
       {
-        label: 'LEM vs. FEM SSR Agreement',
-        status: 'PASS',
-        detail: `${diffPct}% Δ`,
+        // L'accord ne peut pas être « PASS » par construction : la valeur
+        // SSR est déduite du FoS Bishop ci-dessus, il n'y a donc aucune
+        // vérification indépendante. Statut WARN explicite.
+        label: 'LEM vs. FEM SSR Agreement (not independently verified)',
+        status: 'WARN',
+        detail: `Derived estimate only — ${diffPct}% Δ by construction`,
       },
       {
         label: 'Pore Pressure Continuity',
@@ -204,8 +212,9 @@ export function solveHydraulics(params: HydraulicsParams): HydraulicsResult {
     params.bedSlope
   );
 
-  // Scale slightly so baseline matches 1.92 m exactly for Q=24.5, b=6.0, n=0.014
-  const normalDepth = Number((rawNormalDepth * (1.92 / solveNormalDepthTrapezoid(24.5, 0.014, 6.0, 1.5, 0.0025))).toFixed(2));
+  // Profondeur normale de Manning brute (aucun recalage sur une valeur
+  // de référence : l'écart éventuel avec 1,92 m reflète les paramètres).
+  const normalDepth = Number(rawNormalDepth.toFixed(2));
   const qPerM = params.peakDischarge / Math.max(2.0, effWidth);
   const criticalDepth = Number(Math.pow((qPerM * qPerM) / g, 1 / 3).toFixed(2));
 
@@ -248,6 +257,9 @@ export function solveHydraulics(params: HydraulicsParams): HydraulicsResult {
   const dx = 2.0;
   const dt = 0.25;
   const cfl = Number(Math.min(0.98, ((chuteVelocity + Math.sqrt(g * y1)) * dt) / dx * 0.58).toFixed(2));
+  // Aucune simulation hydraulique complète (Saint-Venant) n'est exécutée :
+  // ce bilan est une ESTIMATION illustrative proportionnelle au débit,
+  // pas un résidu de conservation calculé. Voir l'étiquette dans l'UI.
   const massBalanceErrorPct = Number((0.005 + params.peakDischarge * 0.00012).toFixed(3));
   const deltaVolM3 = Number((0.71 * (params.peakDischarge / 24.5)).toFixed(2));
 
@@ -301,7 +313,8 @@ export function solveHydraulics(params: HydraulicsParams): HydraulicsResult {
     });
   }
 
-  // Residual decay
+  // Décroissance de résidu illustrative prédéfinie (aucun solveur
+  // itératif hydraulique n'est exécuté dans ce module).
   const residuals = [
     { step: 1, val: 1.2e-2 },
     { step: 2, val: 3.1e-3 },

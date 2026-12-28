@@ -1,0 +1,51 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  python:
+    name: Python backend + scientific engine
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install test dependencies
+        run: pip install pytest fastapi httpx
+      - name: Run backend and engine tests
+        run: PYTHONPATH=. python -m pytest -q backend/tests scientific_engine/tests
+
+  node-server:
+    name: Node contract tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Install root dependencies
+        run: npm install --ignore-scripts
+      - name: Run beam contract tests
+        run: node --test server/beamContract.test.ts
+
+  frontend:
+    name: Frontend typecheck, tests and build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+      - name: Install dependencies
+        run: npm install
+      - name: Typecheck
+        run: npm run typecheck
+      - name: Frontend tests
+        run: npm run test --workspace=structuralab-frontend
+      - name: Build
+        run: npm run build --workspace=structuralab-frontend

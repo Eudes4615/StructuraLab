@@ -69,8 +69,14 @@ export function DiagnosticView({
         <div className="p-gutter-lg rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-gutter-md">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <h1 className="font-headline text-base font-semibold text-light-on-surface dark:text-dark-on-surface">
-              Profil cognitif par domaine scientifique
+              Profil cognitif par domaine scientifique (démonstration)
             </h1>
+            <p className="font-body text-xs leading-relaxed text-light-on-surface-variant dark:text-dark-on-surface-variant">
+              Prototype pédagogique : les valeurs θ, la « confiance » et la progression
+              (+8 % / −4 %) sont des heuristiques d&apos;interface sur données d&apos;exemple.
+              Aucun modèle psychométrique (ex. TRI/IRT) ni persistance centrale n&apos;est
+              implémenté ; ne pas interpréter comme un diagnostic certifié.
+            </p>
             <div className="flex items-center gap-3">
               <span className="font-mono text-xs tabular-nums text-light-primary dark:text-dark-primary">
                 Confiance : {confidence} %
@@ -203,7 +209,7 @@ export function DiagnosticView({
             <div>
               <div className="font-semibold mb-1">
                 {submittedState === 'correct'
-                  ? 'Réponse exacte · Maîtrise mise à jour (+8 %)'
+                  ? 'Réponse exacte · Maîtrise mise à jour (+8 %, heuristique de démo)'
                   : 'Écart détecté · Révision recommandée'}
               </div>
               <p>{currentQuestion.explanation}</p>

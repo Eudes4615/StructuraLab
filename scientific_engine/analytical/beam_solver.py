@@ -1,4 +1,10 @@
-"""Analytical Euler-Bernoulli beam solver for the Phase 1 reference cases."""
+"""Analytical Euler-Bernoulli beam solver (superposition / Macaulay).
+
+Source de vérité du contrat StructuraLab v1.0 : charges ponctuelles
+quelconques et charges uniformément réparties partielles, en
+superposition, pour appui simple et console. Aligné sur
+``server/beamContract.ts`` (Node) — voir les tests de parité.
+"""
 
 from __future__ import annotations
 
@@ -7,7 +13,7 @@ import uuid
 from typing import Any, Dict, Iterable, List, Mapping, Optional, Tuple
 
 
-SOLVER_VERSION = "0.1.1"
+SOLVER_VERSION = "0.2.0"
 SCHEMA_VERSION = "1.0"
 ABS_TOLERANCE = 1e-9
 
@@ -190,11 +196,10 @@ def validate_request(request: Mapping[str, Any]) -> Dict[str, Any]:
     if isinstance(relative_tolerance, bool) or not isinstance(relative_tolerance, (int, float)) or not math.isfinite(float(relative_tolerance)) or float(relative_tolerance) <= 0:
         raise SimulationError("INVALID_LOAD", "relative_tolerance must be strictly positive and finite.", {"field": "solver.relative_tolerance"})
 
-    if not (point_count == 1 and len(normalized_loads) == 1):
-        # The implementation can accept combinations, but the P0 result model is limited to reference cases.
-        is_udl_full_span = len(normalized_loads) == 1 and normalized_loads[0]["type"] == "uniformly_distributed_load"
-        if not is_udl_full_span:
-            raise SimulationError("INVALID_LOAD", "Only one point load or one full-span uniformly distributed load is supported in Phase 1.", {"field": "loads"})
+    # Superposition générale (audit 2026-12-29) : plusieurs charges,
+    # positions décentrées et UDL partielles sont acceptées, comme dans
+    # le moteur Node server/beamContract.ts. Les 4 cas de référence
+    # Phase 1 restent des cas particuliers vérifiés par les tests.
 
     return {"length": length, "young_modulus": young_modulus, "inertia": inertia, "support": support,
             "loads": normalized_loads, "sample_count": sample_count,
@@ -350,149 +355,178 @@ def solve(request: Mapping[str, Any]) -> Dict[str, Any]:
     tolerance = normalized["relative_tolerance"]
     count = normalized["sample_count"]
     support = normalized["support"]
-    load = normalized["loads"][0]
+    loads = normalized["loads"]
+    EI = E * I
+    L = length
 
-    try:
-        if support == "simply_supported":
-            if load["type"] == "point_force":
-                solution = simply_supported_point(length, load["magnitude"], E, I, load["position"], count)
+    def _macaulay(x: float, a: float, power: int) -> float:
+        diff = x - a
+        return 0.0 if diff <= 0 else diff ** power
+
+    def _clean(value: float, eps: float = 1e-12) -> float:
+        return 0.0 if abs(value) < eps else value
+
+    # Réactions par superposition (miroir de server/beamContract.ts)
+    total_load = 0.0
+    total_moment_about0 = 0.0
+    rA = 0.0
+    rB = 0.0
+    mA = 0.0
+    for ld in loads:
+        if ld["type"] == "point_force":
+            P = ld["magnitude"]; a = ld["position"]
+            total_load += P; total_moment_about0 += P * a
+            if support == "simply_supported":
+                rb = P * a / L; rB += rb; rA += P - rb
             else:
-                if load["start"] != 0 or load["end"] != length:
-                    raise SimulationError("INVALID_LOAD", "The Phase 1 simply-supported UDL reference requires a full-span load.", {"field": "loads[]"})
-                solution = simply_supported_udl(length, load["magnitude"], E, I, count)
+                rA += P; mA += P * a
         else:
-            if load["type"] == "point_force":
-                solution = cantilever_point(length, load["magnitude"], E, I, load["position"], count)
+            w = ld["magnitude"]; a = ld["start"]; b = ld["end"]
+            W = w * (b - a); xc = (a + b) / 2
+            total_load += W; total_moment_about0 += W * xc
+            if support == "simply_supported":
+                rb = W * xc / L; rB += rb; rA += W - rb
             else:
-                if load["start"] != 0 or load["end"] != length:
-                    raise SimulationError("INVALID_LOAD", "The Phase 1 cantilever UDL reference requires a full-span load.", {"field": "loads[]"})
-                solution = cantilever_udl(length, load["magnitude"], E, I, count)
-    except SimulationError as exc:
-        error = {"code": exc.code, "message": exc.message}
-        if exc.details:
-            error["details"] = dict(exc.details)
-        return {"schema_version": SCHEMA_VERSION, "simulation_id": simulation_id,
-                "status": "error", "error": error}
+                rA += W; mA += W * xc
+
+    def _eval(x: float):
+        v_left = rA; v_right = rA
+        m = (-mA + rA * x) if support == "cantilever" else rA * x
+        if support == "simply_supported":
+            ei_theta = -(rA / 2) * x ** 2
+            ei_w = -(rA / 6) * x ** 3
+            c1_term = (rA / 6) * L ** 3
+            for ld in loads:
+                if ld["type"] == "point_force":
+                    P = ld["magnitude"]; a = ld["position"]
+                    if x > a + ABS_TOLERANCE: v_left -= P
+                    if x >= a - ABS_TOLERANCE: v_right -= P
+                    m -= P * _macaulay(x, a, 1)
+                    ei_theta += (P / 2) * _macaulay(x, a, 2)
+                    ei_w += (P / 6) * _macaulay(x, a, 3)
+                    c1_term -= (P / 6) * (L - a) ** 3
+                else:
+                    wq = ld["magnitude"]; a = ld["start"]; b = ld["end"]
+                    dv = -wq * (_macaulay(x, a, 1) - _macaulay(x, b, 1))
+                    v_left += dv; v_right += dv
+                    m -= (wq / 2) * (_macaulay(x, a, 2) - _macaulay(x, b, 2))
+                    ei_theta += (wq / 6) * (_macaulay(x, a, 3) - _macaulay(x, b, 3))
+                    ei_w += (wq / 24) * (_macaulay(x, a, 4) - _macaulay(x, b, 4))
+                    c1_term -= (wq / 24) * ((L - a) ** 4 - (L - b) ** 4)
+            c1 = c1_term / L
+            ei_theta += c1; ei_w += c1 * x
+        else:
+            ei_theta = mA * x - (rA / 2) * x ** 2
+            ei_w = (mA / 2) * x ** 2 - (rA / 6) * x ** 3
+            for ld in loads:
+                if ld["type"] == "point_force":
+                    P = ld["magnitude"]; a = ld["position"]
+                    if a < L - ABS_TOLERANCE:
+                        if x > a + ABS_TOLERANCE: v_left -= P
+                        if x >= a - ABS_TOLERANCE: v_right -= P
+                    m -= P * _macaulay(x, a, 1)
+                    ei_theta += (P / 2) * _macaulay(x, a, 2)
+                    ei_w += (P / 6) * _macaulay(x, a, 3)
+                else:
+                    wq = ld["magnitude"]; a = ld["start"]; b = ld["end"]
+                    dv = -wq * (_macaulay(x, a, 1) - _macaulay(x, b, 1))
+                    v_left += dv; v_right += dv
+                    m -= (wq / 2) * (_macaulay(x, a, 2) - _macaulay(x, b, 2))
+                    ei_theta += (wq / 6) * (_macaulay(x, a, 3) - _macaulay(x, b, 3))
+                    ei_w += (wq / 24) * (_macaulay(x, a, 4) - _macaulay(x, b, 4))
+        return _clean(v_left), _clean(v_right), _clean(m), _clean(ei_w / EI, 1e-18), _clean(ei_theta / EI, 1e-18)
+
+    # Grille d'échantillonnage + coordonnées des charges (miroir Node)
+    xs_set = {L * i / (count - 1) for i in range(count)}
+    for ld in loads:
+        if ld["type"] == "point_force":
+            xs_set.add(ld["position"])
+        else:
+            xs_set.add(ld["start"]); xs_set.add(ld["end"])
+    xs = sorted(xs_set)
+
+    shear_series: List[Dict[str, Any]] = []
+    moment_series: List[Dict[str, Any]] = []
+    deflection_series: List[Dict[str, Any]] = []
+    solution_shear: List[Tuple[float, float]] = []
+    solution_moment: List[Tuple[float, float]] = []
+    solution_deflection: List[Tuple[float, float]] = []
+    max_shear = (0.0, 0.0); max_moment = (0.0, 0.0); max_deflection = (0.0, 0.0)
+    for x in xs:
+        v_left, v_right, mval, wval, _theta = _eval(x)
+        solution_shear.append((x, v_right)); solution_moment.append((x, mval)); solution_deflection.append((x, wval))
+        if abs(v_left - v_right) > 1e-6:
+            shear_series.append({"x": {"value": x, "unit": "m"}, "left_value": v_left, "right_value": v_right, "unit": "N"})
+        else:
+            shear_series.append({"x": {"value": x, "unit": "m"}, "value": v_right, "unit": "N"})
+        moment_series.append({"x": {"value": x, "unit": "m"}, "value": mval, "unit": "N.m"})
+        deflection_series.append({"x": {"value": x, "unit": "m"}, "value": wval, "unit": "m"})
+        s_abs = max(abs(v_left), abs(v_right))
+        if s_abs > max_shear[0]: max_shear = (s_abs, x)
+        if abs(mval) > max_moment[0]: max_moment = (abs(mval), x)
+        if abs(wval) > max_deflection[0]: max_deflection = (abs(wval), x)
 
     reactions: List[Dict[str, Any]] = []
     if support == "simply_supported":
         reactions = [
-            {"support_id": "A", "position": {"value": 0.0, "unit": "m"}, "component": "vertical_force", "value": solution["reactions"]["A"], "unit": "N"},
-            {"support_id": "B", "position": {"value": length, "unit": "m"}, "component": "vertical_force", "value": solution["reactions"]["B"], "unit": "N"},
+            {"support_id": "A", "position": {"value": 0.0, "unit": "m"}, "component": "vertical_force", "value": _clean(rA), "unit": "N"},
+            {"support_id": "B", "position": {"value": length, "unit": "m"}, "component": "vertical_force", "value": _clean(rB), "unit": "N"},
         ]
     else:
         reactions = [
-            {"support_id": "A", "position": {"value": 0.0, "unit": "m"}, "component": "vertical_force", "value": solution["reactions"]["A"], "unit": "N"},
-            {"support_id": "A", "position": {"value": 0.0, "unit": "m"}, "component": "moment", "value": solution["reactions"]["MA"], "unit": "N.m"},
+            {"support_id": "A", "position": {"value": 0.0, "unit": "m"}, "component": "vertical_force", "value": _clean(rA), "unit": "N"},
+            {"support_id": "A", "position": {"value": 0.0, "unit": "m"}, "component": "moment", "value": _clean(mA), "unit": "N.m"},
         ]
 
-    shear_series: List[Dict[str, Any]] = []
-    for x, value in solution["shear"]:
-        if support == "simply_supported" and load["type"] == "point_force" and abs(x - load["position"]) <= ABS_TOLERANCE:
-            left_value = load["magnitude"] / 2
-            right_value = -load["magnitude"] / 2
-            shear_series.append({"x": {"value": x, "unit": "m"}, "left_value": left_value,
-                                "right_value": right_value, "unit": "N"})
-        else:
-            shear_series.append({"x": {"value": x, "unit": "m"}, "value": value, "unit": "N"})
-    moment_series = [{"x": {"value": x, "unit": "m"}, "value": value, "unit": "N.m"}
-                     for x, value in solution["moment"]]
-    deflection_series = [{"x": {"value": x, "unit": "m"}, "value": value, "unit": "m"}
-                         for x, value in solution["deflection"]]
-
-    shear_ext = _extremum(solution["shear"])
-    shear_ext["unit"] = "N"
-    moment_ext = _extremum(solution["moment"])
-    moment_ext["unit"] = "N.m"
-    deflection_ext = _extremum(solution["deflection"])
-    deflection_ext["unit"] = "m"
+    shear_ext = {"value": max_shear[0], "position": {"value": max_shear[1], "unit": "m"}, "unit": "N"}
+    moment_ext = {"value": max_moment[0], "position": {"value": max_moment[1], "unit": "m"}, "unit": "N.m"}
+    deflection_ext = {"value": max_deflection[0], "position": {"value": max_deflection[1], "unit": "m"}, "unit": "m"}
 
     if support == "simply_supported":
-        if load["type"] == "point_force":
-            total_load = load["magnitude"]
-            reaction_moment = solution["reactions"]["B"] * length
-            load_moment = total_load * load["position"]
-        else:
-            total_load = load["magnitude"] * (load["end"] - load["start"])
-            start = load["start"]
-            end = load["end"]
-            load_moment = load["magnitude"] * (end * end - start * start) / 2
-            reaction_moment = solution["reactions"]["B"] * length
-        force_error = abs(solution["reactions"]["A"] + solution["reactions"]["B"] - total_load)
-        moment_error = abs(reaction_moment - load_moment)
-        if load["type"] == "point_force":
-            reference_m = abs(load["magnitude"] * length / 4)
-            reference_w = abs(load["magnitude"] * length ** 3 / (48 * E * I))
-        else:
-            reference_m = abs(load["magnitude"] * length ** 2 / 8)
-            reference_w = abs(5 * load["magnitude"] * length ** 4 / (384 * E * I))
+        force_error = abs(rA + rB - total_load)
+        moment_error = abs(rB * L - total_moment_about0)
     else:
-        if load["type"] == "point_force":
-            total_load = load["magnitude"]
-            load_moment = total_load * length
-            reference_m = abs(total_load * length)
-            reference_w = abs(total_load * length ** 3 / (3 * E * I))
-        else:
-            total_load = load["magnitude"] * length
-            load_moment = load["magnitude"] * length ** 2 / 2
-            reference_m = abs(load_moment)
-            reference_w = abs(load["magnitude"] * length ** 4 / (8 * E * I))
-        force_error = abs(solution["reactions"]["A"] - total_load)
-        moment_error = abs(solution["reactions"]["MA"] - load_moment)
+        force_error = abs(rA - total_load)
+        moment_error = abs(mA - total_moment_about0)
 
-    moment_calc = max(abs(v) for _, v in solution["moment"])
-    deflection_calc = max(abs(v) for _, v in solution["deflection"])
-
-    def relative_error(actual: float, reference: float) -> float:
-        return abs(actual - reference) / max(abs(reference), ABS_TOLERANCE)
-
-    # Conditions aux limites (docs/scientific/conventions.md §5) :
-    # - simplement appuyée : v(0)=0 et v(L)=0 ;
-    # - console encastrée en x=0 : v(0)=0 et v'(0)=0 uniquement. L'extrémité
-    #   libre x=L est une condition naturelle (M(L)=0, et V(L)=0 seulement en
-    #   l'absence d'action terminale), jamais v(L)=0 : y imposer une flèche
-    #   nulle faisait passer toutes les consoles en numerical_warning.
-    deflection_by_x = dict(solution["deflection"])
-    moment_by_x = dict(solution["moment"])
-    shear_by_x = dict(solution["shear"])
-    if support == "cantilever":
-        fixed_rotation = abs(_rotation_from_deflection(solution["deflection"])[0][1])
-        boundary_ok = (
-            abs(deflection_by_x.get(0.0, math.inf)) <= ABS_TOLERANCE
-            and fixed_rotation <= 1e-6
-            and abs(moment_by_x.get(length, math.inf)) <= ABS_TOLERANCE
-        )
-        # C-01 applique la force à l'extrémité libre : V(L)=P, pas 0 (§5.2).
-        # C-02 (charge répartie pleine portée) n'a pas d'action ponctuelle
-        # terminale : V(L)=0 doit alors être respecté.
-        if load["type"] != "point_force":
-            boundary_ok = boundary_ok and abs(shear_by_x.get(length, math.inf)) <= ABS_TOLERANCE
-        boundary_error = max(
-            abs(deflection_by_x.get(0.0, 0.0)),
-            abs(moment_by_x.get(length, 0.0)),
-        )
+    _v0l, _v0r, _m0, w0, theta0 = _eval(0.0)
+    _vl, v_right_L, _mL, wL, _thL = _eval(L)
+    _vl2, _vr2, mL, _wL2, _t2 = _eval(L)
+    has_free_end_point = support == "cantilever" and any(
+        ld["type"] == "point_force" and abs(ld["position"] - L) <= ABS_TOLERANCE for ld in loads)
+    if support == "simply_supported":
+        boundary_ok = abs(w0) <= ABS_TOLERANCE and abs(wL) <= ABS_TOLERANCE
+        boundary_error = max(abs(w0), abs(wL))
     else:
-        boundary_ok = all(
-            abs(value) <= ABS_TOLERANCE
-            for x, value in solution["deflection"]
-            if x in (0.0, length)
-        )
-        boundary_error = max(
-            abs(deflection_by_x.get(0.0, 0.0)),
-            abs(deflection_by_x.get(length, 0.0)),
-        )
+        boundary_ok = (abs(w0) <= ABS_TOLERANCE and abs(theta0) <= 1e-6
+                       and abs(mL) <= ABS_TOLERANCE
+                       and (has_free_end_point or abs(v_right_L) <= ABS_TOLERANCE))
+        boundary_error = max(abs(w0), abs(theta0), abs(mL), 0.0 if has_free_end_point else abs(v_right_L))
 
     checks = [
         _check("vertical_force_equilibrium", force_error <= max(ABS_TOLERANCE, tolerance * max(abs(total_load), 1.0)),
                tolerance, force_error),
-        _check("moment_equilibrium", moment_error <= max(ABS_TOLERANCE, tolerance * max(reference_m, 1.0)),
+        _check("moment_equilibrium", moment_error <= max(ABS_TOLERANCE, tolerance * max(abs(total_moment_about0), max_moment[0], 1.0)),
                tolerance, moment_error),
         _check("support_boundary_conditions", boundary_ok, tolerance, boundary_error),
-        _check("analytical_reference_Mmax", relative_error(moment_calc, reference_m) <= tolerance,
-               tolerance, relative_error=relative_error(moment_calc, reference_m)),
-        _check("analytical_reference_vmax", relative_error(deflection_calc, reference_w) <= tolerance,
-               tolerance, relative_error=relative_error(deflection_calc, reference_w)),
     ]
+
+    # Contrôles de référence analytique uniquement pour les 4 cas Phase 1
+    if len(loads) == 1:
+        only = loads[0]; ref_m = None; ref_w = None
+        if support == "simply_supported" and only["type"] == "point_force" and abs(only["position"] - L / 2) <= ABS_TOLERANCE:
+            ref_m = abs(only["magnitude"] * L / 4); ref_w = abs(only["magnitude"] * L ** 3 / (48 * EI))
+        elif support == "simply_supported" and only["type"] == "uniformly_distributed_load" and abs(only["start"]) <= ABS_TOLERANCE and abs(only["end"] - L) <= ABS_TOLERANCE:
+            ref_m = abs(only["magnitude"] * L ** 2 / 8); ref_w = abs(5 * only["magnitude"] * L ** 4 / (384 * EI))
+        elif support == "cantilever" and only["type"] == "point_force" and abs(only["position"] - L) <= ABS_TOLERANCE:
+            ref_m = abs(only["magnitude"] * L); ref_w = abs(only["magnitude"] * L ** 3 / (3 * EI))
+        elif support == "cantilever" and only["type"] == "uniformly_distributed_load" and abs(only["start"]) <= ABS_TOLERANCE and abs(only["end"] - L) <= ABS_TOLERANCE:
+            ref_m = abs(only["magnitude"] * L ** 2 / 2); ref_w = abs(only["magnitude"] * L ** 4 / (8 * EI))
+        if ref_m is not None and ref_w is not None:
+            rel_m = abs(max_moment[0] - ref_m) / max(ref_m, ABS_TOLERANCE)
+            rel_w = abs(max_deflection[0] - ref_w) / max(ref_w, ABS_TOLERANCE)
+            checks.append(_check("analytical_reference_Mmax", rel_m <= tolerance, tolerance, relative_error=rel_m))
+            checks.append(_check("analytical_reference_vmax", rel_w <= tolerance, tolerance, relative_error=rel_w))
 
     if not all(check["passed"] for check in checks):
         state = "numerical_warning"
@@ -508,7 +542,7 @@ def solve(request: Mapping[str, Any]) -> Dict[str, Any]:
         "schema_version": SCHEMA_VERSION,
         "simulation_id": simulation_id,
         "status": "ok",
-        "model": {"type": "beam_2d_euler_bernoulli" if False else "beam_2d_euler_bernoulli", "assumptions": assumptions},
+        "model": {"type": "beam_2d_euler_bernoulli", "assumptions": assumptions},
         "units": {"length": "m", "force": "N", "moment": "N.m", "distributed_load": "N/m",
                   "stress": "Pa", "deflection": "m", "rotation": "rad"},
         "reactions": reactions,

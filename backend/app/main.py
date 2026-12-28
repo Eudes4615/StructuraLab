@@ -23,6 +23,34 @@ from backend.app.services.tutor_service import (
 )
 
 
+_tutor_hits: dict[str, list[float]] = {}
+
+
+def _tutor_rate_limited(request: Request) -> bool:
+    """Rate-limit mémoire par IP pour les routes Gemini (défaut 20/min/IP).
+
+    Si TUTOR_API_KEY est défini, l'en-tête x-tutor-key doit correspondre.
+    """
+    import time
+
+    key = os.environ.get("TUTOR_API_KEY", "").strip()
+    if key and request.headers.get("x-tutor-key") != key:
+        return True
+    try:
+        limit = max(1, int(os.environ.get("TUTOR_RATE_LIMIT_PER_MIN") or 20))
+    except ValueError:
+        limit = 20
+    ip = request.client.host if request.client else "unknown"
+    now = time.time()
+    hits = [ts for ts in _tutor_hits.get(ip, []) if now - ts < 60.0]
+    if len(hits) >= limit:
+        _tutor_hits[ip] = hits
+        return True
+    hits.append(now)
+    _tutor_hits[ip] = hits
+    return False
+
+
 def _allowed_origins() -> list[str]:
     raw = os.environ.get(
         "ALLOWED_ORIGINS",
@@ -74,6 +102,14 @@ def create_app() -> FastAPI:
 
     @app.post("/tutor/ask")
     async def tutor_ask(request: Request) -> JSONResponse:
+        if _tutor_rate_limited(request):
+            return JSONResponse(
+                status_code=429,
+                content=failure_response(
+                    "tutor-request", "INVALID_REQUEST",
+                    "Taux de requêtes tuteur dépassé (rate-limit). Réessayez dans une minute.",
+                ),
+            )
         raw_bytes = await request.body()
         try:
             body = parse_json_object(raw_bytes)
@@ -91,6 +127,8 @@ def create_app() -> FastAPI:
 
     @app.post("/api/tutor")
     async def lab1_tutor(request: Request) -> JSONResponse:
+        if _tutor_rate_limited(request):
+            return JSONResponse(status_code=429, content={"error": "Tutor rate limit exceeded. Please retry in a minute."})
         raw_bytes = await request.body()
         try:
             body = parse_json_object(raw_bytes)

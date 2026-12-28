@@ -64,7 +64,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
               className="inline-flex items-center gap-2 px-4 py-2 rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-[13px] font-medium hover:opacity-90 transition-opacity whitespace-nowrap shrink-0 cursor-pointer"
             >
               <ShieldCheck className="w-4 h-4" aria-hidden="true" />
-              <span>Lancer la suite V&amp;V</span>
+              <span>Voir la suite V&amp;V</span>
             </button>
             <button
               type="button"
@@ -217,10 +217,12 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
                           ? 'text-light-success dark:text-dark-success'
                           : run.status === 'Limite'
                           ? 'text-light-tertiary dark:text-dark-tertiary'
+                          : run.status === 'Brouillon'
+                          ? 'text-light-on-surface-variant dark:text-dark-on-surface-variant'
                           : 'text-light-error dark:text-dark-error'
                       }`}
                     >
-                      {run.status === 'Limite' ? run.statusNote : run.status}
+                      {run.status === 'Limite' || run.status === 'Brouillon' ? run.statusNote : run.status}
                     </td>
                   </tr>
                 ))}
