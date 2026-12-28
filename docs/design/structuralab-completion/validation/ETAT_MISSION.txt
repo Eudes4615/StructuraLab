@@ -1,0 +1,36 @@
+ETAT MISSION STRUCTURALAB DESIGN — maj 2026-12-28 (Phase 0 terminee)
+Depot: Eudes4615/StructuraLab
+Phase 0 Stitch: TERMINEE via ZIP fourni (stitch_structuralab_scientific_simulation_platform.zip).
+ - 25/25 ecrans recuperes (25 PNG + 25 HTML) + structuralab_design_system.md = 51 fichiers.
+ - Import byte-identique (SHA-256 51/51) dans docs/design/stitch/{platform-core:4, structural-mechanics:6, geotechnics:5, hydraulics:5, materials-science:5, design-system}.
+ - Branche docs/design/stitch-import, commit 26b8613 pousse, PR #17 ouverte et mise a jour, NON fusionnee.
+ - Lien Stitch direct toujours 404 (not shared) : contourne par le ZIP, documente dans docs/design/stitch/README.md.
+Phase 1 audit: realise sur fichiers reels (planche-contact 25 PNG + 7 ecrans lus en detail + design system).
+ - Confirme: #0B1326 / #131B2E / #171F33, cyan-bleu actions, violet IA seul (Not a Solver), orange charges + badge Illustrative Sample Data, vert valide, rouge instable; Space Grotesk / Radio Canada Big / Space Mono.
+ - Chrome originaux: rail gauche 240px + barre contexte 56px + onglets d'etapes + inspecteur droit.
+ - ECART des 36 maquettes Manus: barre superieure par lot au lieu du rail gauche. Jetons identiques; alignement chrome = correction avant implementation (documente).
+Phase 2 (cette branche design/structuralab-36-missing-screens):
+ - 36/36 ecrans produits puis RETIRES a la demande de Kira: PNG retires le 2026-12-28, puis tous les HTML generes retires le 2026-12-28 (79 fichiers: 36 screens + 36 copies html + 7 index). Polices assets/fonts retirees aussi. Seule la documentation subsiste dans le depot.
+ - Chaque ecran: 5 etats (normal/chargement/vide/erreur/succes), donnees demo etiquetees, graphiques propres a la discipline.
+ - Docs: README.md, inventory.md, design-decisions.md, design-system-extensions.md (maj post-import).
+ - Controle visuel: 01 maths, 02 physique, 03 robotique, 06 adaptatif, 10 graphe, 35 validation relus en image avant retrait des PNG; legende graphe corrigee.
+Comptes apres retraits: HTML generes dans completion=0, PNG generes=0, fonts=0. Changements limites a docs/design/. Les 25 PNG + 25 HTML originaux Stitch (PR #17) sont inchanges.
+Regles: PR non fusionnees; aucun fichier moteur/backend/API/tests touche; originaux inchanges.
+Reste a faire (hors mission): fusionner PR #17 puis cette PR apres relecture; aligner chrome des 36 ecrans sur rail 240px si demande.
+
+VERIFICATION P0 — 2026-12-28 (lecture seule, origin/main 45e3ad1)
+- Tests moteur: PYTHONPATH=. pytest scientific_engine/tests -q -> 22 passed (venv temporaire /tmp/p0-venv, pytest 9.2.0). Conforme a la revue precedente (22 passes). backend/tests absent de main (squelette en PR #13).
+- DEFAUT REPRODUIT (code beam_solver.py, controle support_boundary_conditions): impose fleche nulle aux deux extremites, y compris extremite libre du cantilever.
+  Cas C-01 (P=5000 N, L=3 m, E=200 GPa, I=8e-5): fleche libre calculee = 0,0028125 m = reference PL^3/(3EI) exacte, mais validation.state = numerical_warning car support_boundary_conditions=False. Idem UDL console (224/224 avertissements dans l'etude PR #12).
+  Les valeurs physiques (reactions, Mmax, vmax, equilibres) sont exactes (erreurs 0,0 sur les cas de base); seul le controle de bord est faux.
+- PR #12: residu absolu d'equilibre des moments max 7,45e-9 N.m > seuil absolu 1e-9 N.m (erreurs relatives < 5e-16 sur 448 scenarios). Seuils absolus provisoires, non reproductibles tels quels depuis les artefacts fournis.
+- PR #5 (FEM, non fusionnee): incompatibilite solver.method contrat/wrapper relevee; hors P0 main tant que non fusionnee.
+VERDICT: P0 NON certifiable stable en l'etat. Suite de tests verte (22/22) mais defaut de validation cantilever + tolerances absolues provisoires. Correction du controle de bord + repetition de l'etude requises avant certification (decision du responsable moteur, revue scientifique PR #12). P4-A2 reste en attente de confirmation humaine explicite.
+
+CORRECTION P0 + TRAVAUX EN ATTENTE — 2026-12-28 (a la demande de Kira)
+- Branche fix/p0-cantilever-boundary-conditions depuis origin/main (45e3ad1), PR #19 OUVERTE, NON fusionnee (regle: pas de fusion directe dans main).
+  Correction support_boundary_conditions (beam_solver.py): console = v(0)=0, v'(0)=0 (difference finie ordre 2), M(L)=0, V(L)=0 seulement sans action terminale; simplement appuye inchange. Version solveur 0.1.1.
+  Tests: 24 passed sur la branche (22 + 2 regression valid). Etude 448 scenarios repetee via scientific_engine/validation/scale_sweep.py (nouveau, reproductible): 448/448 valid, 0 echec de bord, erreurs relatives < 5e-16, residu moment max 9,313e-10 N.m sur cette grille. Rapport: scientific_engine/validation/P0_STABILITY_REPORT.md.
+- P4-A2 (exercice optionnel, etait WAITING_DEPENDENCY): GENERE. docs/pedagogy/p4-a2-optional-exercise.md + scientific_engine/tests/test_p4_a2_exercise.py (4 tests). Branche feat/p4-a2-optional-exercise chainee sur la PR #19, PR #20 OUVERTE, NON fusionnee. Suite complete avec P4-A2: 28 passed.
+- Reste bloque (hors correction P0, non modifies): PR #5 FEM (incompatibilite solver.method contrat/wrapper); PR #6 droits de redistribution categorie B (decision humaine); PR #10/#12/#13/#14/#15/#16 NEEDS_REVIEW (aucune review humaine formelle); PR #17/#18 design NON fusionnees, originaux Stitch intacts.
+- Verdict: P0 stable sur le perimetre Phase 1 apres correction, sous reserve de la revue scientifique humaine de la PR #19 avant fusion. Seuils absolus = criteres de regression des cas de base, pas garanties universelles.
