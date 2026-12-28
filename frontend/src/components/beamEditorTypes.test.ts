@@ -1,8 +1,5 @@
-import { SUPPORT_CONFIGURATIONS, validateBeamLoads, type BeamLoad, type PointForce, type UniformlyDistributedLoad } from "./beamEditorTypes";
-
-function assert(condition: unknown, message: string): asserts condition {
-  if (!condition) throw new Error(message);
-}
+import { describe, expect, it } from "vitest";
+import { SUPPORT_CONFIGURATIONS, validateBeamLoads, type PointForce, type UniformlyDistributedLoad } from "./beamEditorTypes";
 
 const point: PointForce = {
   id: "P1",
@@ -18,19 +15,22 @@ const distributed: UniformlyDistributedLoad = {
   end_position: { value: 6, unit: "m" },
 };
 
-function main(): void {
-  assert(SUPPORT_CONFIGURATIONS.map((option) => option.value).join(",") === "simply_supported,cantilever", "selector must expose only v1.0 canonical supports");
-  assert(validateBeamLoads([point, distributed], 6).length === 0, "valid SI point and distributed loads should pass");
-  assert(validateBeamLoads([], 6).some((issue) => issue.code === "no_loads"), "empty loads must be flagged because v1.0 requires at least one");
-  assert(validateBeamLoads([point], 0).some((issue) => issue.code === "invalid_length"), "invalid beam length must be rejected");
-  const outOfBoundsPoint: PointForce = { ...point, position: { value: 6.1, unit: "m" } };
-  const invalidInterval: UniformlyDistributedLoad = { ...distributed, start_position: { value: 4, unit: "m" }, end_position: { value: 4, unit: "m" } };
-  const nonFinitePoint: PointForce = { ...point, magnitude: { value: Number.NaN, unit: "N" } };
-  assert(validateBeamLoads([outOfBoundsPoint], 6).some((issue) => issue.code === "out_of_bounds"), "out-of-range point load must be flagged");
-  assert(validateBeamLoads([invalidInterval], 6).some((issue) => issue.code === "invalid_interval"), "distributed interval must have positive length");
-  assert(validateBeamLoads([point, { ...point }], 6).some((issue) => issue.code === "duplicate_id"), "load ids must be unique");
-  assert(validateBeamLoads([nonFinitePoint], 6).some((issue) => issue.code === "non_finite"), "non-finite loads must be flagged");
-  console.log("beam editor validation tests: passed");
-}
+describe("beamEditorTypes (converti depuis le test autonome de la PR #15)", () => {
+  it("expose uniquement les deux configurations canoniques v1.0", () => {
+    expect(SUPPORT_CONFIGURATIONS.map((option) => option.value)).toEqual(["simply_supported", "cantilever"]);
+  });
 
-main();
+  it("accepte des charges SI valides et signale les cas invalides", () => {
+    expect(validateBeamLoads([point, distributed], 6)).toEqual([]);
+    expect(validateBeamLoads([], 6).some((issue) => issue.code === "no_loads")).toBe(true);
+    expect(validateBeamLoads([point], 0).some((issue) => issue.code === "invalid_length")).toBe(true);
+
+    const outOfBoundsPoint: PointForce = { ...point, position: { value: 6.1, unit: "m" } };
+    const invalidInterval: UniformlyDistributedLoad = { ...distributed, start_position: { value: 4, unit: "m" }, end_position: { value: 4, unit: "m" } };
+    const nonFinitePoint: PointForce = { ...point, magnitude: { value: Number.NaN, unit: "N" } };
+    expect(validateBeamLoads([outOfBoundsPoint], 6).some((issue) => issue.code === "out_of_bounds")).toBe(true);
+    expect(validateBeamLoads([invalidInterval], 6).some((issue) => issue.code === "invalid_interval")).toBe(true);
+    expect(validateBeamLoads([point, { ...point }], 6).some((issue) => issue.code === "duplicate_id")).toBe(true);
+    expect(validateBeamLoads([nonFinitePoint], 6).some((issue) => issue.code === "non_finite")).toBe(true);
+  });
+});

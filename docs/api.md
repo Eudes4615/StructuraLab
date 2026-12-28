@@ -1,8 +1,8 @@
 # API StructuraLab — contrat cible et état d’implémentation
 
-**Statut :** photographie au 27 décembre 2026. Les décisions MVP relatives au payload détaillé v1.0, aux unités SI, au signe, aux résultats et aux erreurs HTTP ont été approuvées par le responsable humain. Les PR #11 et #12 restent ouvertes; les tolérances scientifiques et l’état numérique des consoles nécessitent encore une revue.
+**Statut :** photographie au 28 décembre 2026 (mission Manus P1–P5). Les décisions MVP relatives au payload détaillé v1.0, aux unités SI, au signe, aux résultats et aux erreurs HTTP ont été approuvées par le responsable humain. Le P0 est corrigé, vérifié et fusionné (PR #19) ; les consoles sont stables sur les cas de référence. Les PR #11 et #12 restent ouvertes pour revue documentaire.
 
-> **Important :** un squelette FastAPI et des modèles Pydantic v1.0 existent désormais dans `backend/`. Aucun endpoint métier n’est encore implémenté. Les exemples ci-dessous décrivent la forme attendue et ne sont pas des appels testés à un service actif.
+> **Important :** un squelette FastAPI et des modèles Pydantic v1.0 existent désormais dans `backend/` (P1-A5). Aucun endpoint métier n’est encore implémenté : les routes restent la responsabilité du responsable principal (OpenCode) et doivent être coordonnées avant toute modification. Le frontend (P2-A1/P2-A3/P2-A5) appelle déjà ce contrat via `frontend/src/services/api.ts` et affiche une erreur explicite tant que `/simulate` ne répond pas ; aucun résultat n’est fabriqué côté client. Les exemples ci-dessous décrivent la forme attendue et ne sont pas des appels testés à un service actif.
 
 ## Routes prévues
 

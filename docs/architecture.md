@@ -1,6 +1,6 @@
 # Architecture StructuraLab
 
-**État de cette note :** photographie du dépôt au 27 décembre 2026. Elle distingue le squelette technique maintenant présent des fonctions métier toujours à implémenter; elle ne certifie pas les tolérances scientifiques.
+**État de cette note :** photographie du dépôt au 28 décembre 2026 (mission Manus P1–P5). Elle distingue le squelette technique et le frontend maintenant présents des fonctions métier toujours à implémenter (endpoints, tuteur/RAG, profil apprenant) ; elle ne certifie pas au-delà des tests réellement exécutés.
 
 ## Vision cible
 
@@ -18,19 +18,23 @@ Le MVP visé comprend un laboratoire de poutres 2D (poutre simplement appuyée e
 
 | Zone | État observé | Limites connues |
 |---|---|---|
-| `scientific_engine/analytical/beam_solver.py` | Solveur analytique Python présent | Périmètre limité aux cas et charges décrits dans le code et les tests; ne pas confondre avec une résolution générale. |
-| `scientific_engine/tests/` | Suite de tests pytest présente; 22 tests réussis lors de la dernière exécution réelle | La version de pytest est bornée dans `backend/requirements-dev.txt`, sans verrouillage à une version exacte. |
-| `scientific_engine/validation/` | Cas de référence et étude de 448 scénarios documentés | Les tolérances restent provisoires; PR #12 ouverte et en attente de revue. |
+| `scientific_engine/analytical/beam_solver.py` | Solveur analytique Python présent et corrigé (P0, PR #19 fusionnée) | Périmètre limité aux cas et charges décrits dans le code et les tests; ne pas confondre avec une résolution générale. |
+| `scientific_engine/tests/` | Suite pytest présente; backend+moteur : 49 tests réussis le 28 décembre 2026 | La version de pytest est bornée dans `backend/requirements-dev.txt`, sans verrouillage à une version exacte. |
+| `scientific_engine/validation/` | Cas de référence, étude de 448 scénarios et rapport P0 | Balayage d’échelles : 448/448 scénarios `valid`, 0 échec aux limites (28 décembre 2026). |
 | `backend/app/` | Squelette FastAPI et DTO Pydantic `SimulationRequest`/`SimulationResult` présents | Aucun endpoint métier; la responsabilité de leur implémentation reste au responsable des endpoints. |
 | `backend/tests/` | Tests des modèles Pydantic présents | Pas de tests d’intégration HTTP ni d’endpoints. |
-| `contracts/` | Contrat v1.0 et décisions MVP documentés dans la PR #11 | Six choix MVP approuvés; PR #11 toujours ouverte, pas de revue humaine visible. |
-| `docs/scientific/conventions.md` | Convention de signe et quatre cas approuvés; tolérances en attente | PR #12 ouverte; chevauchement de fichier avec PR #11 à résoudre avant fusion combinée. |
-| `bibliotheque/` | Catalogue et documents scientifiques présents | Cela ne constitue pas encore un corpus RAG validé, indexé ou cité par un tuteur. |
-| Frontend, visualisations, tuteur, RAG applicatif et persistance | Absents de l’arbre suivi observé | Pas de parcours utilisateur/API opérationnel. |
+| `contracts/` | Contrat v1.0 et décisions MVP documentés dans la PR #11 | Six choix MVP approuvés; PR #11 toujours ouverte. |
+| `docs/scientific/conventions.md` | Convention de signe et quatre cas approuvés | PR #12 ouverte; chevauchement de fichier avec PR #11 à résoudre avant fusion combinée. |
+| `bibliotheque/fiches_scientifiques/` | Quatre fiches sourcées SS-01, SS-02, C-01, C-02 (statut `NEEDS_REVIEW`) | Pas encore un corpus RAG validé, indexé ou cité par un tuteur ; relecture scientifique requise. |
+| `frontend/src/features/laboratories/` | Laboratoire interactif P2-A1 intégré dans `App.tsx` | Dépend d’un `/simulate` réel pour afficher des résultats ; erreurs explicites sinon. |
+| `frontend/src/features/visualizations/` | Diagrammes V/M et déformée amplifiée SVG (P2-A3) | Proposition isolée v0 (Next.js, fixtures) non intégrée ; implémentation v1.0 via `mapSimulationResult`. |
+| `frontend/src/features/exercises/` | Exercice optionnel à trous P4-A2 (SS-01→C-02, diagnostics D01/D04/D05) | Aucun profil apprenant : mécanisme absent du dépôt, abstention explicite. |
+| `frontend/src/services/api.ts` | Client typé v1.0, états loading/error/success (P2-A5) | Endpoints non implémentés côté backend (OpenCode) ; validation stricte des réponses. |
+| Tuteur, RAG applicatif | Absents | Aucun service tuteur ; `/tutor/ask` reste à implémenter par le responsable principal. |
 
 ## Contrats et flux attendus
 
-Le flux visé est : éditeur de laboratoire → requête `SimulationRequest` → API → moteur scientifique → `SimulationResult` → visualisations et tuteur. Le moteur est la source des valeurs numériques; le LLM, lorsqu’il sera livré, devra expliquer ces valeurs sans les recalculer.
+Le flux présent côté frontend est : laboratoire P2-A1 → `SimulationApiClient.simulate()` → `POST /simulate` (contrat v1.0) → `mapSimulationResult` → visualisations P2-A3. Le maillon HTTP backend reste à livrer par le responsable principal des endpoints ; tant qu’il est absent, l’interface affiche l’erreur sans résultat. Le moteur est la source des valeurs numériques ; le LLM, lorsqu’il sera livré, devra expliquer ces valeurs sans les recalculer.
 
 Le contrat décrit `POST /simulate`, `POST /tutor/ask` et `GET /health`. Le squelette FastAPI n’enregistre encore aucune de ces routes. Les DTO Pydantic valident la forme, les unités et les champs déclarés; la validation métier et la traduction HTTP restent à implémenter.
 

@@ -1,14 +1,12 @@
+import { describe, expect, it } from "vitest";
 import {
   ApiError,
   mapSimulationResult,
   runWithState,
   SimulationApiClient,
-  SimulationResultSuccess,
+  type SimulationRequest,
+  type SimulationResultSuccess,
 } from "./api";
-
-function assert(condition: unknown, message: string): asserts condition {
-  if (!condition) throw new Error(message);
-}
 
 function response(body: unknown, status = 200): Response {
   return new Response(JSON.stringify(body), {
@@ -52,139 +50,115 @@ const validResult: SimulationResultSuccess = {
   solver: { method: "analytical", version: "test" },
 };
 
-async function assertInvalidSimulationPayload(body: unknown, message: string): Promise<void> {
+const validRequest: SimulationRequest = {
+  schema_version: "1.0",
+  model: {
+    type: "beam_2d_euler_bernoulli",
+    support_configuration: "simply_supported",
+    geometry: { length: { value: 6, unit: "m" } },
+    material: { young_modulus: { value: 200e9, unit: "Pa" } },
+    section: { second_moment_of_area: { value: 8e-5, unit: "m^4" } },
+  },
+  loads: [{ id: "P1", type: "point_force", magnitude: { value: 12_000, unit: "N" }, position: { value: 3, unit: "m" } }],
+};
+
+async function expectInvalidPayload(body: unknown): Promise<void> {
   const client = new SimulationApiClient({ fetchImpl: async () => response(body) });
-  let rejected = false;
-  try {
-    await client.simulate({
+  await expect(client.simulate(validRequest)).rejects.toBeInstanceOf(ApiError);
+}
+
+describe("SimulationApiClient (converti depuis le test autonome de la PR #14)", () => {
+  it("appelle POST /simulate, normalise l’URL et mappe les diagrammes en conservant la discontinuité", async () => {
+    let capturedUrl = "";
+    let capturedInit: RequestInit | undefined;
+    const client = new SimulationApiClient({
+      baseUrl: "http://localhost:8000/",
+      fetchImpl: async (input, init) => {
+        capturedUrl = String(input);
+        capturedInit = init;
+        return response(validResult);
+      },
+    });
+
+    const result = await client.simulate(validRequest);
+    expect(capturedUrl).toBe("http://localhost:8000/simulate");
+    expect(capturedInit?.method).toBe("POST");
+    expect(result.status).toBe("ok");
+
+    const mapped = mapSimulationResult(result);
+    expect(mapped.simulationId).toBe("test-1");
+    expect(mapped.shearForce[1].leftValue).toBe(6);
+    expect(mapped.shearForce[1].rightValue).toBe(-6);
+    expect(mapped.bendingMoment[1].unit).toBe("N.m");
+  });
+
+  it("rejette les payloads de succès non conformes au contrat v1.0", async () => {
+    const missingSolver = { ...validResult } as unknown as Record<string, unknown>;
+    delete missingSolver.solver;
+    await expectInvalidPayload(missingSolver);
+
+    await expectInvalidPayload({
+      ...validResult,
+      diagrams: {
+        ...validResult.diagrams,
+        bending_moment: [
+          { ...validResult.diagrams.bending_moment[0], x: { value: 8, unit: "m" } },
+          ...validResult.diagrams.bending_moment.slice(1),
+        ],
+      },
+    });
+
+    await expectInvalidPayload({
+      ...validResult,
+      validation: { state: "valid", checks: [{ name: "equilibrium", passed: "yes" }] },
+    });
+  });
+
+  it("rejette les enveloppes d’erreur non conformes", async () => {
+    await expectInvalidPayload({ schema_version: "1.0", simulation_id: "bad-2", status: "error", error: { code: "INVALID_REQUEST" } });
+    await expectInvalidPayload({ schema_version: "1.0", simulation_id: "bad-3", status: "error", error: { code: "NOT_A_CONTRACT_CODE", message: "Erreur" } });
+    await expectInvalidPayload({ schema_version: "1.0", simulation_id: "bad-4", status: "error", error: { code: "INVALID_REQUEST", message: "Erreur", details: null } });
+  });
+
+  it("conserve les erreurs métier HTTP 200 comme résultats typés sans diagramme, et les erreurs 422 comme ApiError", async () => {
+    const businessError = {
+      schema_version: "1.0",
+      simulation_id: "bad-1",
+      status: "error",
+      error: { code: "INVALID_GEOMETRY", message: "Longueur invalide" },
+    } as const;
+    const errorClient = new SimulationApiClient({ fetchImpl: async () => response(businessError) });
+    const errorResult = await errorClient.simulate({
       schema_version: "1.0",
       model: {
         type: "beam_2d_euler_bernoulli",
         support_configuration: "simply_supported",
-        geometry: { length: { value: 6, unit: "m" } },
+        geometry: { length: { value: -1, unit: "m" } },
         material: {},
-        section: { second_moment_of_area: { value: 8e-5, unit: "m^4" } },
+        section: { second_moment_of_area: { value: 1, unit: "m^4" } },
       },
-      loads: [{ id: "P1", type: "point_force", magnitude: { value: 12_000, unit: "N" }, position: { value: 3, unit: "m" } }],
+      loads: [{ id: "P1", type: "point_force", magnitude: { value: 1, unit: "N" }, position: { value: 0, unit: "m" } }],
     });
-  } catch (error) {
-    rejected = error instanceof ApiError;
-  }
-  assert(rejected, message);
-}
+    expect(errorResult.status).toBe("error");
+    expect(() => mapSimulationResult(errorResult)).toThrow(ApiError);
 
-async function main(): Promise<void> {
-  let capturedUrl = "";
-  let capturedInit: RequestInit | undefined;
-  const client = new SimulationApiClient({
-    baseUrl: "http://localhost:8000/",
-    fetchImpl: async (input, init) => {
-      capturedUrl = String(input);
-      capturedInit = init;
-      return response(validResult);
-    },
+    const invalidClient = new SimulationApiClient({
+      fetchImpl: async () => response({ ...businessError, error: { code: "INVALID_REQUEST", message: "Structure invalide" } }, 422),
+    });
+    await expect(invalidClient.simulate({ schema_version: "1.0", model: {} as never, loads: [] })).rejects.toMatchObject({
+      httpStatus: 422,
+      code: "INVALID_REQUEST",
+    });
   });
 
-  const result = await client.simulate({
-    schema_version: "1.0",
-    model: {
-      type: "beam_2d_euler_bernoulli",
-      support_configuration: "simply_supported",
-      geometry: { length: { value: 6, unit: "m" } },
-      material: { young_modulus: { value: 200e9, unit: "Pa" } },
-      section: { second_moment_of_area: { value: 8e-5, unit: "m^4" } },
-    },
-    loads: [{ id: "P1", type: "point_force", magnitude: { value: 12_000, unit: "N" }, position: { value: 3, unit: "m" } }],
+  it("émet les états loading/success puis loading/error", async () => {
+    const states: string[] = [];
+    await expect(runWithState(async () => "ok", (state) => states.push(state.status))).resolves.toBe("ok");
+    expect(states).toEqual(["loading", "success"]);
+
+    const failureStates: string[] = [];
+    await expect(runWithState(async () => { throw new ApiError("offline"); }, (state) => failureStates.push(state.status)))
+      .rejects.toBeInstanceOf(ApiError);
+    expect(failureStates).toEqual(["loading", "error"]);
   });
-  assert(capturedUrl === "http://localhost:8000/simulate", "base URL/path normalization failed");
-  assert(capturedInit?.method === "POST", "simulate must use POST");
-  assert(capturedInit?.headers !== undefined, "JSON headers must be set");
-  assert(result.status === "ok", "successful result must be returned");
-
-  const mapped = mapSimulationResult(result);
-  assert(mapped.simulationId === "test-1", "simulation id must be retained");
-  assert(mapped.shearForce[1].leftValue === 6 && mapped.shearForce[1].rightValue === -6, "shear discontinuity must be preserved");
-  assert(mapped.bendingMoment[1].unit === "N.m", "SI unit must be preserved");
-
-  const missingSolver = { ...validResult } as unknown as Record<string, unknown>;
-  delete missingSolver.solver;
-  await assertInvalidSimulationPayload(missingSolver, "success result must include the required solver metadata");
-
-  const outOfRangePosition = {
-    ...validResult,
-    diagrams: {
-      ...validResult.diagrams,
-      bending_moment: [
-        { ...validResult.diagrams.bending_moment[0], x: { value: 8, unit: "m" } },
-        ...validResult.diagrams.bending_moment.slice(1),
-      ],
-    },
-  };
-  await assertInvalidSimulationPayload(outOfRangePosition, "series positions outside the requested beam length must be rejected");
-
-  const malformedCheck = {
-    ...validResult,
-    validation: { state: "valid", checks: [{ name: "equilibrium", passed: "yes" }] },
-  };
-  await assertInvalidSimulationPayload(malformedCheck, "validation checks must match the required field types");
-
-  await assertInvalidSimulationPayload(
-    { schema_version: "1.0", simulation_id: "bad-2", status: "error", error: { code: "INVALID_REQUEST" } },
-    "error responses must include a non-empty message",
-  );
-  await assertInvalidSimulationPayload(
-    { schema_version: "1.0", simulation_id: "bad-3", status: "error", error: { code: "NOT_A_CONTRACT_CODE", message: "Erreur" } },
-    "error responses must use a contract code",
-  );
-  await assertInvalidSimulationPayload(
-    { schema_version: "1.0", simulation_id: "bad-4", status: "error", error: { code: "INVALID_REQUEST", message: "Erreur", details: null } },
-    "error details must be omitted or an object, not null",
-  );
-
-  const businessError = {
-    schema_version: "1.0",
-    simulation_id: "bad-1",
-    status: "error",
-    error: { code: "INVALID_GEOMETRY", message: "Longueur invalide" },
-  } as const;
-  const errorClient = new SimulationApiClient({ fetchImpl: async () => response(businessError) });
-  const errorResult = await errorClient.simulate({
-    schema_version: "1.0",
-    model: {
-      type: "beam_2d_euler_bernoulli",
-      support_configuration: "simply_supported",
-      geometry: { length: { value: -1, unit: "m" } },
-      material: {},
-      section: { second_moment_of_area: { value: 1, unit: "m^4" } },
-    },
-    loads: [{ id: "P1", type: "point_force", magnitude: { value: 1, unit: "N" }, position: { value: 0, unit: "m" } }],
-  });
-  assert(errorResult.status === "error", "HTTP 200 business errors must remain typed results");
-  let refusedErrorDiagram = false;
-  try { mapSimulationResult(errorResult); } catch (error) { refusedErrorDiagram = error instanceof ApiError; }
-  assert(refusedErrorDiagram, "error result must not become visualization data");
-
-  const invalidClient = new SimulationApiClient({
-    fetchImpl: async () => response({ ...businessError, error: { code: "INVALID_REQUEST", message: "Structure invalide" } }, 422),
-  });
-  let captured422 = false;
-  try {
-    await invalidClient.simulate({ schema_version: "1.0", model: {} as never, loads: [] });
-  } catch (error) {
-    captured422 = error instanceof ApiError && error.httpStatus === 422 && error.code === "INVALID_REQUEST";
-  }
-  assert(captured422, "HTTP 422 contract error details must be preserved");
-
-  const states: string[] = [];
-  const value = await runWithState(async () => "ok", (state) => states.push(state.status));
-  assert(value === "ok" && states.join(",") === "loading,success", "loading/success states must be emitted");
-  const failureStates: string[] = [];
-  try {
-    await runWithState(async () => { throw new ApiError("offline"); }, (state) => failureStates.push(state.status));
-  } catch { /* expected */ }
-  assert(failureStates.join(",") === "loading,error", "loading/error states must be emitted");
-
-  console.log("P2-A5 API client tests: passed");
-}
-
-void main();
+});

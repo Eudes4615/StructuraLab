@@ -49,21 +49,34 @@ textarea {
   line-height: 1.15;
 }
 
-.setup-notice {
-  max-width: 48rem;
+section {
+  margin-block: 2rem;
   padding: 1.5rem;
   border: 1px solid #d8dee8;
   border-radius: 0.75rem;
   background: #fff;
 }
 
-.setup-notice h2 {
-  margin: 0 0 0.75rem;
-  font-size: 1.125rem;
+section h2 {
+  margin-top: 0;
+  color: #182230;
 }
 
-.setup-notice p {
-  margin: 0;
-  color: #526174;
-  line-height: 1.6;
+figure {
+  margin-inline: 0;
+}
+
+button {
+  margin-block: 0.5rem;
+  padding: 0.5rem 1rem;
+  border: 1px solid #182230;
+  border-radius: 0.5rem;
+  background: #182230;
+  color: #fff;
+  cursor: pointer;
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
 }
