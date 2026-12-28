@@ -1,0 +1,771 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>StructuraLab — Main Dashboard</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'light-primary': '#006194',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#007BB9',
+        'light-on-primary-container': '#FDFCFF',
+        'light-secondary': '#6B38D4',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#8455EF',
+        'light-on-secondary-container': '#FFFBFF',
+        'light-tertiary': '#994100',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#C05400',
+        'light-on-tertiary-container': '#FFFBFF',
+        'light-success': '#0D7A48',
+        'light-on-success': '#FFFFFF',
+        'light-success-container': '#D1FAE5',
+        'light-on-success-container': '#064E3B',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FAF8FF',
+        'light-on-background': '#131B2E',
+        'light-surface': '#FAF8FF',
+        'light-surface-dim': '#D2D9F4',
+        'light-surface-bright': '#FAF8FF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F2F3FF',
+        'light-surface-container': '#EAEDFF',
+        'light-surface-container-high': '#E2E7FF',
+        'light-surface-container-highest': '#DAE2FD',
+        'light-on-surface': '#131B2E',
+        'light-surface-variant': '#DBE3EE',
+        'light-on-surface-variant': '#3F4850',
+        'light-outline': '#707881',
+        'light-outline-variant': '#BFC7D2',
+        'light-inverse-surface': '#283044',
+        'light-inverse-on-surface': '#EEF0FF',
+        'light-inverse-primary': '#93CCFF',
+        'dark-primary': '#93CCFF',
+        'dark-on-primary': '#003351',
+        'dark-primary-container': '#0284C7',
+        'dark-on-primary-container': '#131313',
+        'dark-secondary': '#D0BCFF',
+        'dark-on-secondary': '#3C0091',
+        'dark-secondary-container': '#571BC1',
+        'dark-on-secondary-container': '#E9DDFF',
+        'dark-tertiary': '#FFB690',
+        'dark-on-tertiary': '#552100',
+        'dark-tertiary-container': '#C45600',
+        'dark-on-tertiary-container': '#060606',
+        'dark-success': '#6EE7B7',
+        'dark-on-success': '#003822',
+        'dark-success-container': '#065F46',
+        'dark-on-success-container': '#D1FAE5',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#0B1326',
+        'dark-on-background': '#DAE2FD',
+        'dark-surface': '#0B1326',
+        'dark-surface-dim': '#060E20',
+        'dark-surface-bright': '#31394D',
+        'dark-surface-container-lowest': '#060E20',
+        'dark-surface-container-low': '#131B2E',
+        'dark-surface-container': '#171F33',
+        'dark-surface-container-high': '#222A3D',
+        'dark-surface-container-highest': '#2D3449',
+        'dark-on-surface': '#DAE2FD',
+        'dark-surface-variant': '#3F4850',
+        'dark-on-surface-variant': '#BFC7D2',
+        'dark-outline': '#89929B',
+        'dark-outline-variant': '#283044',
+        'dark-inverse-surface': '#DAE2FD',
+        'dark-inverse-on-surface': '#283044',
+        'dark-inverse-primary': '#006398',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Space Grotesk"', 'sans-serif'],
+        'headline': ['"Space Grotesk"', 'sans-serif'],
+        'title': ['"Radio Canada Big"', 'sans-serif'],
+        'body': ['"Radio Canada Big"', 'sans-serif'],
+        'label': ['"Radio Canada Big"', 'sans-serif'],
+        'mono': ['"Space Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '19px', letterSpacing: '0px', fontWeight: '400' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+        'surface-exit': '140ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Radio+Canada+Big:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body antialiased selection:bg-light-primary selection:text-light-on-primary dark:selection:bg-dark-primary dark:selection:text-dark-on-primary">
+
+  <div class="min-h-[1024px] flex flex-col lg:flex-row" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Left Navigation Rail -->
+    <aside id="app-sidebar" class="hidden lg:flex lg:w-64 lg:shrink-0 flex-col justify-between bg-light-surface-container-low dark:bg-dark-surface-container-low border-r border-light-outline-variant dark:border-dark-outline-variant min-h-[1024px]" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-gutter-lg p-gutter-lg">
+        <!-- Brand Mark -->
+        <div class="flex items-center justify-between gap-gutter-sm pb-gutter-md border-b border-light-outline-variant dark:border-dark-outline-variant">
+          <div class="flex items-center gap-gutter-sm">
+            <div class="w-8 h-8 rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">architecture</span>
+            </div>
+            <div class="flex flex-col">
+              <span class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface leading-tight">StructuraLab</span>
+              <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">v2.4 · SI Units</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Primary Navigation -->
+        <nav aria-label="Primary workspace navigation" class="flex flex-col gap-gutter-xs">
+          <span class="px-gutter-sm py-gutter-xs font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant uppercase tracking-wider">Platform</span>
+          <a href="#dashboard" aria-current="page" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-primary dark:text-dark-primary font-label text-label-lg">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">dashboard</span>
+            <span>Dashboard</span>
+          </a>
+          <a href="#projects" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container hover:text-light-on-surface dark:hover:text-dark-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">folder_open</span>
+            <span>Projects</span>
+          </a>
+          <a href="#library" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container hover:text-light-on-surface dark:hover:text-dark-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">menu_book</span>
+            <span>Scientific Library</span>
+          </a>
+          <a href="#ai-tutor" class="flex items-center justify-between gap-gutter-sm px-gutter-md py-gutter-sm rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container hover:text-light-on-surface dark:hover:text-dark-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="flex items-center gap-gutter-md">
+              <span class="material-symbols-outlined text-[18px] text-light-secondary dark:text-dark-secondary" aria-hidden="true">auto_awesome</span>
+              <span>AI Tutor</span>
+            </span>
+            <span class="w-2 h-2 rounded-full bg-light-secondary dark:bg-dark-secondary" aria-hidden="true"></span>
+          </a>
+          <a href="#learning" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container hover:text-light-on-surface dark:hover:text-dark-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">school</span>
+            <span>Learning Path</span>
+          </a>
+          <a href="#research" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container hover:text-light-on-surface dark:hover:text-dark-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">science</span>
+            <span>Research</span>
+          </a>
+          <a href="#teacher" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container hover:text-light-on-surface dark:hover:text-dark-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">groups</span>
+            <span>Teacher</span>
+          </a>
+          <a href="#admin" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container hover:text-light-on-surface dark:hover:text-dark-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">admin_panel_settings</span>
+            <span>Administration</span>
+          </a>
+        </nav>
+
+        <!-- Laboratories Quick Access -->
+        <nav aria-label="Scientific laboratories" class="flex flex-col gap-gutter-xs pt-gutter-md border-t border-light-outline-variant dark:border-dark-outline-variant">
+          <span class="px-gutter-sm py-gutter-xs font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant uppercase tracking-wider">Laboratories</span>
+          <a href="#lab-structural" class="flex items-center justify-between px-gutter-md py-gutter-xs rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container hover:text-light-on-surface dark:hover:text-dark-on-surface font-body text-body-sm transition-colors duration-state-change">
+            <span>Structural Mechanics</span>
+            <span class="font-mono text-mono-sm text-light-primary dark:text-dark-primary">01</span>
+          </a>
+          <a href="#lab-geotech" class="flex items-center justify-between px-gutter-md py-gutter-xs rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container hover:text-light-on-surface dark:hover:text-dark-on-surface font-body text-body-sm transition-colors duration-state-change">
+            <span>Geotechnical Eng.</span>
+            <span class="font-mono text-mono-sm">02</span>
+          </a>
+          <a href="#lab-hydraulics" class="flex items-center justify-between px-gutter-md py-gutter-xs rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container hover:text-light-on-surface dark:hover:text-dark-on-surface font-body text-body-sm transition-colors duration-state-change">
+            <span>Hydraulics</span>
+            <span class="font-mono text-mono-sm">03</span>
+          </a>
+          <a href="#lab-materials" class="flex items-center justify-between px-gutter-md py-gutter-xs rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container hover:text-light-on-surface dark:hover:text-dark-on-surface font-body text-body-sm transition-colors duration-state-change">
+            <span>Materials Science</span>
+            <span class="font-mono text-mono-sm">04</span>
+          </a>
+          <a href="#lab-math" class="flex items-center justify-between px-gutter-md py-gutter-xs rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container hover:text-light-on-surface dark:hover:text-dark-on-surface font-body text-body-sm transition-colors duration-state-change">
+            <span>Math &amp; Physics</span>
+            <span class="font-mono text-mono-sm">05</span>
+          </a>
+          <a href="#lab-robotics" class="flex items-center justify-between px-gutter-md py-gutter-xs rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container hover:text-light-on-surface dark:hover:text-dark-on-surface font-body text-body-sm transition-colors duration-state-change">
+            <span>Robotics &amp; Systems</span>
+            <span class="font-mono text-mono-sm">06</span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- Solver Kernel Footer -->
+      <div class="p-gutter-lg border-t border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <div class="flex items-center gap-gutter-sm">
+            <!-- COMPONENT: badge-dot -->
+            <span data-component-id="badge-dot" data-component-type="badge" data-component-variant="dot" role="status" aria-label="Solver engine ready" class="inline-block w-2.5 h-2.5 rounded-full bg-light-success dark:bg-dark-success"></span>
+            <span class="font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface">FEA Kernel Ready</span>
+          </div>
+          <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">0.0 ms</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace Area -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <!-- Top Context Bar -->
+      <header class="h-14 shrink-0 px-gutter-xl bg-light-surface-container-low dark:bg-dark-surface-container-low border-b border-light-outline-variant dark:border-dark-outline-variant flex items-center justify-between gap-gutter-lg">
+        <div class="flex items-center gap-gutter-md min-w-0">
+          <button id="mobile-nav-toggle" type="button" aria-label="Toggle navigation menu" class="lg:hidden inline-flex items-center justify-center w-9 h-9 rounded bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span>
+          </button>
+          <div class="flex items-center gap-gutter-sm min-w-0">
+            <span class="font-title text-title-sm text-light-on-surface dark:text-dark-on-surface truncate">Platform Overview</span>
+            <span class="hidden sm:inline text-light-outline-variant dark:text-dark-outline-variant">/</span>
+            <span class="hidden sm:inline font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant truncate">Workspace: Structural &amp; Multi-Physics</span>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-gutter-md">
+          <!-- Search Bar -->
+          <div class="hidden md:flex items-center gap-gutter-sm px-gutter-md py-gutter-xs rounded bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant w-64">
+            <span class="material-symbols-outlined text-[18px] text-light-on-surface-variant dark:text-dark-on-surface-variant" aria-hidden="true">search</span>
+            <input type="search" placeholder="Search models, papers, solvers..." aria-label="Search models, papers, and solvers" class="w-full bg-transparent border-0 p-0 text-body-sm text-light-on-surface dark:text-dark-on-surface placeholder:text-light-on-surface-variant dark:placeholder:text-dark-on-surface-variant focus:ring-0">
+          </div>
+
+          <!-- Theme Polarity Switch -->
+          <button id="theme-toggle" type="button" aria-label="Toggle dark and light theme" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface font-label text-label-sm hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high transition-colors duration-state-change">
+            <span id="theme-icon" class="material-symbols-outlined text-[16px]" aria-hidden="true">light_mode</span>
+            <span id="theme-label">Light</span>
+          </button>
+
+          <!-- Notifications -->
+          <button type="button" aria-label="3 unread notifications" class="relative inline-flex items-center justify-center w-9 h-9 rounded bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">notifications</span>
+            <!-- COMPONENT: badge-numeric -->
+            <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" aria-hidden="true" class="absolute -top-1 -right-1 inline-flex items-center justify-center min-w-5 h-5 px-1 rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary tabular-nums">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm">3</span>
+            </span>
+          </button>
+
+          <!-- User Identity -->
+          <div class="hidden sm:flex items-center gap-gutter-sm pl-gutter-sm border-l border-light-outline-variant dark:border-dark-outline-variant">
+            <div class="w-8 h-8 rounded-full bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container flex items-center justify-center font-headline text-label-sm font-bold">EV</div>
+            <div class="flex flex-col">
+              <span class="font-label text-label-sm text-light-on-surface dark:text-dark-on-surface leading-tight">Dr. Elena Vance</span>
+              <span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant leading-tight">Researcher</span>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Scrollable Main Content -->
+      <main class="flex-1 p-page-margin flex flex-col gap-section max-w-[1440px] w-full mx-auto">
+        <!-- Page Header & Quick Actions -->
+        <section class="flex flex-col md:flex-row md:items-center justify-between gap-gutter-lg">
+          <div class="flex flex-col gap-gutter-xs">
+            <div class="flex flex-wrap items-center gap-gutter-md">
+              <h1 class="font-display text-display-lg-mobile md:text-display-lg text-light-on-surface dark:text-dark-on-surface">Engineering &amp; Research Overview</h1>
+              <!-- COMPONENT: badge-warning -->
+              <span data-component-id="badge-warning" data-component-type="badge" data-component-variant="warning" role="status" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-0.5 rounded-full bg-light-tertiary-container dark:bg-dark-tertiary-container text-light-on-tertiary-container dark:text-dark-on-tertiary-container font-label text-label-sm">
+                <span class="material-symbols-outlined text-[14px]" aria-hidden="true">info</span>
+                <span data-design-text-token="label-sm">Illustrative Sample Data</span>
+              </span>
+            </div>
+            <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant max-w-prose">
+              Construct physical models, execute deterministic numerical solvers, and inspect verified results with AI-assisted interpretation.
+            </p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-gutter-sm shrink-0">
+            <!-- COMPONENT: button-with-icon -->
+            <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:opacity-90">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+              <span data-design-text-token="label-lg">New Experiment</span>
+            </button>
+
+            <!-- COMPONENT: button-secondary -->
+            <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-highest dark:hover:bg-dark-surface-container-highest">
+              <span data-design-text-token="label-lg">Open Structural Lab</span>
+            </button>
+
+            <!-- COMPONENT: button-ai -->
+            <button data-component-id="button-ai" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container font-label text-label-lg transition-colors duration-state-change ease-state-change hover:opacity-90">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">auto_awesome</span>
+              <span data-design-text-token="label-lg">Ask AI Tutor</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- Recent Projects -->
+        <section class="flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between gap-gutter-md">
+            <h2 class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface">Recent Projects</h2>
+            <a href="#projects" class="font-label text-label-lg text-light-primary dark:text-dark-primary hover:underline">View All Projects</a>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
+            <!-- Project 1: Validated -->
+            <!-- COMPONENT: card-action -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full flex flex-col justify-between gap-gutter-md p-gutter-lg rounded-md bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant">
+              <div class="flex flex-col gap-gutter-sm">
+                <header class="flex items-start justify-between gap-gutter-sm">
+                  <div class="flex flex-col gap-gutter-xs">
+                    <span class="font-mono text-mono-sm text-light-primary dark:text-dark-primary">PRJ-204 · Structural</span>
+                    <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">3-Span Continuous Girder</h3>
+                  </div>
+                  <!-- COMPONENT: badge-success -->
+                  <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-0.5 rounded-full bg-light-success-container dark:bg-dark-success-container text-light-on-success-container dark:text-dark-on-success-container font-label text-label-sm shrink-0">
+                    <span class="material-symbols-outlined text-[14px]" aria-hidden="true">check_circle</span>
+                    <span data-design-text-token="label-sm">Validated</span>
+                  </span>
+                </header>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                  Steel HEB 300, distributed dead + live load combination (1.35G + 1.5Q). Sample δmax = 11.4 mm.
+                </p>
+              </div>
+              <footer class="flex items-center justify-between gap-gutter-sm pt-gutter-sm border-t border-light-outline-variant dark:border-dark-outline-variant">
+                <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Updated 18m ago</span>
+                <button type="button" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface font-label text-label-sm hover:bg-light-surface-container-highest dark:hover:bg-dark-surface-container-highest">
+                  <span data-design-text-token="label-sm">Open Model</span>
+                </button>
+              </footer>
+            </article>
+
+            <!-- Project 2: Warning -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full flex flex-col justify-between gap-gutter-md p-gutter-lg rounded-md bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant">
+              <div class="flex flex-col gap-gutter-sm">
+                <header class="flex items-start justify-between gap-gutter-sm">
+                  <div class="flex flex-col gap-gutter-xs">
+                    <span class="font-mono text-mono-sm text-light-primary dark:text-dark-primary">PRJ-198 · Geotechnical</span>
+                    <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Clay Slope Seepage 3D</h3>
+                  </div>
+                  <span data-component-id="badge-warning" data-component-type="badge" data-component-variant="warning" role="status" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-0.5 rounded-full bg-light-tertiary-container dark:bg-dark-tertiary-container text-light-on-tertiary-container dark:text-dark-on-tertiary-container font-label text-label-sm shrink-0">
+                    <span class="material-symbols-outlined text-[14px]" aria-hidden="true">warning</span>
+                    <span data-design-text-token="label-sm">Low FS (1.12)</span>
+                  </span>
+                </header>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                  3-layer Mohr-Coulomb profile with elevated phreatic surface. Sample factor of safety below 1.25 threshold.
+                </p>
+              </div>
+              <footer class="flex items-center justify-between gap-gutter-sm pt-gutter-sm border-t border-light-outline-variant dark:border-dark-outline-variant">
+                <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Updated 2h ago</span>
+                <button type="button" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface font-label text-label-sm hover:bg-light-surface-container-highest dark:hover:bg-dark-surface-container-highest">
+                  <span data-design-text-token="label-sm">Inspect Slope</span>
+                </button>
+              </footer>
+            </article>
+
+            <!-- Project 3: Unstable -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full flex flex-col justify-between gap-gutter-md p-gutter-lg rounded-md bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant">
+              <div class="flex flex-col gap-gutter-sm">
+                <header class="flex items-start justify-between gap-gutter-sm">
+                  <div class="flex flex-col gap-gutter-xs">
+                    <span class="font-mono text-mono-sm text-light-primary dark:text-dark-primary">PRJ-191 · Structural</span>
+                    <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Truss Roof Buckling Test</h3>
+                  </div>
+                  <!-- COMPONENT: badge-error -->
+                  <span data-component-id="badge-error" data-component-type="badge" data-component-variant="error" role="status" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-0.5 rounded-full bg-light-error-container dark:bg-dark-error-container text-light-on-error-container dark:text-dark-on-error-container font-label text-label-sm shrink-0">
+                    <span class="material-symbols-outlined text-[14px]" aria-hidden="true">error</span>
+                    <span data-design-text-token="label-sm">Unstable Model</span>
+                  </span>
+                </header>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                  Singular stiffness matrix [K] detected at Node N4. Insufficient horizontal restraint along X-axis.
+                </p>
+              </div>
+              <footer class="flex items-center justify-between gap-gutter-sm pt-gutter-sm border-t border-light-outline-variant dark:border-dark-outline-variant">
+                <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Updated 1d ago</span>
+                <button type="button" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface font-label text-label-sm hover:bg-light-surface-container-highest dark:hover:bg-dark-surface-container-highest">
+                  <span data-design-text-token="label-sm">Fix Supports</span>
+                </button>
+              </footer>
+            </article>
+          </div>
+        </section>
+
+        <!-- Available Scientific Laboratories -->
+        <section class="flex flex-col gap-gutter-md">
+          <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+            <div class="flex items-center gap-gutter-md">
+              <h2 class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface">Available Laboratories</h2>
+              <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">6 Active Engines · Extensible Plugin Architecture</span>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter-lg items-stretch">
+            <!-- Lab 1 -->
+            <a href="#lab-structural" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="h-full flex flex-col justify-between gap-gutter-md p-gutter-lg rounded-md bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high transition-colors duration-state-change">
+              <div class="flex flex-col gap-gutter-sm">
+                <div class="flex items-center justify-between">
+                  <span class="inline-flex items-center gap-gutter-xs font-mono text-mono-sm text-light-primary dark:text-dark-primary">
+                    <span class="material-symbols-outlined text-[18px]" aria-hidden="true">straighten</span>
+                    LAB 01
+                  </span>
+                  <span class="font-mono text-mono-sm text-light-success dark:text-dark-success">READY</span>
+                </div>
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Structural Mechanics</h3>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Beams, columns, frames, N/V/M diagrams, deflection, buckling, and 2D/3D finite element analysis.</p>
+              </div>
+              <div class="flex items-center justify-between pt-gutter-sm border-t border-light-outline-variant dark:border-dark-outline-variant font-label text-label-sm text-light-primary dark:text-dark-primary">
+                <span>Launch 2D/3D Solver</span>
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_forward</span>
+              </div>
+            </a>
+
+            <!-- Lab 2 -->
+            <a href="#lab-geotech" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="h-full flex flex-col justify-between gap-gutter-md p-gutter-lg rounded-md bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high transition-colors duration-state-change">
+              <div class="flex flex-col gap-gutter-sm">
+                <div class="flex items-center justify-between">
+                  <span class="inline-flex items-center gap-gutter-xs font-mono text-mono-sm text-light-primary dark:text-dark-primary">
+                    <span class="material-symbols-outlined text-[18px]" aria-hidden="true">layers</span>
+                    LAB 02
+                  </span>
+                  <span class="font-mono text-mono-sm text-light-success dark:text-dark-success">READY</span>
+                </div>
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Geotechnical Engineering</h3>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">3D soil cross-sections, foundations, groundwater seepage, triaxial testing, and slope stability.</p>
+              </div>
+              <div class="flex items-center justify-between pt-gutter-sm border-t border-light-outline-variant dark:border-dark-outline-variant font-label text-label-sm text-light-primary dark:text-dark-primary">
+                <span>Launch 3D Cross-Section</span>
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_forward</span>
+              </div>
+            </a>
+
+            <!-- Lab 3 -->
+            <a href="#lab-hydraulics" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="h-full flex flex-col justify-between gap-gutter-md p-gutter-lg rounded-md bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high transition-colors duration-state-change">
+              <div class="flex flex-col gap-gutter-sm">
+                <div class="flex items-center justify-between">
+                  <span class="inline-flex items-center gap-gutter-xs font-mono text-mono-sm text-light-primary dark:text-dark-primary">
+                    <span class="material-symbols-outlined text-[18px]" aria-hidden="true">water_drop</span>
+                    LAB 03
+                  </span>
+                  <span class="font-mono text-mono-sm text-light-success dark:text-dark-success">READY</span>
+                </div>
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Hydraulics</h3>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Pipe networks, reservoirs, pumps, open channels, head losses, and pressure-velocity flow fields.</p>
+              </div>
+              <div class="flex items-center justify-between pt-gutter-sm border-t border-light-outline-variant dark:border-dark-outline-variant font-label text-label-sm text-light-primary dark:text-dark-primary">
+                <span>Launch Flow Network</span>
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_forward</span>
+              </div>
+            </a>
+
+            <!-- Lab 4 -->
+            <a href="#lab-materials" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="h-full flex flex-col justify-between gap-gutter-md p-gutter-lg rounded-md bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high transition-colors duration-state-change">
+              <div class="flex flex-col gap-gutter-sm">
+                <div class="flex items-center justify-between">
+                  <span class="inline-flex items-center gap-gutter-xs font-mono text-mono-sm text-light-primary dark:text-dark-primary">
+                    <span class="material-symbols-outlined text-[18px]" aria-hidden="true">biotech</span>
+                    LAB 04
+                  </span>
+                  <span class="font-mono text-mono-sm text-light-success dark:text-dark-success">READY</span>
+                </div>
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Materials Science</h3>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Tensile and compression testing machines, concrete, steel, composites, and live stress-strain curves.</p>
+              </div>
+              <div class="flex items-center justify-between pt-gutter-sm border-t border-light-outline-variant dark:border-dark-outline-variant font-label text-label-sm text-light-primary dark:text-dark-primary">
+                <span>Launch Testing Rig</span>
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_forward</span>
+              </div>
+            </a>
+
+            <!-- Lab 5 -->
+            <a href="#lab-math" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="h-full flex flex-col justify-between gap-gutter-md p-gutter-lg rounded-md bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high transition-colors duration-state-change">
+              <div class="flex flex-col gap-gutter-sm">
+                <div class="flex items-center justify-between">
+                  <span class="inline-flex items-center gap-gutter-xs font-mono text-mono-sm text-light-primary dark:text-dark-primary">
+                    <span class="material-symbols-outlined text-[18px]" aria-hidden="true">functions</span>
+                    LAB 05
+                  </span>
+                  <span class="font-mono text-mono-sm text-light-success dark:text-dark-success">READY</span>
+                </div>
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Mathematics &amp; Physics</h3>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Differential equations, vector fields, dynamics, thermodynamics, and interactive phase-space plots.</p>
+              </div>
+              <div class="flex items-center justify-between pt-gutter-sm border-t border-light-outline-variant dark:border-dark-outline-variant font-label text-label-sm text-light-primary dark:text-dark-primary">
+                <span>Launch Field Solver</span>
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_forward</span>
+              </div>
+            </a>
+
+            <!-- Lab 6 -->
+            <a href="#lab-robotics" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="h-full flex flex-col justify-between gap-gutter-md p-gutter-lg rounded-md bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high transition-colors duration-state-change">
+              <div class="flex flex-col gap-gutter-sm">
+                <div class="flex items-center justify-between">
+                  <span class="inline-flex items-center gap-gutter-xs font-mono text-mono-sm text-light-primary dark:text-dark-primary">
+                    <span class="material-symbols-outlined text-[18px]" aria-hidden="true">precision_manufacturing</span>
+                    LAB 06
+                  </span>
+                  <span class="font-mono text-mono-sm text-light-success dark:text-dark-success">READY</span>
+                </div>
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Robotics &amp; Mechanical Systems</h3>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">6-DOF robotic arms, kinematics, joint torques, gear linkages, and 3D trajectory planning.</p>
+              </div>
+              <div class="flex items-center justify-between pt-gutter-sm border-t border-light-outline-variant dark:border-dark-outline-variant font-label text-label-sm text-light-primary dark:text-dark-primary">
+                <span>Launch 3D Kinematics</span>
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_forward</span>
+              </div>
+            </a>
+          </div>
+        </section>
+
+        <!-- Lower Split Grid: Recent Experiments & Learning Progress (7 cols) + AI Suggestions & Notifications (5 cols) -->
+        <section class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+          <!-- Left 7 cols -->
+          <div class="lg:col-span-7 flex flex-col gap-gutter-xl">
+            <!-- Recent Experiments Table -->
+            <div class="flex flex-col gap-gutter-md">
+              <div class="flex items-center justify-between">
+                <h2 class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface">Recent Experiments</h2>
+                <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Sample Telemetry</span>
+              </div>
+
+              <!-- COMPONENT: table-standard -->
+              <div data-component-id="table-standard" data-component-type="table" data-component-variant="standard" class="w-full rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container dark:bg-dark-surface-container overflow-x-auto">
+                <table class="w-full text-left border-collapse">
+                  <thead class="bg-light-surface-container-low dark:bg-dark-surface-container-low border-b border-light-outline-variant dark:border-dark-outline-variant">
+                    <tr>
+                      <th scope="col" class="px-gutter-lg py-gutter-sm text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-sm">
+                        <span data-design-text-token="label-sm">Experiment</span>
+                      </th>
+                      <th scope="col" class="px-gutter-lg py-gutter-sm text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-sm">
+                        <span data-design-text-token="label-sm">Solver State</span>
+                      </th>
+                      <th scope="col" class="px-gutter-lg py-gutter-sm text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-sm text-right">
+                        <span data-design-text-token="label-sm">Output (Sample)</span>
+                      </th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-light-outline-variant dark:divide-dark-outline-variant">
+                    <tr class="hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high transition-colors duration-state-change">
+                      <td class="px-gutter-lg py-gutter-md">
+                        <div class="flex flex-col">
+                          <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface">Cantilever IPE 240 — Static</span>
+                          <span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Structural Mechanics</span>
+                        </div>
+                      </td>
+                      <td class="px-gutter-lg py-gutter-md">
+                        <span class="font-mono text-mono-sm text-light-success dark:text-dark-success">CONVERGED</span>
+                      </td>
+                      <td class="px-gutter-lg py-gutter-md text-right">
+                        <span data-design-text-token="mono-md" class="font-mono text-mono-md tabular-nums text-light-on-surface dark:text-dark-on-surface">Mz = 105.0 kN·m</span>
+                      </td>
+                    </tr>
+                    <tr class="hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high transition-colors duration-state-change">
+                      <td class="px-gutter-lg py-gutter-md">
+                        <div class="flex flex-col">
+                          <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface">Loop Network Hardy-Cross</span>
+                          <span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Hydraulics</span>
+                        </div>
+                      </td>
+                      <td class="px-gutter-lg py-gutter-md">
+                        <span class="font-mono text-mono-sm text-light-tertiary dark:text-dark-tertiary">MAX ITER (WARN)</span>
+                      </td>
+                      <td class="px-gutter-lg py-gutter-md text-right">
+                        <span data-design-text-token="mono-md" class="font-mono text-mono-md tabular-nums text-light-on-surface dark:text-dark-on-surface">ΔH = 4.82 m</span>
+                      </td>
+                    </tr>
+                    <tr class="hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high transition-colors duration-state-change">
+                      <td class="px-gutter-lg py-gutter-md">
+                        <div class="flex flex-col">
+                          <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface">ASTM A36 Tensile Coupon</span>
+                          <span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Materials Science</span>
+                        </div>
+                      </td>
+                      <td class="px-gutter-lg py-gutter-md">
+                        <span class="font-mono text-mono-sm text-light-success dark:text-dark-success">CONVERGED</span>
+                      </td>
+                      <td class="px-gutter-lg py-gutter-md text-right">
+                        <span data-design-text-token="mono-md" class="font-mono text-mono-md tabular-nums text-light-on-surface dark:text-dark-on-surface">σy = 250.0 MPa</span>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- Learning Progress -->
+            <div class="flex flex-col gap-gutter-md p-gutter-lg rounded-md bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant">
+              <div class="flex items-center justify-between">
+                <h2 class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface">Learning Progress</h2>
+                <a href="#learning" class="font-label text-label-sm text-light-primary dark:text-dark-primary hover:underline">Open Curriculum</a>
+              </div>
+              <div class="flex flex-col gap-gutter-md">
+                <div class="flex flex-col gap-gutter-xs">
+                  <div class="flex items-center justify-between">
+                    <span class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface">Euler-Bernoulli Beam Theory &amp; N/V/M</span>
+                    <span class="font-mono text-mono-sm tabular-nums text-light-success dark:text-dark-success">92% Mastery</span>
+                  </div>
+                  <div class="w-full h-2 rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest overflow-hidden">
+                    <div class="h-full w-[92%] rounded-full bg-light-success dark:bg-dark-success"></div>
+                  </div>
+                </div>
+                <div class="flex flex-col gap-gutter-xs">
+                  <div class="flex items-center justify-between">
+                    <span class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface">Mohr-Coulomb Shear Strength &amp; Slope Stability</span>
+                    <span class="font-mono text-mono-sm tabular-nums text-light-primary dark:text-dark-primary">76% Mastery</span>
+                  </div>
+                  <div class="w-full h-2 rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest overflow-hidden">
+                    <div class="h-full w-[76%] rounded-full bg-light-primary dark:bg-dark-primary"></div>
+                  </div>
+                </div>
+                <div class="flex flex-col gap-gutter-xs">
+                  <div class="flex items-center justify-between">
+                    <span class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface">Hydraulic Pipe Network Convergence</span>
+                    <span class="font-mono text-mono-sm tabular-nums text-light-tertiary dark:text-dark-tertiary">64% Mastery</span>
+                  </div>
+                  <div class="w-full h-2 rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest overflow-hidden">
+                    <div class="h-full w-[64%] rounded-full bg-light-tertiary dark:bg-dark-tertiary"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right 5 cols: Suggested Activities (AI Tutor) & Notifications -->
+          <div class="lg:col-span-5 flex flex-col gap-gutter-xl">
+            <!-- Suggested Activities (AI Interpretation) -->
+            <div class="flex flex-col gap-gutter-md p-gutter-lg rounded-md bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <h2 class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface">Suggested Activities</h2>
+                <!-- COMPONENT: badge-ai -->
+                <span data-component-id="badge-ai" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-0.5 rounded-full bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container font-label text-label-sm">
+                  <span class="material-symbols-outlined text-[14px]" aria-hidden="true">auto_awesome</span>
+                  <span data-design-text-token="label-sm">AI Interpretation</span>
+                </span>
+              </div>
+              <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                Based on verified solver outputs from your last three runs:
+              </p>
+              <div class="flex flex-col gap-gutter-sm">
+                <div class="p-gutter-md rounded bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-gutter-xs">
+                  <span class="font-title text-title-sm text-light-on-surface dark:text-dark-on-surface">Resolve Support Singularity in PRJ-191</span>
+                  <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                    Add a pinned or roller constraint at Node N4 to eliminate rigid-body translation before re-running buckling eigenvalues.
+                  </p>
+                </div>
+                <div class="p-gutter-md rounded bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-gutter-xs">
+                  <span class="font-title text-title-sm text-light-on-surface dark:text-dark-on-surface">Complete Hydraulics Tolerance Exercise</span>
+                  <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                    Compare Darcy-Weisbach vs. Hazen-Williams head loss residuals at ε = 10⁻⁵.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Notifications -->
+            <div class="flex flex-col gap-gutter-md p-gutter-lg rounded-md bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant">
+              <div class="flex items-center justify-between">
+                <h2 class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface">Notifications</h2>
+                <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">3 Unread</span>
+              </div>
+              <ul class="flex flex-col divide-y divide-light-outline-variant dark:divide-dark-outline-variant">
+                <li class="py-gutter-sm flex items-start gap-gutter-sm">
+                  <span class="material-symbols-outlined text-[18px] text-light-success dark:text-dark-success mt-0.5" aria-hidden="true">check_circle</span>
+                  <div class="flex flex-col gap-gutter-xs">
+                    <span class="font-body text-body-sm text-light-on-surface dark:text-dark-on-surface">Solver Plugin <span class="font-mono">FEA-Shell-v1.8</span> verified &amp; registered.</span>
+                    <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">12m ago</span>
+                  </div>
+                </li>
+                <li class="py-gutter-sm flex items-start gap-gutter-sm">
+                  <span class="material-symbols-outlined text-[18px] text-light-tertiary dark:text-dark-tertiary mt-0.5" aria-hidden="true">warning</span>
+                  <div class="flex flex-col gap-gutter-xs">
+                    <span class="font-body text-body-sm text-light-on-surface dark:text-dark-on-surface">PRJ-198 Factor of Safety dropped below 1.25 target.</span>
+                    <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">2h ago</span>
+                  </div>
+                </li>
+                <li class="py-gutter-sm flex items-start gap-gutter-sm">
+                  <span class="material-symbols-outlined text-[18px] text-light-primary dark:text-dark-primary mt-0.5" aria-hidden="true">assignment</span>
+                  <div class="flex flex-col gap-gutter-xs">
+                    <span class="font-body text-body-sm text-light-on-surface dark:text-dark-on-surface">CE-302 Assignment: Frame Buckling Lab due Friday 17:00.</span>
+                    <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">1d ago</span>
+                  </div>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var htmlEl = document.documentElement;
+      var themeBtn = document.getElementById('theme-toggle');
+      var themeIcon = document.getElementById('theme-icon');
+      var themeLabel = document.getElementById('theme-label');
+
+      if (themeBtn) {
+        themeBtn.addEventListener('click', function () {
+          var isDark = htmlEl.classList.toggle('dark');
+          if (themeIcon) themeIcon.textContent = isDark ? 'light_mode' : 'dark_mode';
+          if (themeLabel) themeLabel.textContent = isDark ? 'Light' : 'Dark';
+        });
+      }
+
+      var mobileToggle = document.getElementById('mobile-nav-toggle');
+      var sidebar = document.getElementById('app-sidebar');
+      if (mobileToggle && sidebar) {
+        mobileToggle.addEventListener('click', function () {
+          sidebar.classList.toggle('hidden');
+          sidebar.classList.toggle('fixed');
+          sidebar.classList.toggle('inset-y-0');
+          sidebar.classList.toggle('left-0');
+          sidebar.classList.toggle('z-50');
+          sidebar.classList.toggle('w-64');
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>
