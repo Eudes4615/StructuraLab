@@ -13,6 +13,21 @@
 
 **Méthode (origine de toutes les formules)** : statique pour les réactions, coupe pour V et M, puis double intégration de EI v'' = −M (conventions §3) avec les conditions aux limites (§5). Les maxima correspondent à conventions §6.
 
+## 1.1 Étude numérique des échelles — répétée le 2026-12-28 après correction du contrôle de bord
+
+Le contrôle `support_boundary_conditions` du solveur imposait à tort une flèche nulle aux deux extrémités d'une console, y compris à l'extrémité libre (voir conventions §5.2). Il a été corrigé : console = `v(0)=0`, `v'(0)=0` et `M(L)=0` (plus `V(L)=0` sans action ponctuelle terminale) ; poutre simplement appuyée inchangée (`v(0)=v(L)=0`). La pente à l'encastrement est estimée en différence finie d'ordre 2 aux extrémités.
+
+L'étude de 448 scénarios de la PR #12 a été répétée avec le script reproductible `scientific_engine/validation/scale_sweep.py` (quatre cas, sept longueurs `1e-3` à `1e3 m`, quatre modules d'Young `1e6` à `1e12 Pa`, quatre inerties `1e-12` à `1e-2 m^4`, charges déduites de `d = 1e-4 L`, 201 points, références `Decimal` à 70 chiffres à partir des valeurs binaires transmises) :
+
+| Cas | Scénarios | Erreur relative max. M | Erreur relative max. v | Erreur absolue max. M (N·m) | Erreur absolue max. v (m) | Résultat du solveur |
+|---|---:|---:|---:|---:|---:|---|
+| SS-01 | 112 | `8,272e-17` | `2,986e-16` | `2,498e-07` | `1,449e-17` | 112 `valid` |
+| SS-02 | 112 | `1,866e-16` | `3,582e-16` | `4,163e-08` | `2,368e-18` | 112 `valid` |
+| C-01 | 112 | `8,272e-17` | `3,626e-16` | `6,245e-08` | `1,449e-17` | 112 `valid` |
+| C-02 | 112 | `1,668e-16` | `4,702e-16` | `1,665e-07` | `3,526e-17` | 112 `valid` |
+
+Résultats mesurés : 448/448 scénarios en état `valid`, 0 échec du contrôle de bord (contre 224 `numerical_warning` pour les consoles avant correction), erreurs relatives des maxima sous `5e-16`, résidu d'équilibre des forces `0 N`, résidu maximal d'équilibre des moments `9,313e-10 N·m` sur cette grille, donc sous le seuil absolu de test `1e-9 N·m` pour les scénarios effectivement exécutés. Les erreurs absolues des maxima restent des erreurs d'arrondi double précision proportionnelles aux échelles : les seuils absolus `1e-9 N` / `1e-9 N·m` / `1e-12 m` demeurent des critères de régression pour les cas de base, pas des garanties universelles ; le contrôle interne du solveur combine un plancher absolu et la tolérance relative `1e-6` dépendant de l'échelle.
+
 ## 2. SS-01 — Appuyée-appuyée, P au milieu
 
 L = 6 m ; P = 12 000 N en x = 3 m.
