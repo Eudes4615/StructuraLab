@@ -7,7 +7,7 @@ import uuid
 from typing import Any, Dict, Iterable, List, Mapping, Optional, Tuple
 
 
-SOLVER_VERSION = "0.1.0"
+SOLVER_VERSION = "0.1.1"
 SCHEMA_VERSION = "1.0"
 ABS_TOLERANCE = 1e-9
 
