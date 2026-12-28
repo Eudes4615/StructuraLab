@@ -1,21 +1,21 @@
 # StructuraLab — Contrat d'API (Phase 1)
 
 **Fichier :** `contracts/api.md`
-**Version documentaire :** 0.2 — proposition de clarification, en attente de validation
+**Version documentaire :** 1.0 — décisions MVP approuvées le 27 décembre 2026
 **Références :** `docs/scientific/conventions.md` (unités, signes, hypothèses) ; `contracts/simulation.schema.md` (types `SimulationRequest`, `SimulationResult`, `Quantity`)
 
 Les champs des types ne sont pas répétés ici : le schéma fait foi.
 
-## 1. Décisions appliquées
+## 1. Décisions approuvées
 
-| Sujet | Choix de ce document | État |
+| Sujet | Décision approuvée | État |
 |---|---|---|
-| Unités | SI de base : m, N, N·m, N/m, Pa, m^4, rad (conventions §2.2, schéma §1) | Retenu pour v0.1 |
+| Unités | SI de base : m, N, N·m, N/m, Pa, m^4, rad (conventions §2.2, schéma §1) | Approuvé MVP |
 | Statuts | `status: "ok" \| "error"` + `error.code` ; `valid` / `numerical_warning` dans `validation.state` (schéma §1 et §4) | Retenu pour v0.1 |
 | Cas « P excentrée » | P2, hors références obligatoires (schéma §1 et §10) | Retenu pour v0.1 |
 | Appuis | Le payload v1.0 accepte `simply_supported` ou `cantilever`, pas des appuis individuels `pin`, `roller`, `fixed` (schéma §2 et §10) | Limite actuelle explicitée ; extension candidate non approuvée au schéma §10 |
 
-Les états scientifiques sont représentés ainsi : `valid` et `numerical_warning` dans `validation.state` lorsque `status` vaut `ok` ; une entrée invalide ou un modèle non pris en charge produit `status: "error"` avec un code métier adapté ou `UNSUPPORTED_MODEL`. `invalid_input` est un diagnostic d’entrée, pas une valeur de `validation.state` dans une réponse en erreur.
+Le déplacement transversal `v` est positif vers le bas. Le payload v1.0 conserve les configurations `simply_supported` et `cantilever` ; l'extension `supports[]` est hors périmètre. Les erreurs HTTP suivent les règles de la section 2. Les états scientifiques sont représentés ainsi : `valid` et `numerical_warning` dans `validation.state` lorsque `status` vaut `ok` ; une entrée invalide ou un modèle non pris en charge produit `status: "error"` avec un code métier adapté ou `UNSUPPORTED_MODEL`. `invalid_input` est un diagnostic d’entrée, pas une valeur de `validation.state` dans une réponse en erreur.
 
 ### 1.1 Portée réelle des configurations d'appuis
 
