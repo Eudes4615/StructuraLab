@@ -1,13 +1,7 @@
-import { createElement } from "react";
-import TestRenderer, { act } from "react-test-renderer";
-import { useLocalProject, type UseLocalProjectResult } from "./useLocalProject";
+import { act, renderHook } from "@testing-library/react";
+import { describe, expect, it } from "vitest";
+import { useLocalProject } from "./useLocalProject";
 import { readLocalProject, writeLocalProject, type StorageLike } from "./localProjectStorage";
-
-(globalThis as typeof globalThis & { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
-
-function assert(condition: unknown, message: string): asserts condition {
-  if (!condition) throw new Error(message);
-}
 
 class MemoryStorage implements StorageLike {
   readonly values = new Map<string, string>();
@@ -23,57 +17,58 @@ function isProject(value: unknown): value is Project {
     typeof (value as { revision?: unknown }).revision === "number";
 }
 
-async function main(): Promise<void> {
-  const storage = new MemoryStorage();
-  const key = "project-hook-test";
-  const initial: Project = { name: "Projet initial", revision: 0 };
-  const stored: Project = { name: "Projet restauré", revision: 2 };
-  writeLocalProject(storage, key, stored);
-  let currentStorage: StorageLike = storage;
-  let current!: UseLocalProjectResult<Project>;
-  function Probe() {
-    current = useLocalProject(initial, key, currentStorage, isProject);
-    return null;
-  }
-  const latest = () => current;
+describe("useLocalProject (converti depuis le test autonome de la PR #15)", () => {
+  it("restaure le projet sauvegardé sans l’écraser, persiste les mises à jour et gère le changement de stockage", () => {
+    const storage = new MemoryStorage();
+    const key = "project-hook-test";
+    const initial: Project = { name: "Projet initial", revision: 0 };
+    const stored: Project = { name: "Projet restauré", revision: 2 };
+    writeLocalProject(storage, key, stored);
 
-  let renderer: TestRenderer.ReactTestRenderer;
-  await act(async () => { renderer = TestRenderer.create(createElement(Probe)); });
-  assert(current.status === "ready" && current.project.name === stored.name, "hook should restore saved data after mounting");
-  const afterRestore = readLocalProject(storage, key, isProject);
-  assert(afterRestore.status === "ok" && afterRestore.project.revision === stored.revision, "first autosave must not overwrite the restored project with the initial value");
+    const { result, rerender } = renderHook(
+      ({ store }: { store: StorageLike }) => useLocalProject<Project>(initial, key, store, isProject),
+      { initialProps: { store: storage } as { store: StorageLike } },
+    );
+    expect(result.current.status).toBe("ready");
+    expect(result.current.project).toEqual(stored);
+    const afterRestore = readLocalProject(storage, key, isProject);
+    expect(afterRestore.status).toBe("ok");
+    if (afterRestore.status === "ok") expect(afterRestore.project.revision).toBe(2);
 
-  const updated: Project = { name: "Projet modifié", revision: 3 };
-  await act(async () => { current.setProject(updated); });
-  const saved = readLocalProject(storage, key, isProject);
-  assert(saved.status === "ok" && saved.project.revision === 3, "hook should persist project updates");
+    act(() => result.current.setProject({ name: "Projet modifié", revision: 3 }));
+    const saved = readLocalProject(storage, key, isProject);
+    expect(saved.status).toBe("ok");
+    if (saved.status === "ok") expect(saved.project.revision).toBe(3);
 
-  const nextStorage = new MemoryStorage();
-  const nextStored: Project = { name: "Projet du second stockage", revision: 7 };
-  writeLocalProject(nextStorage, key, nextStored);
-  currentStorage = nextStorage;
-  await act(async () => { renderer!.update(createElement(Probe)); });
-  const restoredFromNextStorage = readLocalProject(nextStorage, key, isProject);
-  assert(current.status === "ready" && current.project.revision === nextStored.revision, "changing storage should restore the selected storage's project");
-  assert(restoredFromNextStorage.status === "ok" && restoredFromNextStorage.project.revision === nextStored.revision, "changing storage must not overwrite its saved project with the old project");
+    const nextStorage = new MemoryStorage();
+    const nextStored: Project = { name: "Projet du second stockage", revision: 7 };
+    writeLocalProject(nextStorage, key, nextStored);
+    rerender({ store: nextStorage });
+    expect(result.current.status).toBe("ready");
+    expect(result.current.project).toEqual(nextStored);
+    const restoredFromNext = readLocalProject(nextStorage, key, isProject);
+    expect(restoredFromNext.status).toBe("ok");
+    if (restoredFromNext.status === "ok") expect(restoredFromNext.project.revision).toBe(7);
 
-  currentStorage = storage;
-  await act(async () => { renderer!.update(createElement(Probe)); });
-  assert(current.status === "ready" && current.project.revision === 3, "switching back should restore the first storage's project");
+    rerender({ store: storage });
+    expect(result.current.project.revision).toBe(3);
+  });
 
-  storage.values.set(key, "invalid json");
-  await act(async () => { renderer!.unmount(); });
-  await act(async () => { renderer = TestRenderer.create(createElement(Probe)); });
-  assert(latest().status === "error", "hook should expose a deserialization error");
-  assert(storage.values.get(key) === "invalid json", "hook must not silently overwrite unreadable data");
+  it("expose l’erreur de désérialisation sans écraser les données, puis reset restaure l’initial", () => {
+    const storage = new MemoryStorage();
+    const key = "project-hook-error";
+    const initial: Project = { name: "Projet initial", revision: 0 };
+    storage.values.set(key, "invalid json");
 
-  await act(async () => { current.reset(); });
-  const reset = readLocalProject(storage, key, isProject);
-  assert(latest().status === "ready" && latest().project.revision === 0, "reset should restore the initial project");
-  assert(reset.status === "ok" && reset.project.revision === 0, "reset project should be persisted after clearing the bad save");
+    const { result } = renderHook(() => useLocalProject<Project>(initial, key, storage, isProject));
+    expect(result.current.status).toBe("error");
+    expect(storage.values.get(key)).toBe("invalid json");
 
-  await act(async () => { renderer!.unmount(); });
-  console.log("useLocalProject hook tests: passed");
-}
-
-void main();
+    act(() => result.current.reset());
+    expect(result.current.status).toBe("ready");
+    expect(result.current.project).toEqual(initial);
+    const reset = readLocalProject(storage, key, isProject);
+    expect(reset.status).toBe("ok");
+    if (reset.status === "ok") expect(reset.project.revision).toBe(0);
+  });
+});

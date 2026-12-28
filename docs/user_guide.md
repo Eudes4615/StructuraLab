@@ -1,22 +1,33 @@
 # Guide utilisateur — état actuel et parcours MVP
 
-**État au 27 décembre 2026 :** le dépôt contient un moteur analytique Python, un squelette FastAPI et des modèles Pydantic v1.0. Il ne fournit pas encore d’interface frontend ni d’endpoint métier accessible. Ce document distingue donc le parcours futur des commandes réellement utilisables aujourd’hui.
+**État au 28 décembre 2026 :** le dépôt contient le moteur analytique corrigé (P0 stable, PR #19), un squelette FastAPI avec modèles Pydantic v1.0, et un frontend React intégré (laboratoire P2-A1, visualisations P2-A3, client API P2-A5, exercice optionnel P4-A2). Les endpoints métier (`/health`, `/simulate`, `/tutor/ask`) ne sont pas encore implémentés côté backend : ils restent la responsabilité du responsable principal. Ce document distingue le parcours réellement utilisable aujourd’hui du parcours cible.
 
 ## Pour les étudiants
 
-Il n’existe pas encore d’application à ouvrir, d’URL de démonstration ou de parcours de simulation utilisable depuis une interface. L’éditeur de poutres, les visualisations et le tuteur décrits ci-dessous restent à implémenter.
+L’application frontend existe et se lance en développement (voir ci-dessous). Le parcours est :
 
-Le parcours visé pour le MVP est :
+1. Choisir une configuration d’appuis canonique : poutre simplement appuyée (`pin + roller`) ou console (`fixed + extrémité libre`). Le contrat v1.0 ne transporte pas d’appuis individuels arbitraires.
+2. Renseigner la longueur `L` (m), le module d’Young `E` (Pa) et le moment quadratique `I` (m^4), avec unités explicites.
+3. Ajouter une force ponctuelle ou une charge uniformément répartie (ajout/suppression possibles ; signes positifs = charges descendantes), dans les bornes `[0, L]`.
+4. Lancer la simulation. L’interface appelle `POST /simulate` selon le contrat v1.0.
+5. Si le backend répond avec un résultat valide, consulter les diagrammes d’effort tranchant V(x), de moment fléchissant M(x) et la déformée (amplifiée, comparée à la géométrie initiale, avec facteur d’amplification réglable).
+6. Si le moteur refuse le modèle (erreur métier) ou si le backend est indisponible, un message explicite s’affiche et **aucun diagramme n’est présenté** — ni résultat précédent réutilisé, ni valeur inventée.
+7. L’exercice optionnel à trous (section dédiée) permet de vérifier les quatre cas de référence SS-01, SS-02, C-01, C-02 avec correction automatique (tolérance relative 1e-6). Aucun profil apprenant n’est mis à jour : ce mécanisme n’existe pas encore.
 
-1. Choisir une poutre simplement appuyée ou une console.
-2. Renseigner la longueur, le module d’Young `E` et le moment quadratique `I`, avec unités explicites.
-3. Ajouter une force ponctuelle ou une charge uniformément répartie dans le domaine pris en charge.
-4. Lancer une simulation et consulter les erreurs, le cas échéant.
-5. Pour une réponse valide, interpréter les réactions, l’effort tranchant, le moment fléchissant et la déformée.
-6. Tenir compte des contrôles et avertissements scientifiques avant d’interpréter les valeurs.
-7. À terme, interroger un tuteur qui expliquera uniquement les résultats effectivement calculés, sans recalculer ni inventer de valeurs.
+Le tuteur IA/RAG reste à venir : aucune explication automatique n’est disponible aujourd’hui.
 
-Ce parcours est une cible, pas une fonction actuellement disponible.
+## Lancer le frontend
+
+```bash
+cd frontend
+pnpm install --frozen-lockfile
+pnpm dev         # http://localhost:5173 par défaut
+pnpm test        # 29 tests Vitest
+pnpm typecheck
+pnpm build
+```
+
+Sans backend exposant `/simulate`, le bouton de simulation affichera une erreur réseau/HTTP explicite. C’est le comportement attendu tant que l’endpoint n’est pas livré par le responsable principal.
 
 ## Pour lancer le squelette backend
 
@@ -34,16 +45,17 @@ Le serveur expose la documentation technique FastAPI (`/docs`, `/redoc`, `/opena
 Pour exécuter les tests présents :
 
 ```bash
-python -m pytest -q backend/tests scientific_engine/tests
+PYTHONPATH=. python -m pytest -q backend/tests scientific_engine/tests
+pnpm --prefix frontend test
 ```
 
-Les tests backend couvrent les modèles Pydantic, pas l’intégration HTTP. La suite scientifique teste le moteur analytique dans son périmètre; elle ne certifie ni un solveur général ni l’acceptation finale des tolérances. Les derniers résultats et leur date doivent être vérifiés dans le rapport de synchronisation, et non déduits de ce guide.
+Résultats vérifiés le 28 décembre 2026 : backend+moteur **49 tests passés** ; frontend **29/29 tests**, typecheck propre, build OK. Les tests backend couvrent les modèles Pydantic, pas l’intégration HTTP. La suite scientifique teste le moteur analytique dans son périmètre ; elle ne certifie ni un solveur général ni l’acceptation finale des tolérances.
 
-## Résumé du contrat prévu
+## Résumé du contrat
 
-Le contrat de simulation v1.0 utilise des unités SI aux échanges et distingue une réponse `status: "ok"` d’une réponse `status: "error"`. Les choix MVP documentés incluent les configurations canoniques `simply_supported` et `cantilever`; l’interface future pourra les représenter par `pin@0 + roller@L` et `fixed@0 + extrémité libre@L`, respectivement. Le payload v1.0 ne reçoit pas une liste arbitraire `supports[]`.
+Le contrat de simulation v1.0 utilise des unités SI aux échanges et distingue une réponse `status: "ok"` d’une réponse `status: "error"`. Les configurations canoniques sont `simply_supported` (`pin@0 + roller@L`) et `cantilever` (`fixed@0 + extrémité libre@L`) ; le payload v1.0 ne reçoit pas une liste arbitraire `supports[]`.
 
-En cas d’erreur, l’interface future ne doit afficher aucun résultat de calcul et ne doit jamais réutiliser les résultats de la simulation précédente. Une réponse `numerical_warning` devra rester présentée avec son avertissement. Les tolérances et certains contrôles scientifiques demeurent en attente de revue; un statut de transport réussi ne vaut pas validation scientifique.
+En cas d’erreur métier, l’interface n’affiche aucun résultat de calcul et ne réutilise jamais les résultats de la simulation précédente. Une réponse `numerical_warning` reste présentée avec son avertissement. Un statut de transport réussi ne vaut pas validation scientifique.
 
 Pour les formats précis, les codes d’erreur et les règles de transport, consulter le [contrat API](../contracts/api.md), le [schéma de simulation](../contracts/simulation.schema.md) et la [documentation API de l’implémentation](api.md).
 
@@ -51,7 +63,7 @@ Pour les formats précis, les codes d’erreur et les règles de transport, cons
 
 Le modèle scientifique de référence est Euler–Bernoulli, linéaire, statique, à petites déformations, avec `E` et `I` constants et poids propre exclu. Les charges ascendantes et les couples ponctuels sont hors périmètre initial. Les limites exactes du solveur figurent dans le code et les tests de `scientific_engine/`.
 
-La convention de signe et les cas analytiques de référence ont été approuvés. L’étude des tolérances reste provisoire et nécessite une revue; les PR #11 et #12 relatives au contrat et aux conventions sont encore ouvertes. Aucune confirmation humaine de stabilité du P0 n’est consignée ici. L’exercice optionnel reste suspendu tant que cette confirmation explicite n’est pas donnée.
+Le P0 est corrigé et fusionné (PR #19) : les consoles respectent leurs conditions aux limites (balayage d’échelles 448/448 `valid`). L’exercice optionnel P4-A2 est donc débloqué et livré en version interactive, sans profil apprenant. Les fiches scientifiques restent en statut `NEEDS_REVIEW` tant qu’une relecture humaine n’a pas validé leur contenu et leurs conventions de signe. Les PR #11/#12 (contrat/conventions) restent ouvertes.
 
 ## Documentation développeur
 
@@ -59,3 +71,4 @@ La convention de signe et les cas analytiques de référence ont été approuvé
 - [Guide du squelette backend](../backend/README.md) — lancement, modèles et limites des routes.
 - [Architecture](architecture.md) — composants présents et responsabilités restantes.
 - [API](api.md) — distinction entre contrat cible et endpoints réellement exposés.
+- [Rapport de mission Manus](mission/MANUS_MISSION_REPORT.md) — phases P1–P5, dépendances et limites.

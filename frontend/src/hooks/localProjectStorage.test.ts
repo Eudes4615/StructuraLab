@@ -1,8 +1,5 @@
+import { describe, expect, it } from "vitest";
 import { readLocalProject, removeLocalProject, writeLocalProject, type StorageLike } from "./localProjectStorage";
-
-function assert(condition: unknown, message: string): asserts condition {
-  if (!condition) throw new Error(message);
-}
 
 class MemoryStorage implements StorageLike {
   readonly values = new Map<string, string>();
@@ -29,43 +26,55 @@ function isProject(value: unknown): value is { beamLength: number; name: string 
     typeof (value as { name?: unknown }).name === "string";
 }
 
-function main(): void {
-  const storage = new MemoryStorage();
-  const project = { beamLength: 6, name: "Poutre d’essai" };
+describe("localProjectStorage (converti depuis le test autonome de la PR #15)", () => {
+  it("sérialise, relit et supprime un projet versionné", () => {
+    const storage = new MemoryStorage();
+    const project = { beamLength: 6, name: "Poutre d’essai" };
 
-  assert(readLocalProject(storage, "project").status === "missing", "missing project should be detected");
-  assert(writeLocalProject(storage, "project", project).status === "ok", "project should serialize and save");
-  const restored = readLocalProject(storage, "project", isProject);
-  assert(restored.status === "ok" && restored.project.name === project.name && restored.project.beamLength === 6, "versioned project should round-trip");
+    expect(readLocalProject(storage, "project").status).toBe("missing");
+    expect(writeLocalProject(storage, "project", project).status).toBe("ok");
+    const restored = readLocalProject(storage, "project", isProject);
+    expect(restored.status).toBe("ok");
+    if (restored.status === "ok") {
+      expect(restored.project).toEqual(project);
+    }
 
-  storage.values.set("bad-json", "{");
-  assert(readLocalProject(storage, "bad-json").status === "error", "invalid JSON should be reported");
-  storage.values.set("bad-version", JSON.stringify({ version: 99, project }));
-  assert(readLocalProject(storage, "bad-version").status === "error", "unknown storage version should be reported");
-  storage.values.set("bad-contract", JSON.stringify({ version: 1, project: { beamLength: "six" } }));
-  assert(readLocalProject(storage, "bad-contract", isProject).status === "error", "validator should reject contract-incompatible project data");
+    expect(removeLocalProject(storage, "project").status).toBe("ok");
+    expect(storage.getItem("project")).toBeNull();
+  });
 
-  storage.failRead = true;
-  assert(readLocalProject(storage, "project").status === "error", "storage read exceptions should be reported");
-  storage.failRead = false;
-  storage.failWrite = true;
-  assert(writeLocalProject(storage, "project", project).status === "error", "quota/write errors should be reported");
-  storage.failWrite = false;
+  it("signale JSON invalide, version inconnue et contrat incompatible", () => {
+    const storage = new MemoryStorage();
+    const project = { beamLength: 6, name: "Poutre d’essai" };
+    storage.values.set("bad-json", "{");
+    expect(readLocalProject(storage, "bad-json").status).toBe("error");
+    storage.values.set("bad-version", JSON.stringify({ version: 99, project }));
+    expect(readLocalProject(storage, "bad-version").status).toBe("error");
+    storage.values.set("bad-contract", JSON.stringify({ version: 1, project: { beamLength: "six" } }));
+    expect(readLocalProject(storage, "bad-contract", isProject).status).toBe("error");
+  });
 
-  const cyclic: { self?: unknown } = {};
-  cyclic.self = cyclic;
-  const prior = storage.getItem("project");
-  assert(writeLocalProject(storage, "project", cyclic).status === "error", "circular data should produce a serialization error");
-  assert(storage.getItem("project") === prior, "failed serialization must not overwrite the previous save");
-  assert(writeLocalProject(storage, "undefined", undefined).status === "error", "undefined cannot be persisted as a project");
-  assert(writeLocalProject(storage, "non-finite", { load: Number.NaN }).status === "error", "non-finite numbers must be rejected instead of silently becoming null");
+  it("signale les exceptions de stockage et refuse les données non persistables", () => {
+    const storage = new MemoryStorage();
+    const project = { beamLength: 6, name: "Poutre d’essai" };
+    expect(writeLocalProject(storage, "project", project).status).toBe("ok");
 
-  assert(removeLocalProject(storage, "project").status === "ok", "project should be removable");
-  assert(storage.getItem("project") === null, "removed project should be absent");
-  storage.failRemove = true;
-  assert(removeLocalProject(storage, "project").status === "error", "remove exceptions should be reported");
+    storage.failRead = true;
+    expect(readLocalProject(storage, "project").status).toBe("error");
+    storage.failRead = false;
+    storage.failWrite = true;
+    expect(writeLocalProject(storage, "project", project).status).toBe("error");
+    storage.failWrite = false;
 
-  console.log("useLocalProject storage tests: passed");
-}
+    const cyclic: { self?: unknown } = {};
+    cyclic.self = cyclic;
+    const prior = storage.getItem("project");
+    expect(writeLocalProject(storage, "project", cyclic).status).toBe("error");
+    expect(storage.getItem("project")).toBe(prior);
+    expect(writeLocalProject(storage, "undefined", undefined).status).toBe("error");
+    expect(writeLocalProject(storage, "non-finite", { load: Number.NaN }).status).toBe("error");
 
-main();
+    storage.failRemove = true;
+    expect(removeLocalProject(storage, "project").status).toBe("error");
+  });
+});
