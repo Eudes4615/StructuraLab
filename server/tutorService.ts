@@ -241,9 +241,11 @@ export async function handleLab1TutorRequest(
     // 2) Repli sans web si le grounding échoue (quota, format, indisponibilité) :
     //    le tuteur reste disponible à partir de la bibliothèque et du contexte.
     let interaction;
+    let webAttemptError: string | null = null;
     try {
       interaction = await createInteraction(true);
-    } catch {
+    } catch (err) {
+      webAttemptError = err instanceof Error ? err.message.slice(0, 500) : String(err).slice(0, 500);
       interaction = await createInteraction(false);
     }
 
@@ -278,6 +280,7 @@ export async function handleLab1TutorRequest(
         // n’affiche alors simplement aucun lien externe.
         webSources,
         webSearched: didWebSearch(interaction),
+        webAttemptError,
       },
     };
   } catch (err: unknown) {
