@@ -245,5 +245,9 @@ export interface TutorMessage {
   equations?: Array<{ label: string; formula: string; value: string }>;
   hints?: string[];
   citations?: string[];
+  /** Sources web vérifiables renvoyées par la recherche Google du tuteur (titres + URLs réelles). */
+  webSources?: Array<{ title: string; url: string }>;
+  /** Vrai si le modèle a effectivement exécuté une recherche web pour cette réponse. */
+  webSearched?: boolean;
   error?: boolean;
 }

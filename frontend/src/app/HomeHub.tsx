@@ -5,7 +5,7 @@ import { UNIFIED_LABS } from '../navigation/labsRegistry';
 
 export function HomeHub() {
   return (
-    <main className="min-h-[calc(100vh-3rem)] bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface">
+    <main className="min-h-[calc(100vh-3rem)] text-light-on-surface dark:text-dark-on-surface">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
         <header className="mb-10 pb-8 border-b border-light-outline-variant dark:border-dark-outline-variant flex flex-col lg:flex-row lg:items-end justify-between gap-6">
           <div>

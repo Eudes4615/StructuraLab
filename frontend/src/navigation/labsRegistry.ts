@@ -151,7 +151,7 @@ export const UNIFIED_LABS: readonly UnifiedLabEntry[] = [
     codeToneClass: 'text-light-secondary dark:text-dark-secondary',
     hoverBorderClass: 'hover:border-light-secondary/60 dark:hover:border-dark-secondary/60',
     quickLinks: [
-      { label: 'Hub adaptatif', to: '/lab3/adaptive-hub' },
+      { label: 'Mon parcours d’apprentissage', to: '/lab3/adaptive-hub' },
       { label: 'Diagnostic', to: '/lab3/diagnostic' },
       { label: 'Enseignant', to: '/lab3/teacher-dashboard' },
       { label: 'Labo Maths', to: '/lab3/lab-math' },
@@ -206,7 +206,7 @@ export const UNIFIED_LABS: readonly UnifiedLabEntry[] = [
     code: 'EXERCICE GUIDÉ',
     domain: 'Poutre isostatique',
     title: 'La poutre, pas à pas',
-    shortTitle: 'MVP Poutre',
+    shortTitle: 'Exercice guidé · La poutre',
     path: '/mvp',
     defaultPath: '/mvp',
     summary:
@@ -214,7 +214,7 @@ export const UNIFIED_LABS: readonly UnifiedLabEntry[] = [
     codeToneClass: 'text-light-on-surface-variant dark:text-dark-on-surface-variant',
     hoverBorderClass: 'hover:border-light-primary/60 dark:hover:border-dark-primary/60',
     quickLinks: [
-      { label: 'Ouvrir le laboratoire MVP', to: '/mvp' },
+      { label: 'Ouvrir l’exercice guidé', to: '/mvp' },
     ],
     note: 'Aucun résultat n’est inventé : si le calcul ne peut pas être envoyé, l’exercice l’explique clairement.',
   },

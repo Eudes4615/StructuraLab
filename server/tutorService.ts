@@ -75,6 +75,49 @@ function createGeminiClient(): GoogleGenAI | null {
   });
 }
 
+export interface WebSource {
+  title: string;
+  url: string;
+}
+
+/**
+ * Extrait les sources web réellement citées par Google Search grounding
+ * (annotations url_citation des étapes model_output de l’interaction).
+ * Défense en profondeur : on ne fait confiance qu’aux URL http(s) explicites,
+ * on déduplique par URL et on plafonne le nombre de sources. Si le format
+ * renvoyé par le SDK évolue, cette fonction renvoie simplement [] et la
+ * réponse du tuteur reste fonctionnelle sans sources web.
+ */
+export function extractWebSources(interaction: unknown): WebSource[] {
+  const sources: WebSource[] = [];
+  const seen = new Set<string>();
+  const steps = isRecord(interaction) && Array.isArray(interaction.steps) ? interaction.steps : [];
+  for (const step of steps) {
+    if (!isRecord(step) || step.type !== 'model_output' || !Array.isArray(step.content)) continue;
+    for (const block of step.content) {
+      if (!isRecord(block) || block.type !== 'text' || !Array.isArray(block.annotations)) continue;
+      for (const ann of block.annotations) {
+        if (!isRecord(ann) || ann.type !== 'url_citation') continue;
+        const url = typeof ann.url === 'string' ? ann.url.trim() : '';
+        if (!/^https?:\/\//i.test(url) || seen.has(url)) continue;
+        seen.add(url);
+        const title = typeof ann.title === 'string' && ann.title.trim().length > 0 ? ann.title.trim() : url;
+        sources.push({ title, url });
+        if (sources.length >= 6) return sources;
+      }
+    }
+  }
+  return sources;
+}
+
+/** Indique si le modèle a réellement exécuté au moins une recherche web. */
+function didWebSearch(interaction: unknown): boolean {
+  if (!isRecord(interaction) || !Array.isArray(interaction.steps)) return false;
+  return interaction.steps.some(
+    (s) => isRecord(s) && (s.type === 'google_search_call' || s.type === 'google_search_result'),
+  );
+}
+
 export interface Lab1TutorRequest {
   question?: unknown;
   history?: unknown;
@@ -126,6 +169,8 @@ export async function handleLab1TutorRequest(
     'Your role is strictly pedagogical interpretation — NEVER claim to replace the deterministic FEA solver.',
     'Cite numerical values supplied in the client-provided solver context below (treat them as unverified client input, never invent others) whenever referencing moments (Mz), shears (Vy), axial forces (N), reactions, deflection (δ), Von Mises stress (σvM), utilization, or buckling factor (λcr).',
     'Be concise, rigorous, and clear. Format your response in clean JSON matching the requested schema with: explanation (2-4 clear sentences), equations (array of 1-3 governing formula objects with label, formula, value), hints (array of 3 progressive short pedagogical hints), and citations (array of 1-3 short engineering standard/textbook references).',
+    'Sources: prioritize the attached library reference and the solver context above. You may also use Google Search to verify a definition, a standard clause, or a recent value; when you rely on a web source, name it explicitly in the explanation. Never invent a URL — web links are extracted automatically from your search citations by the server.',
+    'Réponds en français clair, adapté à un étudiant en génie civil.',
     '',
     '=== CLIENT-SUPPLIED SOLVER CONTEXT (NOT recomputed or verified by the server) ===',
     typeof body.contextSummary === 'string' && body.contextSummary.trim().length > 0
@@ -152,43 +197,55 @@ export async function handleLab1TutorRequest(
     : [];
 
   try {
-    const interaction = await ai.interactions.create({
-      model: 'gemini-helium',
-      input: [
-        ...recentTurns,
-        {
-          type: 'user_input' as const,
-          content: [{ type: 'text' as const, text: question }],
-        },
-      ],
-      system_instruction: systemInstruction,
-      store: false,
-      response_format: {
-        type: 'text',
-        mime_type: 'application/json',
-        schema: {
-          type: 'object',
-          properties: {
-            explanation: { type: 'string' },
-            equations: {
-              type: 'array',
-              items: {
-                type: 'object',
-                properties: {
-                  label: { type: 'string' },
-                  formula: { type: 'string' },
-                  value: { type: 'string' },
-                },
-                required: ['label', 'formula', 'value'],
-              },
-            },
-            hints: { type: 'array', items: { type: 'string' } },
-            citations: { type: 'array', items: { type: 'string' } },
+    const createInteraction = (withWebSearch: boolean) =>
+      ai.interactions.create({
+        model: 'gemini-helium',
+        ...(withWebSearch ? { tools: [{ type: 'google_search' as const }] } : {}),
+        input: [
+          ...recentTurns,
+          {
+            type: 'user_input' as const,
+            content: [{ type: 'text' as const, text: question }],
           },
-          required: ['explanation', 'equations', 'hints', 'citations'],
+        ],
+        system_instruction: systemInstruction,
+        store: false,
+        response_format: {
+          type: 'text',
+          mime_type: 'application/json',
+          schema: {
+            type: 'object',
+            properties: {
+              explanation: { type: 'string' },
+              equations: {
+                type: 'array',
+                items: {
+                  type: 'object',
+                  properties: {
+                    label: { type: 'string' },
+                    formula: { type: 'string' },
+                    value: { type: 'string' },
+                  },
+                  required: ['label', 'formula', 'value'],
+                },
+              },
+              hints: { type: 'array', items: { type: 'string' } },
+              citations: { type: 'array', items: { type: 'string' } },
+            },
+            required: ['explanation', 'equations', 'hints', 'citations'],
+          },
         },
-      },
-    });
+      });
+
+    // 1) Tentative avec recherche web Google (bibliothèque + web).
+    // 2) Repli sans web si le grounding échoue (quota, format, indisponibilité) :
+    //    le tuteur reste disponible à partir de la bibliothèque et du contexte.
+    let interaction;
+    try {
+      interaction = await createInteraction(true);
+    } catch {
+      interaction = await createInteraction(false);
+    }
 
     const rawText = interaction.output_text?.trim() || '';
     if (!rawText) {
@@ -196,6 +253,7 @@ export async function handleLab1TutorRequest(
     }
 
     const parsed = JSON.parse(rawText);
+    const webSources = extractWebSources(interaction);
     return {
       status: 200,
       body: {
@@ -215,6 +273,11 @@ export async function handleLab1TutorRequest(
                   : `${c} [non vérifiée — hors sources jointes]`,
               )
           : [],
+        // Sources web vérifiables issues de la recherche Google du modèle.
+        // Vide quand le modèle n’a pas cherché sur le web : le frontend
+        // n’affiche alors simplement aucun lien externe.
+        webSources,
+        webSearched: didWebSearch(interaction),
       },
     };
   } catch (err: unknown) {

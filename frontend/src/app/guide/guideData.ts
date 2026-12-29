@@ -85,7 +85,7 @@ export const DISCOVERY_PATH: readonly DiscoveryStep[] = [
     step: '01',
     title: 'Choisir votre porte d’entrée',
     description:
-      'Depuis l’Accueil, ouvrez le Laboratoire Poutre MVP v1.0 pour un calcul analytique connecté au serveur (/simulate), ou le Lab 1 pour modéliser un portique complet 2D en 6 étapes.',
+      'Depuis l’accueil, ouvrez l’exercice guidé sur la poutre pour un premier calcul pas à pas, ou le Lab 1 pour modéliser un portique complet en 6 étapes.',
     actionLabel: 'Ouvrir le Lab 1',
     to: '/lab1/lab-structural',
   },
@@ -93,8 +93,8 @@ export const DISCOVERY_PATH: readonly DiscoveryStep[] = [
     step: '02',
     title: 'Paramétrer et vérifier les appuis',
     description:
-      'Définissez géométrie, section, matériau et conditions d’appuis en unités SI avant de placer vos charges. Un appui insuffisant bloque la résolution ([K] singulière).',
-    actionLabel: 'Tester le MVP v1.0',
+      'Définissez géométrie, section, matériau et appuis en unités SI avant de placer vos charges. Un appui insuffisant rend la structure instable et bloque le calcul.',
+    actionLabel: 'Tester l’exercice guidé',
     to: '/mvp',
   },
   {
@@ -128,7 +128,7 @@ export const LAB_GUIDE_PROFILES: readonly LabGuideProfile[] = [
       'Atelier structural en 6 étapes : 1. Model & Supports, 2. Loads & Materials, 3. Solver & Diagnostics, 4. N/V/M & Reactions, 5. Deflection & Stress, 6. Compare.',
       'Presets de modèles prêts à l’emploi (PRJ-204 portique 2 travées, PRJ-191 cas singulier instable, PRJ-172 flambement HEB 300).',
       'Bibliothèque de 6 fiches synthétiques avec aperçu d’équations, copie BibTeX et envoi direct vers le Tuteur IA.',
-      'Tuteur IA contextuel relié à POST /api/tutor et 5 laboratoires secondaires intégrés (Géotech, Hydraulique, Matériaux, EDO poutre, Cinématique 2-DDL).',
+      'Tuteur IA intégré : il explique vos résultats à partir de la bibliothèque et, quand c’est utile, de sources web vérifiables. Cinq mini-laboratoires complètent l’atelier (géotechnique, hydraulique, matériaux, vibration, robotique).',
     ],
     workflowSteps: [
       'Étape 1 (Model & Supports) : sélectionnez un nœud (N1–N6) ou ajoutez une travée, puis verrouillez/libérez les degrés de liberté Ux, Uy, Rz et les rotules d’extrémité.',
@@ -143,13 +143,13 @@ export const LAB_GUIDE_PROFILES: readonly LabGuideProfile[] = [
       'Charges réparties (kN/m), ponctuelles (kN, ratio de position) et moments nodaux (kN·m).',
     ],
     howToRun:
-      'Le solveur matriciel 2D côté client recalcule automatiquement à chaque modification ; vous pouvez aussi cliquer sur « Run Solver » dans l’étape 3 ou 4 et choisir « Static Linear », « Buckling Eigenvalue (λcr) » ou « 2D Frame FEA Mesh ».',
+      'Le calcul se refait automatiquement à chaque modification ; vous pouvez aussi relancer le solveur à l’étape 3 ou 4 et choisir le type d’analyse (statique, flambement…).',
     howToReadResults:
-      'Repérez d’abord le statut (Converged, Check Warnings, Unstable Model). Lisez ensuite le moment maximal signé Mz (kN·m), l’effort tranchant Vy (kN), la compression axiale N, la flèche max δz (mm et ratio L/δ), le taux d’utilisation Von Mises (%) et le facteur critique de flambement λcr.',
+      'Repérez d’abord le statut du calcul (convergé, avertissements, instable). Lisez ensuite le moment maximal Mz (kN·m), l’effort tranchant Vy (kN), l’effort axial N, la flèche maximale δz (mm), le taux d’utilisation et la marge avant flambement λcr.',
     precautions: [
-      'Bien que certains libellés mentionnent « 2D/3D », le solveur structurel implémenté résout exclusivement un portique plan 2D (3 DDL par nœud) en élasticité linéaire d’Euler-Bernoulli.',
+      'Le solveur du Lab 1 traite des portiques plans (2D) en élasticité linéaire, selon la théorie des poutres d’Euler-Bernoulli.',
       'Pour des poutres courtes (L/h < 10), l’effet du cisaillement transverse (Timoshenko) n’est pas inclus dans ce noyau.',
-      'Si aucun appui ne bloque la translation horizontale Ux, la matrice [K] devient singulière (« Unstable Model »), comme illustré sur PRJ-191.',
+      'Si aucun appui ne bloque le déplacement horizontal, la structure est instable et le calcul s’arrête : c’est le cas illustré par le modèle PRJ-191.',
     ],
     directLinks: [
       { label: 'Ouvrir Labo Structures', to: '/lab1/lab-structural' },
@@ -170,7 +170,7 @@ export const LAB_GUIDE_PROFILES: readonly LabGuideProfile[] = [
       'Géotechnique : coupe stratigraphique à 3 couches, nappe phréatique, clous/palplanches/drain, courbe de Mohr-Coulomb, surface de glissement (Bishop & estimation SSR).',
       'Hydraulique : profil longitudinal de canal trapézoïdal avec seuil épais et vanne, coupe transversale, hydrogramme, résidu et ressaut hydraulique.',
       'Matériaux : éprouvette ASTM E8, presets alliages (Ti-6Al-4V, Al 7075-T6, AISI 316L), loi Ramberg-Osgood / Hollomon, critère de Considère et surface J₂ (Von Mises / Tresca).',
-      'Projets sauvegardés (persistés en localStorage avec export CSV/JSON) et Bibliothèque d’équations live.',
+      'Projets sauvegardés sur votre appareil (avec export en tableur ou fichier texte) et bibliothèque d’équations recalculées en direct.',
     ],
     workflowSteps: [
       'Choisissez votre discipline dans la barre latérale (Geotechnical, Hydraulics ou Materials).',
@@ -183,12 +183,12 @@ export const LAB_GUIDE_PROFILES: readonly LabGuideProfile[] = [
       'Matériaux : longueur utile L0 (mm), largeur w, épaisseur t, module E (GPa), limite σ_0.2 (MPa), coefficients K et n, température (K).',
     ],
     howToRun:
-      'Les calculs (solveGeotech, solveHydraulics, solveMaterials) s’actualisent instantanément dès qu’un curseur ou un champ numérique est modifié.',
+      'Les résultats se recalculent instantanément dès que vous déplacez un curseur ou modifiez un champ.',
     howToReadResults:
       'En Géotechnique, vérifiez le coefficient de sécurité Bishop FoS (seuil nominal ≥ 1,30) et l’enveloppe τf = c′ + σ′ tan(φ′). En Hydraulique, contrôlez la hauteur normale yn, le nombre de Froude Fr (fluvial < 1, torrentiel > 1), la revanche (freeboard) et CFL. En Matériaux, lisez UTS, σ_0.2, la striction εu et la ténacité UT.',
     precautions: [
-      'Les solveurs de Lab 2 reposent sur des modèles paramétriques analytiques et semi-empiriques rapides à vocation pédagogique (par exemple, FEM SSR est estimé à partir du FoS de Bishop, sans maillage élasto-plastique complet).',
-      'Les sauvegardes d’expériences sont stockées uniquement dans le navigateur (localStorage) ; utilisez Export CSV/JSON pour conserver vos résultats.',
+      'Les modèles du Lab 2 sont des formules simplifiées à but pédagogique : par exemple, la stabilité est estimée à partir du coefficient de Bishop, sans modélisation complète du sol en éléments finis.',
+      'Vos essais sauvegardés restent sur cet appareil, dans ce navigateur ; exportez-les (fichier tableur ou texte) pour les conserver durablement.',
     ],
     directLinks: [
       { label: 'Géotechnique', to: '/lab2/geotech' },
@@ -206,9 +206,9 @@ export const LAB_GUIDE_PROFILES: readonly LabGuideProfile[] = [
     objective:
       'Combiner parcours d’apprentissage adaptatif (diagnostic, exercices corrigés, graphe de connaissances), pilotage enseignant et 5 simulateurs scientifiques interactifs.',
     features: [
-      'Espace Apprenant (6 vues) : Centre adaptatif (rétention espacée), Diagnostic QCM (4 items clés : flambement, Terzaghi, hyperstaticité), Exercices, Évaluation pas-à-pas, Graphe DAG des prérequis, Progression.',
+      'Espace Apprenant (6 vues) : Mon parcours (révisions espacées), Diagnostic QCM (flambement, Terzaghi, hyperstaticité), Exercices, Évaluation pas à pas, Schéma des prérequis, Progression.',
       'Espace Enseignant (4 vues) : Tableau de bord cohortes, Classes, Gestion des séances UE-GC302 (verrouillage/ajout), Suivi individuel.',
-      '5 Laboratoires interactifs : Mathématiques (oscillateur de Van der Pol par RK4/Radau/BDF4), Physique (interférences/ondes), Robotique (cinématique 6-DDL), Calcul Scientifique (GMRES/BiCGSTAB/CG), Mécanique générale (bielle-manivelle).',
+      '5 Laboratoires interactifs : Mathématiques (oscillateur de Van der Pol), Physique (ondes et interférences), Robotique (bras articulé), Calcul scientifique (résolution de grands systèmes), Mécanique (bielle-manivelle).',
     ],
     workflowSteps: [
       'Démarrez sur « Centre d’Apprentissage Adaptatif » pour repérer les notions fragiles (ex. longueur de flambement Lk) et lancer une révision ou un exercice ciblé.',
@@ -217,18 +217,18 @@ export const LAB_GUIDE_PROFILES: readonly LabGuideProfile[] = [
     ],
     inputs: [
       'Réponses QCM (diagnostic) et valeurs numériques SI dans les exercices (réactions, moments, flèches, nombre de Froude, contrainte de Von Mises).',
-      'Paramètres des simulateurs (μ, ω0, forçage, schéma RK45/Radau/BDF4 en Maths ; algorithme Krylov et préconditionneur BoomerAMG/ILU/Jacobi en HPC ; cible X/Y/Z en Robotique).',
+      'Paramètres des simulateurs (frottement, fréquence et forçage en Maths ; méthode de résolution choisie en Calcul scientifique ; position cible en Robotique).',
     ],
     howToRun:
-      'Dans les exercices, cliquez sur « Évaluer » pour comparer vos réponses aux valeurs de référence. Dans les simulateurs (ex. Labo Maths ou Calcul Scientifique), ajustez les curseurs ou cliquez sur Play / Benchmark pour exécuter l’intégration ou tracer la courbe de convergence.',
+      'Dans les exercices, cliquez sur « Évaluer » pour comparer vos réponses aux valeurs de référence. Dans les simulateurs, ajustez les curseurs puis lancez le calcul pour voir la courbe évoluer.',
     howToReadResults:
       'L’évaluation indique le score par métrique (/20), l’erreur relative (%) par rapport à la tolérance et propose une formule d’indice. Le Graphe des Connaissances colore chaque concept selon votre maîtrise (%).',
     precautions: [
       'Les cohortes, profils étudiants et scores initiaux affichés dans l’espace Enseignant sont des données pédagogiques de démonstration stockées localement dans votre navigateur.',
-      'La progression et les exercices ajoutés sont persistés via localStorage et ne sont pas synchronisés sur un serveur distant.',
+      'Votre progression et les exercices ajoutés restent sur cet appareil : ils ne sont pas synchronisés entre appareils.',
     ],
     directLinks: [
-      { label: 'Hub adaptatif', to: '/lab3/adaptive-hub' },
+      { label: 'Mon parcours d’apprentissage', to: '/lab3/adaptive-hub' },
       { label: 'Diagnostic QCM', to: '/lab3/diagnostic' },
       { label: 'Graphe prérequis', to: '/lab3/knowledge-graph' },
       { label: 'Labo Maths', to: '/lab3/lab-math' },
@@ -262,7 +262,7 @@ export const LAB_GUIDE_PROFILES: readonly LabGuideProfile[] = [
     howToReadResults:
       'Un cas test est marqué PASS lorsque ε_rel = |x_solveur − x_référence| / |x_référence| × 100 % reste sous la tolérance fixée (ex. ≤ 1,0 %). Survolez les courbes de convergence pour inspecter le résidu selon le nombre de DDL.',
     precautions: [
-      'Les cas NAFEMS, exports STEP/Gmsh/VTK/HDF5 et rejeux de l’Historique reposent sur un jeu de référence local (seedData) persisté en navigateur, sans appel à un cluster C++/HDF5 externe.',
+      'Les cas de référence et l’historique sont conservés sur votre appareil, dans ce navigateur : aucun gros calculateur extérieur n’est sollicité.',
     ],
     directLinks: [
       { label: 'Validation V&V', to: '/lab4/validation' },
@@ -278,46 +278,46 @@ export const LAB_GUIDE_PROFILES: readonly LabGuideProfile[] = [
     title: 'Recherche, Devoirs & Administration / Gouvernance IA',
     route: '/lab5/researcher-dashboard',
     objective:
-      'Regrouper les outils avancés de pilotage : campagnes paramétriques (Sobol/LHS), comparaison modèles-essais, registre FAIR, génération de devoirs et gouvernance des moteurs et politiques IA.',
+      'Regrouper les outils avancés de pilotage : étude de sensibilité des paramètres, comparaison modèles-essais, registre de données, génération de devoirs et règles d’usage de l’IA.',
     features: [
-      'Espace Chercheur (6 vues) : tableau de bord, projets, exploration expérimentale (échantillonnage LHS et indices de Sobol), analyse comparative (Chaboche/DIC 316L et Biot-2D/piézomètres), données FAIR (contrôle CRC32 et export CSV), générateur de rapports.',
+      'Espace Chercheur (6 vues) : tableau de bord, projets, exploration expérimentale (tirage des paramètres et indices de Sobol), analyse comparative (modèle et essais), registre de données (contrôle d’intégrité et export), générateur de rapports.',
       'Espace Enseignant avancé (2 vues) : créateur de devoirs paramétrés et rapports pédagogiques de cohorte.',
-      'Administration & Gouvernance (7 vues) : quotas, utilisateurs/rôles, centre de plugins, allocation workers MPI/GPU des moteurs scientifiques, sources/licences, observabilité et politiques de gouvernance IA.',
+      'Administration & Gouvernance (7 vues) : quotas, utilisateurs et rôles, extensions, moteurs de calcul, sources et licences, suivi de l’activité et règles d’usage de l’IA.',
     ],
     workflowSteps: [
       'Sélectionnez l’un des 3 espaces depuis le menu latéral ou supérieur (Chercheur, Enseignant, Administration).',
-      'Dans « Expérimental / Sobol », réglez la taille d’échantillon LHS (32/64/128), la graine (seed) et les workers MPI puis lancez un balayage.',
-      'Dans « Données scientifiques », filtrez par format (HDF5, Parquet, NetCDF) et cliquez sur « Vérifier CRC32 » ou exportez le registre CSV.',
+      'Dans « Expérimental / Sensibilité », réglez le nombre de tirages (32/64/128), la graine de départ, puis lancez l’étude.',
+      'Dans « Données scientifiques », filtrez par format de fichier, vérifiez l’intégrité d’un fichier ou exportez le registre.',
       'Dans « Gouvernance IA » et « Plugins », activez ou désactivez les garde-fous et extensions enregistrées.',
     ],
     inputs: [
-      'Taille d’échantillon LHS, graine déterministe, nombre de travailleurs MPI, formulaires d’ajout de projet/devoir/utilisateur et interrupteurs de politiques IA.',
+      'Nombre de tirages, graine de départ, nombre de calculs en parallèle, formulaires d’ajout de projet/devoir/utilisateur et réglages des règles IA.',
     ],
     howToRun:
-      'Chaque module met à jour ses graphiques (Recharts) et ses collections persistées localement dès validation des formulaires ou lancement d’un balayage.',
+      'Chaque module met à jour ses graphiques dès que vous validez un formulaire ou lancez une étude ; les données restent sur votre appareil.',
     howToReadResults:
-      'Sur les courbes comparatives, confrontez la réponse numérique (modèle EF MFront ou Biot-2D) aux mesures expérimentales. Sur les diagrammes de Sobol, identifiez les paramètres les plus influents sur la variance de sortie.',
+      'Sur les courbes comparatives, confrontez le résultat du modèle aux mesures d’essai. Sur les diagrammes de sensibilité, repérez les paramètres qui influencent le plus le résultat.',
     precautions: [
-      'Les métriques MPI/GPU, journaux système, vérifications CRC32 et audits IA sont des simulations d’interface de gouvernance (localStorage) ; aucun calcul distribué réel sur cluster n’est exécuté depuis le navigateur.',
+      'Les indicateurs d’administration, les journaux et les contrôles affichés dans le Lab 5 sont des écrans de démonstration conservés sur votre appareil : aucun gros calcul distant n’est lancé depuis le navigateur.',
     ],
     directLinks: [
       { label: 'Espace Chercheur', to: '/lab5/researcher-dashboard' },
-      { label: 'Analyse Sobol', to: '/lab5/experimental' },
+      { label: 'Sensibilité des paramètres', to: '/lab5/experimental' },
       { label: 'Créateur devoirs', to: '/lab5/assignment-creator' },
       { label: 'Gouvernance IA', to: '/lab5/ai-governance' },
     ],
   },
   {
     id: 'mvp',
-    badge: 'MVP v1.0',
-    tabLabel: 'MVP v1.0 · Poutre API',
-    title: 'Laboratoire poutre contractuel (Backend POST /simulate)',
+    badge: 'Exercice guidé',
+    tabLabel: 'Exercice guidé · La poutre',
+    title: 'La poutre, pas à pas (calcul envoyé au serveur)',
     route: '/mvp',
     objective:
-      'Fournir le solveur de référence de poutre Euler-Bernoulli 2D connecté au serveur Express via le contrat API v1.0, accompagné de l’exercice d’entraînement auto-corrigé à trous (P4-A2).',
+      'Un exercice de référence sur la poutre : le calcul est envoyé au serveur du site, puis les diagrammes s’affichent. Un exercice à trous auto-corrigé permet de vérifier votre calcul à la main.',
     features: [
       'Formulaire strictement typé SI : Longueur L (m), Module d’Young E (Pa), Moment quadratique I (m⁴), Appuis (Poutre sur 2 appuis ou Console encastrée à gauche) et éditeur de charges (force ponctuelle, charge répartie).',
-      'Validation locale immédiate avant envoi + appel réel POST /simulate sur le backend Node/TypeScript.',
+      'Vérification immédiate de vos valeurs avant l’envoi, puis calcul réel sur le serveur du site.',
       'Visualisations dédiées : cartes d’extrema (|V|max, |M|max, |v|max), diagrammes Effort tranchant V(x) et Moment fléchissant M(x), déformée amplifiée avec facteur automatique ou manuel.',
       'Exercice optionnel à trous (cas SS-01, SS-02, C-01, C-02) avec diagnostics ciblés sur erreurs de signe (D04) ou flèche nulle en bout de console (D05).',
     ],
@@ -329,19 +329,19 @@ export const LAB_GUIDE_PROFILES: readonly LabGuideProfile[] = [
     ],
     inputs: [
       'L > 0 (m), E > 0 (Pa, ex. 2e11 pour 200 GPa), I > 0 (m⁴, ex. 8e-5).',
-      'Appui : simply_supported (2 appuis) ou cantilever (encastrement en x = 0).',
+      'Appui : poutre sur 2 appuis simples, ou console encastrée à gauche.',
       'Charges : force ponctuelle (N, position x dans [0, L]) et/ou charge répartie uniforme (N/m, intervalle [start, end] dans [0, L]).',
     ],
     howToRun:
-      'Cliquez sur « Lancer la simulation ». L’interface appelle POST /simulate ; en cas d’erreur métier ou d’indisponibilité serveur, un message explicite s’affiche sans aucun résultat fabriqué.',
+      'Cliquez sur « Lancer la simulation » : le calcul part vers le serveur du site. En cas d’erreur ou d’indisponibilité, un message clair s’affiche — aucun résultat n’est fabriqué.',
     howToReadResults:
       'Vérifiez d’abord le badge de validation et l’identifiant de simulation. Lisez les extrema |V|max (N), |M|max (N·m) et |v|max (m, positive vers le bas), puis ajustez le facteur d’amplification de la déformée sans confondre géométrie amplifiée et valeur réelle en mètres.',
     precautions: [
       'Toutes les grandeurs doivent être saisies en SI Strict (Pa et N, et non MPa ou kN) : saisir 200 au lieu de 200e9 Pa fausserait la flèche d’un facteur 10⁹.',
-      'Contrairement au Lab 1 qui possède une interface de chat IA intégrée, la page /mvp n’affiche pas encore de panneau connecté à POST /tutor/ask (bien que cet endpoint existe côté serveur).',
+      'Contrairement au Lab 1, qui dispose d’un tuteur intégré, l’exercice guidé n’a pas encore de fenêtre de discussion avec le tuteur.',
     ],
     directLinks: [
-      { label: 'Ouvrir le Laboratoire MVP', to: '/mvp' },
+      { label: 'Ouvrir l’exercice guidé', to: '/mvp' },
     ],
   },
 ];
@@ -494,12 +494,12 @@ export const SIMULATION_PIPELINE = [
     step: '5',
     title: 'Vérifier les unités SI',
     detail:
-      'Le contrat API v1.0 (/mvp) impose le SI Strict (m, Pa, m⁴, N). Les Labs 1 à 4 utilisent majoritairement le SI Ingénieur (mm, kN, kN·m, MPa) et disposent d’un convertisseur rapide dans Lab 4 (/lab4/docs).',
+      'L’exercice guidé (/mvp) demande les unités SI strictes (m, Pa, m⁴, N). Les Labs 1 à 4 utilisent surtout les unités d’ingénieur (mm, kN, kN·m, MPa) ; le Lab 4 propose un convertisseur rapide entre les deux.',
   },
   {
     step: '6',
     title: 'Lancer et contrôler le calcul',
     detail:
-      'Sur /mvp, cliquez sur « Lancer la simulation » (POST /simulate) ; en cas d’erreur structurelle ou métier, aucun diagramme factice n’est affiché. Dans Lab 1, surveillez l’indicateur Converged / Unstable et le résidu d’équilibre.',
+      'Sur l’exercice guidé, cliquez sur « Lancer la simulation » : le calcul part vers le serveur du site, et en cas d’erreur aucun diagramme factice ne s’affiche. Dans le Lab 1, surveillez l’indicateur de convergence et l’équilibre des réactions.',
   },
 ];

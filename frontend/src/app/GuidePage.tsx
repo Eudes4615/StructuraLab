@@ -32,7 +32,7 @@ const PLATFORM_PILLARS = [
   {
     title: 'Cours & références scientifiques',
     detail:
-      'Fiches d’équations intégrées (Labs 1, 2 et 4) et archive documentaire de 150 PDF vérifiés dans le dossier /bibliotheque/ du dépôt.',
+      'Fiches d’équations intégrées (Labs 1, 2 et 4) et une bibliothèque de 150 documents PDF vérifiés, classés par thème (béton, bois, acier, sols, hydraulique…).',
     icon: BookOpen,
   },
   {
@@ -56,7 +56,7 @@ const PLATFORM_PILLARS = [
   {
     title: 'Assistance pédagogique par IA',
     detail:
-      'Tuteur IA contextuel (/lab1/ai-tutor) alimenté par les résultats chiffrés de votre simulation et les fiches citées.',
+      'Tuteur IA du Lab 1 : il explique vos résultats en s’appuyant sur la bibliothèque et, quand c’est utile, sur des sources web qu’il vous donne à vérifier.',
     icon: Bot,
   },
 ];
@@ -94,7 +94,7 @@ export function GuidePage() {
       : COURSE_TOPICS.filter((item) => item.id === selectedTopicFilter);
 
   return (
-    <main className="min-h-[calc(100vh-3rem)] bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface">
+    <main className="min-h-[calc(100vh-3rem)] text-light-on-surface dark:text-dark-on-surface">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
         {/* Hero */}
         <header className="pb-8 mb-8 border-b border-light-outline-variant dark:border-dark-outline-variant flex flex-col lg:flex-row lg:items-end justify-between gap-6">
@@ -215,7 +215,7 @@ export function GuidePage() {
               <p className="text-[15px] leading-relaxed text-light-on-surface-variant dark:text-dark-on-surface-variant">
                 StructuraLab est une plateforme d’apprentissage et d’exploration scientifique dédiée au génie civil
                 et à la mécanique des structures. Elle réunit dans une interface unique cinq laboratoires complémentaires,
-                un laboratoire poutre connecté au serveur (<code className="font-mono text-[13px]">/mvp</code>), des fiches de cours
+                un exercice guidé sur la poutre, des fiches de cours
                 et une assistance pédagogique par intelligence artificielle.
               </p>
 
@@ -282,7 +282,7 @@ export function GuidePage() {
                   02 · MODE D’EMPLOI DES LABORATOIRES
                 </p>
                 <h2 className="font-headline text-2xl font-bold mt-1">
-                  Comment utiliser les cinq Labs (et le MVP v1.0)
+                  Comment utiliser les cinq laboratoires (et l’exercice guidé)
                 </h2>
               </div>
 
@@ -300,26 +300,26 @@ export function GuidePage() {
                       <th className="py-2.5 px-3.5 font-semibold">Module</th>
                       <th className="py-2.5 px-3.5 font-semibold">Focus principal</th>
                       <th className="py-2.5 px-3.5 font-semibold">Calcul exécuté</th>
-                      <th className="py-2.5 px-3.5 font-semibold">Route</th>
+                      <th className="py-2.5 px-3.5 font-semibold">Où l’ouvrir</th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-light-outline-variant/70 dark:divide-dark-outline-variant/70 bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest">
                     <tr>
                       <td className="py-2.5 px-3.5 font-mono font-semibold text-light-primary dark:text-dark-primary">LAB 1</td>
                       <td className="py-2.5 px-3.5">Portiques 2D, bibliothèque, tuteur IA, 5 mini-labos</td>
-                      <td className="py-2.5 px-3.5">Matrice de rigidité 2D côté client</td>
+                      <td className="py-2.5 px-3.5">Calcul de portique 2D dans votre navigateur</td>
                       <td className="py-2.5 px-3.5 font-mono text-[12px]">/lab1/lab-structural</td>
                     </tr>
                     <tr>
                       <td className="py-2.5 px-3.5 font-mono font-semibold text-light-secondary dark:text-dark-secondary">LAB 2</td>
                       <td className="py-2.5 px-3.5">Géotechnique, Hydraulique, Matériaux & équations</td>
-                      <td className="py-2.5 px-3.5">Modèles paramétriques temps réel (client)</td>
+                      <td className="py-2.5 px-3.5">Modèles simples recalculés en direct</td>
                       <td className="py-2.5 px-3.5 font-mono text-[12px]">/lab2/geotech</td>
                     </tr>
                     <tr>
                       <td className="py-2.5 px-3.5 font-mono font-semibold text-light-tertiary dark:text-dark-tertiary">LAB 3</td>
                       <td className="py-2.5 px-3.5">Apprentissage adaptatif, enseignant, 5 simulateurs</td>
-                      <td className="py-2.5 px-3.5">Correction SI + RK4/Krylov/IK locaux</td>
+                      <td className="py-2.5 px-3.5">Exercices corrigés et suivi de progression</td>
                       <td className="py-2.5 px-3.5 font-mono text-[12px]">/lab3/adaptive-hub</td>
                     </tr>
                     <tr>
@@ -330,14 +330,14 @@ export function GuidePage() {
                     </tr>
                     <tr>
                       <td className="py-2.5 px-3.5 font-mono font-semibold text-light-tertiary dark:text-dark-tertiary">LAB 5</td>
-                      <td className="py-2.5 px-3.5">Sobol/LHS, FAIR, devoirs, gouvernance IA</td>
-                      <td className="py-2.5 px-3.5">Cockpit de gouvernance & simulation locale</td>
+                      <td className="py-2.5 px-3.5">Sensibilité des paramètres, devoirs, rapports</td>
+                      <td className="py-2.5 px-3.5">Espace d’organisation et de simulation locale</td>
                       <td className="py-2.5 px-3.5 font-mono text-[12px]">/lab5/researcher-dashboard</td>
                     </tr>
                     <tr>
-                      <td className="py-2.5 px-3.5 font-mono font-semibold text-light-secondary dark:text-dark-secondary">MVP v1.0</td>
-                      <td className="py-2.5 px-3.5">Poutre SI stricte & exercice à trous (P4-A2)</td>
-                      <td className="py-2.5 px-3.5">API serveur réelle POST /simulate</td>
+                      <td className="py-2.5 px-3.5 font-mono font-semibold text-light-secondary dark:text-dark-secondary">Exercice guidé</td>
+                      <td className="py-2.5 px-3.5">Poutre en unités SI & exercice à trous</td>
+                      <td className="py-2.5 px-3.5">Calcul de poutre envoyé au serveur du site</td>
                       <td className="py-2.5 px-3.5 font-mono text-[12px]">/mvp</td>
                     </tr>
                   </tbody>
@@ -519,15 +519,15 @@ export function GuidePage() {
 
                 <div className="rounded-lg border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-low p-4 space-y-2">
                   <h3 className="font-headline text-[15px] font-bold">
-                    2. Comment consulter les 150 PDF de /bibliotheque/ ?
+                    2. Comment consulter les 150 PDF de la bibliothèque ?
                   </h3>
                   <p className="text-[13px] leading-relaxed text-light-on-surface-variant dark:text-dark-on-surface-variant">
-                    Le dépôt contient 150 documents PDF classés en 17 dossiers thématiques sous{' '}
-                    <code className="font-mono text-[12px]">bibliotheque/</code>, recensés dans{' '}
-                    <code className="font-mono text-[12px]">bibliotheque/00_Catalogue_General/StructuraLab_Catalogue_General.csv</code>{' '}
-                    (avec titre, niveau, format et langue). Il n’existe pas encore de moteur de recherche PDF intégré
-                    dans l’application web : pour lire un polycopié complet (ex. RDM Biskra ou MIT 2.080J), ouvrez directement
-                    le fichier PDF depuis votre explorateur ou le dépôt GitHub.
+                    La bibliothèque contient 150 documents PDF classés en 17 thèmes (structures, sols, eau,
+                    matériaux…), avec pour chacun le titre, le niveau et la langue. Il n’existe pas encore de
+                    recherche plein texte intégrée au site : pour lire un polycopié complet (par exemple le cours
+                    de résistance des matériaux de Biskra ou le cours MIT 2.080J), ouvrez le PDF depuis le dossier
+                    de la bibliothèque sur GitHub. Les fiches courtes, elles, sont consultables directement dans
+                    les laboratoires.
                   </p>
                 </div>
               </div>
@@ -544,7 +544,7 @@ export function GuidePage() {
                         Je cherche un cours sur…
                       </h3>
                       <p className="text-[12.5px] text-light-on-surface-variant dark:text-dark-on-surface-variant">
-                        État exact des ressources disponibles (audit du répertoire /bibliotheque/ et des 5 Labs)
+                        État exact des ressources disponibles dans la bibliothèque et dans les cinq laboratoires
                       </p>
                     </div>
                   </div>
@@ -596,7 +596,7 @@ export function GuidePage() {
                       <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-[13px] leading-relaxed text-light-on-surface-variant dark:text-dark-on-surface-variant">
                         <div>
                           <p className="font-label text-[11.5px] font-semibold uppercase tracking-wide text-light-on-surface dark:text-dark-on-surface mb-0.5">
-                            Dans /bibliotheque/
+                            Dans la bibliothèque (PDF)
                           </p>
                           <p>{entry.repoStatus}</p>
                         </div>
@@ -728,38 +728,44 @@ export function GuidePage() {
                   <ol className="space-y-2 text-[13px] leading-relaxed text-light-on-surface-variant dark:text-dark-on-surface-variant list-decimal pl-4">
                     <li>
                       Exécutez d’abord votre modèle dans le Lab 1 (<code className="font-mono text-[12px]">/lab1/lab-structural</code>) :
-                      le Tuteur IA reçoit automatiquement le résumé chiffré du solveur (statut, M_max, V_max, flèche, λcr).
+                      le tuteur reçoit automatiquement vos résultats (moment maximal, effort tranchant maximal, flèche, marge avant flambement).
                     </li>
                     <li>
                       Si vous travaillez sur une notion théorique précise, ouvrez d’abord sa fiche dans{' '}
                       <Link to="/lab1/library" className="text-light-primary dark:text-dark-primary font-medium hover:underline">
                         /lab1/library
                       </Link>{' '}
-                      et cliquez sur « Explain with AI Tutor » pour l’épingler au contexte.
+                      et cliquez sur « Expliquer avec le tuteur » pour la joindre à votre question.
                     </li>
                     <li>
-                      Posez des questions ciblées (« Pourquoi la matrice [K] est-elle singulière ? », « Comment vérifier la flèche L/300 sur la travée 1 ? »).
+                      Posez des questions précises (« Pourquoi la structure est-elle instable ? », « Comment vérifier la flèche L/300 sur la travée 1 ? »).
                     </li>
                     <li>
-                      Dépliez les 3 indices progressifs avant de conclure, puis contrôlez les équations citées face aux résultats du solveur.
+                      Révélez les indices un par un avant de conclure, puis vérifiez les formules citées face à vos résultats.
+                    </li>
+                    <li>
+                      Le tuteur s’appuie d’abord sur vos résultats et sur la fiche jointe. S’il a besoin d’une définition
+                      ou d’un point de norme, il peut aussi consulter le web : les sites utilisés s’affichent alors sous
+                      sa réponse, avec des liens cliquables à vérifier.
                     </li>
                   </ol>
                 </div>
 
                 <div className="rounded-lg border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-low p-4 space-y-2.5">
                   <h3 className="font-headline text-[15px] font-bold">
-                    Prérequis techniques & limites du tuteur IA
+                    À savoir avant d’utiliser le tuteur
                   </h3>
                   <ul className="space-y-2 text-[13px] leading-relaxed text-light-on-surface-variant dark:text-dark-on-surface-variant list-disc pl-4">
                     <li>
-                      Le service serveur <code className="font-mono text-[12px]">POST /api/tutor</code> exige la variable
-                      d’environnement <code className="font-mono text-[12px]">GEMINI_API_KEY</code> configurée sur le backend (sinon l’API renvoie HTTP 503).
+                      Le tuteur est hébergé sur le serveur du site : s’il est momentanément indisponible, un message
+                      clair s’affiche et aucun résultat n’est inventé.
                     </li>
                     <li>
-                      L’historique envoyé par requête conserve les 6 derniers échanges pour préserver le fil pédagogique.
+                      Le tuteur se souvient des 6 derniers échanges de la conversation pour garder le fil de la discussion.
                     </li>
                     <li>
-                      La réponse IA n’effectue pas de recalcul éléments finis : en cas de doute sur une valeur numérique, fiez-vous exclusivement aux sorties du solveur et aux benchmarks NAFEMS du Lab 4.
+                      Le tuteur ne refait jamais le calcul : pour une valeur numérique, fiez-vous au laboratoire et aux
+                      cas de référence du Lab 4, puis recoupez les sources web affichées avec votre cours.
                     </li>
                   </ul>
                 </div>
@@ -787,28 +793,30 @@ export function GuidePage() {
                 <ul className="space-y-2 text-[13.5px] leading-relaxed text-light-on-surface-variant dark:text-dark-on-surface-variant list-disc pl-5">
                   <li>
                     <span className="font-semibold text-light-on-surface dark:text-dark-on-surface">
-                      Persistance locale navigateur :
+                      Travail enregistré sur votre appareil :
                     </span>{' '}
-                    les scénarios sauvegardés dans le Lab 2, les progressions/cohortes du Lab 3, l’historique du Lab 4 et les états de gouvernance du Lab 5 sont stockés dans le{' '}
-                    <code className="font-mono text-[12px]">localStorage</code> du navigateur (pas de base de données multi-utilisateurs distante).
+                    vos scénarios, votre progression et l’historique de vos essais sont conservés dans ce navigateur,
+                    sur cet appareil. Il n’y a pas encore de compte personnel synchronisé entre appareils.
                   </li>
                   <li>
                     <span className="font-semibold text-light-on-surface dark:text-dark-on-surface">
                       Bibliothèque PDF vs interface web :
                     </span>{' '}
-                    les 150 PDF de <code className="font-mono text-[12px]">/bibliotheque/</code> ne disposent pas encore d’une visionneuse ni d’une recherche plein texte directement dans le frontend.
+                    les 150 PDF de la bibliothèque n’ont pas encore de lecteur intégré ni de recherche plein texte dans le site.
                   </li>
                   <li>
                     <span className="font-semibold text-light-on-surface dark:text-dark-on-surface">
                       Thèmes non couverts :
                     </span>{' '}
-                    aucun cours de <strong>Béton armé</strong> (Eurocode 2 / BAEL) ni de norme complète protégée (Eurocode 3) n’est présent dans <code className="font-mono text-[12px]">/bibliotheque/</code>.
+                    aucun cours de <strong>béton armé</strong> (Eurocode 2 / BAEL) ni de norme complète protégée (Eurocode 3)
+                    n’est présent dans la bibliothèque.
                   </li>
                   <li>
                     <span className="font-semibold text-light-on-surface dark:text-dark-on-surface">
                       Portée des solveurs :
                     </span>{' '}
-                    seule la route <code className="font-mono text-[12px]">/mvp</code> interroge un solveur poutre backend (<code className="font-mono text-[12px]">POST /simulate</code>) ; le Lab 1 exécute un solveur portique 2D Euler-Bernoulli côté client, et le Lab 5 simule l’interface d’administration MPI/FAIR sans cluster HPC connecté.
+                    l’exercice guidé envoie son calcul au serveur du site ; le Lab 1 calcule le portique directement dans
+                    votre navigateur ; le Lab 5 est un espace d’organisation qui ne lance pas de gros calculs distants.
                   </li>
                 </ul>
               </div>

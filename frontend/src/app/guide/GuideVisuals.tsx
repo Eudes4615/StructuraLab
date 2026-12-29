@@ -430,26 +430,26 @@ export function AiTutorPipelineIllustration() {
   const stages = [
     {
       step: '01',
-      title: 'Solveur déterministe',
-      detail: 'Le modèle structurel calcule d’abord [K]·u = F, N/V/M, δmax et λcr dans le Lab 1.',
+      title: 'Le laboratoire calcule',
+      detail: 'Dans le Lab 1, votre modèle donne les efforts (N, V, M), la flèche maximale et la marge avant flambement.',
       icon: Database,
     },
     {
       step: '02',
-      title: 'Injection du contexte',
-      detail: 'Le frontend sérialise le résumé chiffré (buildSolverContextSummary) + l’éventuelle fiche /lab1/library.',
+      title: 'Vos résultats sont joints',
+      detail: 'Le résumé chiffré de votre calcul — et la fiche de bibliothèque éventuelle — accompagnent votre question.',
       icon: FileText,
     },
     {
       step: '03',
-      title: 'Requête POST /api/tutor',
-      detail: 'Le serveur Express appelle le modèle (si GEMINI_API_KEY est configurée) avec garde-fous pédagogiques.',
+      title: 'Le tuteur explique et vérifie',
+      detail: 'Le tuteur lit vos résultats ; si besoin, il consulte aussi le web pour vérifier une définition ou un point de norme.',
       icon: Bot,
     },
     {
       step: '04',
-      title: 'Réponse structurée',
-      detail: 'Explication physique, équations de rappel, 3 indices gradués et citations vérifiables.',
+      title: 'Vous lisez, puis vous contrôlez',
+      detail: 'Explication claire, formules utiles, indices pas à pas, références de bibliothèque et liens web utilisés.',
       icon: Sparkles,
     },
   ];
@@ -500,8 +500,9 @@ export function AiTutorPipelineIllustration() {
           <span className="font-semibold text-light-on-surface dark:text-dark-on-surface">
             Séparation des rôles :
           </span>{' '}
-          le tuteur IA aide à interpréter vos résultats et à retrouver les formules ; il ne remplace jamais le solveur déterministe ni une note de calcul réglementaire. Côté serveur, la route contractuelle{' '}
-          <code className="font-mono text-[11.5px]">POST /tutor/ask</code> existe également pour le MVP v1.0, mais la page <code className="font-mono text-[11.5px]">/mvp</code> ne dispose pas encore d’interface de chat reliée.
+          le tuteur aide à interpréter vos résultats et à retrouver les formules ; il ne remplace jamais le calcul du
+          laboratoire ni une note de calcul réglementaire. L’exercice guidé sur la poutre n’a pas encore de fenêtre de
+          discussion avec le tuteur : seul le Lab 1 en dispose pour l’instant.
         </div>
       </div>
     </div>

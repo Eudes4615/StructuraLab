@@ -2,6 +2,9 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import {
   AlertCircle,
   ArrowLeft,
+  BookOpen,
+  ExternalLink,
+  Globe,
   Loader2,
   Send,
   Sparkles,
@@ -29,9 +32,9 @@ interface AiTutorViewProps {
 }
 
 const QUICK_PROMPTS = [
-  'Check S355 Yield Utilization',
-  'Explain Shear-Moment Coupling',
-  'Compare with Pinned Joint',
+  'Vérifier le taux de travail de l’acier S355',
+  'Expliquer le lien entre effort tranchant et moment',
+  'Comparer avec un appui simple (articulation)',
 ];
 
 function nowTimeString(): string {
@@ -65,36 +68,36 @@ export function AiTutorView({
         id: 'seed-user',
         role: 'user',
         timestamp: '15:48',
-        text: `Why does the peak bending moment (${peakMoment} kN·m) govern near ${result.maxMomentNodeOrMember}, and how close is this ${section.name} (${material.name}) frame to elastic buckling?`,
+        text: `Pourquoi le moment fléchissant maximal (${peakMoment} kN·m) se situe-t-il près de ${result.maxMomentNodeOrMember}, et à quel point cette structure en ${section.name} (${material.name}) est-elle proche du flambement ?`,
       },
       {
         id: 'seed-assistant',
         role: 'assistant',
         timestamp: '15:48',
-        contextLabel: `Citing Verified Run #${runNumber} · ${model.code}`,
+        contextLabel: `À partir du calcul n° ${runNumber} · ${model.code}`,
         text:
           result.status === 'unstable'
-            ? `The deterministic solver flagged a singular stiffness matrix [K] for ${model.code}. Before evaluating bending stresses or buckling capacity, restore horizontal restraint (Ux locked) at least at one support or reduce internal moment hinges so equilibrium is positive-definite.`
-            : `Because Beam B1 and Beam B2 share rotational continuity at interior column N5, compatibility rotations concentrate hogging curvature over the interior support. Under the current load combination, ${section.name} reaches ${util}% of ${material.name} yield capacity with maximum deflection δz = ${maxDefl} mm (L/${result.maxDeflectionSpanRatio}).`,
+            ? `Le calcul a détecté un problème de stabilité pour ${model.code} : la structure peut bouger librement. Avant de regarder les contraintes ou le flambement, bloquez le déplacement horizontal (Ux) sur au moins un appui, ou réduisez les articulations internes qui transmettent mal les moments.`
+            : `Les poutres B1 et B2 sont continues au niveau du poteau intérieur N5 : elles tournent ensemble, ce qui concentre la courbure au-dessus de l’appui intérieur. Avec les charges actuelles, la section ${section.name} atteint ${util} % de la limite d’élasticité de l’acier ${material.name}, avec une flèche maximale δz = ${maxDefl} mm (L/${result.maxDeflectionSpanRatio}).`,
         equations: [
           {
-            label: 'Euler-Bernoulli Curvature:',
+            label: 'Courbure d’une poutre (Euler-Bernoulli) :',
             formula: 'κ(x) = Mz(x) / (E · Iy)',
-            value: `Mz,max = ${peakMoment} kN·m (Run #${runNumber}) · Vy = ${maxShear} kN`,
+            value: `Mz,max = ${peakMoment} kN·m (calcul n° ${runNumber}) · Vy = ${maxShear} kN`,
           },
           {
-            label: 'Elastic Buckling Margin:',
+            label: 'Marge avant flambement :',
             formula: 'λcr = Pcr / Papplied',
             value:
               result.status === 'unstable'
-                ? 'λcr = N/A (Unstable Mechanism)'
-                : `λcr = ${lambda} > 1.0 (${result.bucklingFactor >= 2 ? 'Stable' : 'Slender Warning'})`,
+                ? 'λcr = sans objet (structure instable)'
+                : `λcr = ${lambda} > 1,0 (${result.bucklingFactor >= 2 ? 'stable' : 'élancement à surveiller'})`,
           },
         ],
         hints: [
-          'Compare continuous vs. simply supported beam moment (-qL²/8 vs +qL²/8).',
-          `Inspect peak compression demand (N = -${result.maxAxialCompressionKN.toFixed(1)} kN) in interior columns.`,
-          'Test IPE 330 or a pinned N5 joint in Scenario Comparison to evaluate tradeoffs.',
+          'Comparez le moment d’une poutre continue et d’une poutre sur appuis simples (-qL²/8 contre +qL²/8).',
+          `Observez l’effort de compression maximal (N = -${result.maxAxialCompressionKN.toFixed(1)} kN) dans les poteaux intérieurs.`,
+          'Essayez une section IPE 330 ou une articulation au nœud N5 dans la comparaison de scénarios.',
         ],
         citations: ['EN 1993-1-1 §6.2.5', 'Timoshenko — Elastic Stability'],
       },
@@ -178,16 +181,23 @@ export function AiTutorView({
           id: aiMsgId,
           role: 'assistant',
           timestamp: nowTimeString(),
-          contextLabel: `Citing Verified Run #${runNumber} · ${model.code}`,
-          text: String(data.explanation || 'No explanation returned.'),
+          contextLabel: `À partir du calcul n° ${runNumber} · ${model.code}`,
+          text: String(data.explanation || 'Le tuteur n’a renvoyé aucune explication.'),
           equations: Array.isArray(data.equations) ? data.equations : [],
           hints: Array.isArray(data.hints) ? data.hints : [],
           citations: Array.isArray(data.citations) ? data.citations : [],
+          webSources: Array.isArray(data.webSources)
+            ? data.webSources.filter(
+                (s: unknown): s is { title: string; url: string } =>
+                  typeof s === 'object' && s !== null && typeof (s as { url?: unknown }).url === 'string' && /^https?:\/\//i.test((s as { url: string }).url),
+              )
+            : [],
+          webSearched: data.webSearched === true,
         },
       ]);
       setActiveHintsByMsg((prev) => ({ ...prev, [aiMsgId]: 0 }));
     } catch {
-      const msg = 'Unable to reach the AI Tutor backend service. Verify the server is running and try again.';
+      const msg = 'Impossible de joindre le tuteur pour le moment. Vérifiez votre connexion, puis réessayez.';
       setErrorBanner(msg);
       setMessages((prev) => [
         ...prev,
@@ -221,24 +231,24 @@ export function AiTutorView({
 
   const badgeLabel =
     result.status === 'unstable'
-      ? 'Unstable'
+      ? 'Instable'
       : result.status === 'warning'
-      ? 'Check Limits'
-      : 'Converged';
+      ? 'Limites à vérifier'
+      : 'Convergé';
 
   return (
     <div className="flex-1 flex flex-col min-w-0">
       {/* Tutor Role & Integrity Banner */}
       <section className="px-4 lg:px-6 py-3 bg-light-surface-container-low dark:bg-dark-surface-container-low border-b border-light-outline-variant dark:border-dark-outline-variant flex flex-wrap items-center justify-between gap-3">
         <div className="flex flex-wrap items-center gap-3">
-          <StatusBadge variant="ai" label="AI Interpretation · Not a Solver" />
+          <StatusBadge variant="ai" label="Tuteur IA · il explique, il ne calcule pas" />
           <p className="text-[12.5px] text-light-on-surface-variant dark:text-dark-on-surface-variant">
-            All numerical values are computed by the deterministic FEA Kernel; AI Tutor explains physical phenomena and cites verified outputs.
+            Tous les chiffres viennent du moteur de calcul du laboratoire. Le tuteur les explique en s’appuyant sur la bibliothèque et, quand c’est utile, sur des sources web vérifiables.
           </p>
         </div>
 
         <span className="font-mono text-[11.5px] text-light-primary dark:text-dark-primary whitespace-nowrap">
-          Run #{runNumber} · Context Synced
+          Calcul n° {runNumber} · résultats synchronisés
         </span>
       </section>
 
@@ -288,7 +298,7 @@ export function AiTutorView({
                             : 'text-light-secondary dark:text-dark-secondary'
                         }`}
                       >
-                        {msg.error ? 'Tutor Service Notice' : 'AI Scientific Interpretation'}
+                        {msg.error ? 'Le tuteur est momentanément indisponible' : 'Explication du tuteur'}
                       </span>
                     </div>
                     <span className="font-mono text-[11.5px] text-light-on-surface-variant dark:text-dark-on-surface-variant">
@@ -303,7 +313,7 @@ export function AiTutorView({
                   {msg.equations && msg.equations.length > 0 && (
                     <div className="p-4 rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-3">
                       <span className="font-title text-[12px] font-semibold text-light-on-surface-variant dark:text-dark-on-surface-variant">
-                        Governing Equations &amp; Verified Values
+                        Formules utilisées et valeurs du calcul
                       </span>
                       <div className="grid grid-cols-1 md:grid-cols-2 gap-4 font-mono text-[12px]">
                         {msg.equations.map((eq, idx) => (
@@ -326,7 +336,7 @@ export function AiTutorView({
                   {msg.hints && msg.hints.length > 0 && (
                     <div className="flex flex-col gap-2">
                       <span className="font-title text-[12px] font-semibold text-light-secondary dark:text-dark-secondary">
-                        Progressive Pedagogical Hints
+                        Indices pour réfléchir pas à pas
                       </span>
                       <div className="grid grid-cols-1 md:grid-cols-3 gap-2.5">
                         {msg.hints.slice(0, 3).map((hint, idx) => {
@@ -355,7 +365,7 @@ export function AiTutorView({
                                     : 'text-light-on-surface-variant dark:text-dark-on-surface-variant'
                                 }`}
                               >
-                                Hint {idx + 1} · {isUnlocked ? 'Active' : 'Unlock'}
+                                Indice {idx + 1} · {isUnlocked ? 'affiché' : 'cliquer pour révéler'}
                               </span>
                               <span
                                 className={`text-[12.5px] leading-snug ${
@@ -375,8 +385,8 @@ export function AiTutorView({
 
                   {msg.citations && msg.citations.length > 0 && (
                     <div className="flex flex-wrap items-center gap-2 pt-3 border-t border-light-outline-variant dark:border-dark-outline-variant">
-                      <span className="text-xs font-medium text-light-on-surface-variant dark:text-dark-on-surface-variant">
-                        Citations:
+                      <span className="inline-flex items-center gap-1.5 text-xs font-medium text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                        <BookOpen className="w-3.5 h-3.5" /> Bibliothèque :
                       </span>
                       {msg.citations.map((cite, idx) => (
                         <button
@@ -390,6 +400,32 @@ export function AiTutorView({
                       ))}
                     </div>
                   )}
+
+                  {msg.webSources && msg.webSources.length > 0 && (
+                    <div className="flex flex-col gap-2 pt-3 border-t border-light-outline-variant dark:border-dark-outline-variant">
+                      <span className="inline-flex items-center gap-1.5 text-xs font-medium text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                        <Globe className="w-3.5 h-3.5" /> Sources web consultées pour cette réponse :
+                      </span>
+                      <ul className="flex flex-col gap-1">
+                        {msg.webSources.map((src, idx) => (
+                          <li key={`${src.url}-${idx}`}>
+                            <a
+                              href={src.url}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="inline-flex items-center gap-1.5 text-[12.5px] text-light-primary dark:text-dark-primary hover:underline"
+                            >
+                              <ExternalLink className="w-3.5 h-3.5 shrink-0" />
+                              <span>{src.title}</span>
+                            </a>
+                          </li>
+                        ))}
+                      </ul>
+                      <span className="text-[11px] text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                        Liens vérifiés automatiquement depuis la recherche du tuteur — recoupez toujours une valeur importante avec votre cours ou la norme.
+                      </span>
+                    </div>
+                  )}
                 </article>
               )
             )}
@@ -397,7 +433,7 @@ export function AiTutorView({
             {loading && (
               <div className="flex items-center gap-2.5 p-4 rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-secondary/45 dark:border-dark-secondary/45 text-sm text-light-secondary dark:text-dark-secondary">
                 <Loader2 className="w-4 h-4 animate-spin shrink-0" />
-                <span>Interpreting verified solver outputs…</span>
+                <span>Le tuteur lit vos résultats et vérifie ses sources…</span>
               </div>
             )}
             <div ref={endRef} />
@@ -436,8 +472,8 @@ export function AiTutorView({
                 value={input}
                 onChange={(e) => setInput(e.target.value)}
                 disabled={loading}
-                placeholder={`Ask about Run #${runNumber} results, equations, or physical assumptions...`}
-                aria-label="Ask AI Tutor a scientific question"
+                placeholder={`Posez une question sur le calcul n° ${runNumber} : résultats, formules, hypothèses…`}
+                aria-label="Poser une question au tuteur IA"
                 className="flex-1 min-w-0 px-3 py-2 rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant text-sm text-light-on-surface dark:text-dark-on-surface placeholder:text-light-on-surface-variant dark:placeholder:text-dark-on-surface-variant focus:outline-none focus:ring-1 focus:ring-light-secondary dark:focus:ring-dark-secondary"
               />
               <button
@@ -446,7 +482,7 @@ export function AiTutorView({
                 className="shrink-0 inline-flex items-center justify-center gap-2 px-4 py-2 rounded-md bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container text-[13px] font-medium hover:opacity-90 disabled:opacity-50 transition-opacity whitespace-nowrap cursor-pointer"
               >
                 <Send className="w-4 h-4" />
-                <span>Ask Tutor</span>
+                <span>Demander au tuteur</span>
               </button>
             </div>
           </form>
@@ -454,19 +490,19 @@ export function AiTutorView({
 
         {/* Right Verified Experiment Context Sidebar (4 cols) */}
         <aside
-          aria-label="Verified experiment context"
+          aria-label="Résultats du calcul en cours"
           className="xl:col-span-4 bg-light-surface-container-low dark:bg-dark-surface-container-low border-t xl:border-t-0 xl:border-l border-light-outline-variant dark:border-dark-outline-variant p-4 lg:p-6 flex flex-col gap-5"
         >
           <div className="flex items-center justify-between gap-2 pb-2.5 border-b border-light-outline-variant dark:border-dark-outline-variant">
             <h2 className="font-headline text-base font-semibold text-light-on-surface dark:text-dark-on-surface">
-              Verified Solver Context
+              Résultats du calcul en cours
             </h2>
             <StatusBadge variant={badgeVariant} label={badgeLabel} />
           </div>
 
           <div className="p-4 rounded-md bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-2.5">
             <span className="font-mono text-xs text-light-primary dark:text-dark-primary">
-              {model.code} · Run #{runNumber}
+              {model.code} · Calcul n° {runNumber}
             </span>
             <span className="text-sm font-semibold text-light-on-surface dark:text-dark-on-surface">
               {model.name} — {section.name} ({material.name})
@@ -474,7 +510,7 @@ export function AiTutorView({
             <div className="grid grid-cols-2 gap-3 pt-2.5 border-t border-light-outline-variant dark:border-dark-outline-variant font-mono text-xs">
               <div className="flex flex-col">
                 <span className="text-light-on-surface-variant dark:text-dark-on-surface-variant">
-                  Max Mz
+                  Moment max. Mz
                 </span>
                 <span className="tabular-nums font-semibold text-light-on-surface dark:text-dark-on-surface">
                   {result.maxMomentSignedKNm.toFixed(1)} kN·m
@@ -482,7 +518,7 @@ export function AiTutorView({
               </div>
               <div className="flex flex-col">
                 <span className="text-light-on-surface-variant dark:text-dark-on-surface-variant">
-                  Max Vy
+                  Tranchant max. Vy
                 </span>
                 <span className="tabular-nums font-semibold text-light-on-surface dark:text-dark-on-surface">
                   {result.maxShearKN.toFixed(1)} kN
@@ -490,7 +526,7 @@ export function AiTutorView({
               </div>
               <div className="flex flex-col">
                 <span className="text-light-on-surface-variant dark:text-dark-on-surface-variant">
-                  Max δz
+                  Flèche max. δz
                 </span>
                 <span className="tabular-nums font-semibold text-light-success dark:text-dark-success">
                   {result.maxDeflectionMm.toFixed(1)} mm
@@ -498,7 +534,7 @@ export function AiTutorView({
               </div>
               <div className="flex flex-col">
                 <span className="text-light-on-surface-variant dark:text-dark-on-surface-variant">
-                  Buckling λcr
+                  Flambement λcr
                 </span>
                 <span className="tabular-nums font-semibold text-light-success dark:text-dark-success">
                   {result.bucklingFactor.toFixed(2)}
@@ -511,12 +547,12 @@ export function AiTutorView({
             <div className="p-3.5 rounded-md bg-light-surface-container-high dark:bg-dark-surface-container-high border border-light-secondary/50 dark:border-dark-secondary/50 flex flex-col gap-1.5">
               <div className="flex items-center justify-between gap-2">
                 <span className="font-mono text-xs text-light-secondary dark:text-dark-secondary">
-                  Attached Reference
+                  Document joint depuis la bibliothèque
                 </span>
                 <button
                   type="button"
                   onClick={onDetachDoc}
-                  aria-label="Detach reference"
+                  aria-label="Retirer le document joint"
                   className="text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface cursor-pointer"
                 >
                   <X className="w-3.5 h-3.5" />
@@ -533,7 +569,7 @@ export function AiTutorView({
 
           <div className="flex flex-col gap-2.5">
             <h3 className="font-title text-xs font-semibold text-light-on-surface-variant dark:text-dark-on-surface-variant">
-              Referenced Knowledge
+              Références utiles de la bibliothèque
             </h3>
             <button
               type="button"
@@ -544,7 +580,7 @@ export function AiTutorView({
                 EN 1993-1-1: Eurocode 3
               </span>
               <p className="text-xs text-light-on-surface-variant dark:text-dark-on-surface-variant">
-                Section 6.2.5 — Bending moment resistance for Class 1 rolled IPE sections.
+                Section 6.2.5 — résistance au moment fléchissant des sections IPE laminées de classe 1.
               </p>
             </button>
             <button
@@ -556,7 +592,7 @@ export function AiTutorView({
                 Timoshenko — Elastic Stability
               </span>
               <p className="text-xs text-light-on-surface-variant dark:text-dark-on-surface-variant">
-                Critical buckling load factor λcr for sway-restrained portal frames.
+                Facteur de charge critique λcr au flambement pour les portiques bloqués latéralement.
               </p>
             </button>
           </div>
@@ -567,7 +603,7 @@ export function AiTutorView({
             className="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-md bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary text-[13px] font-medium hover:opacity-90 transition-opacity whitespace-nowrap cursor-pointer"
           >
             <ArrowLeft className="w-4 h-4" />
-            <span>Return to Structural Lab</span>
+            <span>Retour au laboratoire de structures</span>
           </button>
         </aside>
       </main>
