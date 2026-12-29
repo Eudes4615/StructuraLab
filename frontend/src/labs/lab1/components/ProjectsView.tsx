@@ -32,7 +32,7 @@ export function ProjectsView({
   const fileInputRef = useRef<HTMLInputElement | null>(null);
 
   const [collaborators, setCollaborators] = useState([
-    { initials: 'EV', name: 'Dr. Elena Vance', role: 'Principal Investigator', access: 'Owner', primary: true },
+    { initials: 'K', name: 'Kira', role: 'Principal Investigator', access: 'Owner', primary: true },
     { initials: 'MK', name: 'Marcus Klein', role: 'Structural PhD', access: 'Editor', primary: false },
     { initials: 'SL', name: 'Sofia Lin', role: 'Teaching Assistant', access: 'Reviewer', primary: false },
   ]);

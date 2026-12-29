@@ -373,11 +373,11 @@ export function AppShell({
             {/* User Identity */}
             <div className="hidden sm:flex items-center gap-2 pl-2.5 border-l border-light-outline-variant dark:border-dark-outline-variant">
               <div className="w-7 h-7 rounded-md bg-light-primary-container dark:bg-dark-primary-container text-white flex items-center justify-center font-headline text-[11px] font-bold shrink-0">
-                EV
+                K
               </div>
               <div className="flex flex-col">
                 <span className="text-xs font-medium text-light-on-surface dark:text-dark-on-surface leading-tight whitespace-nowrap">
-                  Dr. Elena Vance
+                  Kira
                 </span>
                 <span className="text-[11px] text-light-on-surface-variant dark:text-dark-on-surface-variant leading-tight">
                   Researcher

@@ -265,7 +265,7 @@ export function AiTutorView({
                 >
                   <div className="flex items-center justify-between gap-4">
                     <span className="font-title text-xs font-semibold text-light-primary dark:text-dark-primary">
-                      Dr. Elena Vance
+                      Kira
                     </span>
                     <span className="font-mono text-[11.5px] text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">
                       {msg.timestamp}
