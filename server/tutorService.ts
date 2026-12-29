@@ -316,8 +316,11 @@ export async function handleLab1TutorRequest(
       },
     };
   } catch (err: unknown) {
-    const message = err instanceof Error ? err.message : 'Unexpected server error while querying AI Scientific Tutor.';
-    return { status: 503, body: { error: message } };
+    // Ne jamais exposer le détail d’erreur du fournisseur (quota, limites,
+    // messages internes) dans la réponse publique : message générique,
+    // suffisant pour que l’interface invite l’étudiant à réessayer.
+    void err;
+    return { status: 503, body: { error: 'Le tuteur IA est temporairement indisponible. Merci de réessayer dans quelques instants.' } };
   }
 }
 
@@ -451,10 +454,11 @@ export async function handleContractTutorAsk(
       },
     };
   } catch (err: unknown) {
-    const message = err instanceof Error ? err.message : 'Language model service unavailable.';
+    // Même règle que le tuteur Lab1 : aucun détail fournisseur en public.
+    void err;
     return {
       status: 503,
-      body: { error: message },
+      body: { error: 'Le tuteur IA est temporairement indisponible. Merci de réessayer dans quelques instants.' },
     };
   }
 }
