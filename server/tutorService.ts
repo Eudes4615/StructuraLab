@@ -198,11 +198,11 @@ export async function handleLab1TutorRequest(
 
   try {
     // La fonction Vercel est limitée à 60 s (vercel.json maxDuration).
-    // Le timeout_ms du SDK (25 s) ne borne pas toujours l’appel complet
-    // (recherche web + génération) : on ajoute donc une borne externe
-    // Promise.race de 50 s pour la tentative web (28 s pour le repli). Passé ce délai, on abandonne la
-    // tentative et on retombe proprement sur la réponse bibliothèque/contexte,
-    // au lieu de mourir en FUNCTION_INVOCATION_TIMEOUT à 60 s.
+    // Budget temps total strictement inférieur à 60 s : tentative web bornée
+    // à 35 s (borne externe Promise.race, car le timeout_ms du SDK ne borne
+    // pas toujours l’appel complet recherche + génération), puis repli
+    // bibliothèque/contexte borné à 20 s. Total max ≈ 55 s : on répond
+    // toujours proprement au lieu de mourir en FUNCTION_INVOCATION_TIMEOUT.
     const withDeadline = async <T>(promise: Promise<T>, ms: number): Promise<T> => {
       let timer: ReturnType<typeof setTimeout> | undefined;
       const deadline = new Promise<never>((_, reject) => {
@@ -219,6 +219,9 @@ export async function handleLab1TutorRequest(
         {
         model: 'gemini-helium',
         ...(withWebSearch ? { tools: [{ type: 'google_search' as const }] } : {}),
+        // Réponse courte et réflexion minimale : raccourcit fortement le
+        // temps de génération pour laisser la place à la recherche web.
+        generation_config: { max_output_tokens: 900, thinking_level: 'minimal' },
         input: [
           ...recentTurns,
           {
@@ -254,7 +257,7 @@ export async function handleLab1TutorRequest(
           },
         },
         },
-        { timeout_ms: 25_000 },
+        { timeout_ms: 30_000 },
       );
 
     // 1) Tentative avec recherche web Google (bibliothèque + web).
@@ -263,10 +266,10 @@ export async function handleLab1TutorRequest(
     let interaction;
     let webAttemptError: string | null = null;
     try {
-      interaction = await withDeadline(createInteraction(true), 50_000);
+      interaction = await withDeadline(createInteraction(true), 35_000);
     } catch (err) {
       webAttemptError = err instanceof Error ? err.message.slice(0, 500) : String(err).slice(0, 500);
-      interaction = await withDeadline(createInteraction(false), 28_000);
+      interaction = await withDeadline(createInteraction(false), 20_000);
     }
 
     const rawText = interaction.output_text?.trim() || '';
