@@ -197,8 +197,15 @@ export async function handleLab1TutorRequest(
     : [];
 
   try {
-    const createInteraction = (withWebSearch: boolean) =>
-      ai.interactions.create({
+    // La fonction Vercel est limitée à 60 s (vercel.json maxDuration).
+    // Chaque tentative est bornée par un signal d’annulation : si la
+    // recherche web dépasse 25 s, on retombe proprement sur la réponse
+    // bibliothèque/contexte au lieu de mourir en FUNCTION_INVOCATION_TIMEOUT.
+    const createInteraction = (withWebSearch: boolean) => {
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), withWebSearch ? 25_000 : 25_000);
+      return ai.interactions
+        .create({
         model: 'gemini-helium',
         ...(withWebSearch ? { tools: [{ type: 'google_search' as const }] } : {}),
         input: [
@@ -235,7 +242,10 @@ export async function handleLab1TutorRequest(
             required: ['explanation', 'equations', 'hints', 'citations'],
           },
         },
-      });
+          abortSignal: controller.signal,
+        })
+        .finally(() => clearTimeout(timer));
+    };
 
     // 1) Tentative avec recherche web Google (bibliothèque + web).
     // 2) Repli sans web si le grounding échoue (quota, format, indisponibilité) :
