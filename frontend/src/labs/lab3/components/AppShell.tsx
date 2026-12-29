@@ -330,9 +330,9 @@ export function AppShell({
             </button>
             <div
               className="w-7 h-7 rounded-md bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container flex items-center justify-center font-headline text-[11px] font-bold shrink-0"
-              title="Utilisateur StructuraLab"
+              title="Kira"
             >
-              EV
+              K
             </div>
           </div>
         </header>
