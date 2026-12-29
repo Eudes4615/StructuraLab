@@ -200,7 +200,7 @@ export async function handleLab1TutorRequest(
     // La fonction Vercel est limitée à 60 s (vercel.json maxDuration).
     // Le timeout_ms du SDK (25 s) ne borne pas toujours l’appel complet
     // (recherche web + génération) : on ajoute donc une borne externe
-    // Promise.race de 20 s par tentative. Passé ce délai, on abandonne la
+    // Promise.race de 28 s par tentative. Passé ce délai, on abandonne la
     // tentative et on retombe proprement sur la réponse bibliothèque/contexte,
     // au lieu de mourir en FUNCTION_INVOCATION_TIMEOUT à 60 s.
     const withDeadline = async <T>(promise: Promise<T>, ms: number): Promise<T> => {
@@ -263,10 +263,10 @@ export async function handleLab1TutorRequest(
     let interaction;
     let webAttemptError: string | null = null;
     try {
-      interaction = await withDeadline(createInteraction(true), 20_000);
+      interaction = await withDeadline(createInteraction(true), 28_000);
     } catch (err) {
       webAttemptError = err instanceof Error ? err.message.slice(0, 500) : String(err).slice(0, 500);
-      interaction = await withDeadline(createInteraction(false), 20_000);
+      interaction = await withDeadline(createInteraction(false), 28_000);
     }
 
     const rawText = interaction.output_text?.trim() || '';
