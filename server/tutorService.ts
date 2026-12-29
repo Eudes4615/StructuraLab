@@ -198,11 +198,12 @@ export async function handleLab1TutorRequest(
 
   try {
     // La fonction Vercel est limitée à 60 s (vercel.json maxDuration).
-    // Budget temps total strictement inférieur à 60 s : tentative web bornée
-    // à 35 s (borne externe Promise.race, car le timeout_ms du SDK ne borne
-    // pas toujours l’appel complet recherche + génération), puis repli
-    // bibliothèque/contexte borné à 20 s. Total max ≈ 55 s : on répond
-    // toujours proprement au lieu de mourir en FUNCTION_INVOCATION_TIMEOUT.
+    // Stratégie en une seule tentative longue : la recherche web + la
+    // génération dépassent souvent 35 s, et les réessais internes du SDK
+    // prolongeaient encore l’appel. On désactive donc les réessais
+    // (retries: none), on borne la tentative web à 55 s, et on ne lance le
+    // repli sans web que si l’échec est rapide (< 20 s écoulées), afin de
+    // toujours répondre avant la limite Vercel de 60 s.
     const withDeadline = async <T>(promise: Promise<T>, ms: number): Promise<T> => {
       let timer: ReturnType<typeof setTimeout> | undefined;
       const deadline = new Promise<never>((_, reject) => {
@@ -257,19 +258,22 @@ export async function handleLab1TutorRequest(
           },
         },
         },
-        { timeout_ms: 30_000 },
+        { timeout_ms: 55_000, retries: { strategy: 'none' } },
       );
 
     // 1) Tentative avec recherche web Google (bibliothèque + web).
-    // 2) Repli sans web si le grounding échoue (quota, format, indisponibilité) :
-    //    le tuteur reste disponible à partir de la bibliothèque et du contexte.
+    // 2) Repli sans web uniquement si l’échec est rapide : le tuteur reste
+    //    disponible à partir de la bibliothèque et du contexte.
     let interaction;
     let webAttemptError: string | null = null;
+    const startedAt = Date.now();
     try {
-      interaction = await withDeadline(createInteraction(true), 35_000);
+      interaction = await withDeadline(createInteraction(true), 55_000);
     } catch (err) {
       webAttemptError = err instanceof Error ? err.message.slice(0, 500) : String(err).slice(0, 500);
-      interaction = await withDeadline(createInteraction(false), 20_000);
+      const elapsedMs = Date.now() - startedAt;
+      if (elapsedMs >= 20_000) throw err;
+      interaction = await withDeadline(createInteraction(false), 35_000);
     }
 
     const rawText = interaction.output_text?.trim() || '';
