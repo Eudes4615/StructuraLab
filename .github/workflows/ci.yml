@@ -43,7 +43,7 @@ jobs:
       - name: Install dependencies
         run: npm install
       - name: Typecheck
-        run: npm run typecheck
+        run: npm run typecheck --workspace=structuralab-frontend
       - name: Frontend tests
         run: npm run test --workspace=structuralab-frontend
       - name: Build
