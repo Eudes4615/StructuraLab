@@ -198,82 +198,88 @@ export async function handleLab1TutorRequest(
 
   try {
     // La fonction Vercel est limitée à 60 s (vercel.json maxDuration).
-    // Stratégie en une seule tentative longue : la recherche web + la
-    // génération dépassent souvent 35 s, et les réessais internes du SDK
-    // prolongeaient encore l’appel. On désactive donc les réessais
-    // (retries: none), on borne la tentative web à 55 s, et on ne lance le
-    // repli sans web que si l’échec est rapide (< 20 s écoulées), afin de
-    // toujours répondre avant la limite Vercel de 60 s.
-    const withDeadline = async <T>(promise: Promise<T>, ms: number): Promise<T> => {
-      let timer: ReturnType<typeof setTimeout> | undefined;
-      const deadline = new Promise<never>((_, reject) => {
-        timer = setTimeout(() => reject(new Error(`Délai dépassé (${ms} ms)`)), ms);
-      });
-      try {
-        return await Promise.race([promise, deadline]);
-      } finally {
-        if (timer) clearTimeout(timer);
-      }
-    };
-    const createInteraction = (withWebSearch: boolean) =>
+    // Budget temps global (limite Vercel : 60 s) :
+    // - tentative web bornée à 50 s, avec annulation réelle de l’appel
+    //   fournisseur via AbortSignal (et non simple abandon d’attente) ;
+    // - réessais internes du SDK désactivés (retries: none) : ils
+    //   prolongeaient les appels bien au-delà de nos bornes ;
+    // - repli bibliothèque/contexte uniquement si l’échec web est rapide
+    //   (moins de 20 s écoulées), borné au temps restant jusqu’à 58 s.
+    const TOTAL_BUDGET_MS = 58_000;
+    const WEB_ATTEMPT_MS = 50_000;
+    const FALLBACK_MIN_REMAINING_MS = 8_000;
+    const createInteraction = (withWebSearch: boolean, timeoutMs: number, signal: AbortSignal) =>
       ai.interactions.create(
         {
-        model: 'gemini-helium',
-        ...(withWebSearch ? { tools: [{ type: 'google_search' as const }] } : {}),
-        // Réponse courte et réflexion minimale : raccourcit fortement le
-        // temps de génération pour laisser la place à la recherche web.
-        generation_config: { max_output_tokens: 900, thinking_level: 'minimal' },
-        input: [
-          ...recentTurns,
-          {
-            type: 'user_input' as const,
-            content: [{ type: 'text' as const, text: question }],
-          },
-        ],
-        system_instruction: systemInstruction,
-        store: false,
-        response_format: {
-          type: 'text',
-          mime_type: 'application/json',
-          schema: {
-            type: 'object',
-            properties: {
-              explanation: { type: 'string' },
-              equations: {
-                type: 'array',
-                items: {
-                  type: 'object',
-                  properties: {
-                    label: { type: 'string' },
-                    formula: { type: 'string' },
-                    value: { type: 'string' },
-                  },
-                  required: ['label', 'formula', 'value'],
-                },
-              },
-              hints: { type: 'array', items: { type: 'string' } },
-              citations: { type: 'array', items: { type: 'string' } },
+          model: 'gemini-helium',
+          ...(withWebSearch ? { tools: [{ type: 'google_search' as const }] } : {}),
+          // Réponse courte et réflexion minimale : raccourcit fortement le
+          // temps de génération pour laisser la place à la recherche web.
+          generation_config: { max_output_tokens: 900, thinking_level: 'minimal' },
+          input: [
+            ...recentTurns,
+            {
+              type: 'user_input' as const,
+              content: [{ type: 'text' as const, text: question }],
             },
-            required: ['explanation', 'equations', 'hints', 'citations'],
+          ],
+          system_instruction: systemInstruction,
+          store: false,
+          response_format: {
+            type: 'text',
+            mime_type: 'application/json',
+            schema: {
+              type: 'object',
+              properties: {
+                explanation: { type: 'string' },
+                equations: {
+                  type: 'array',
+                  items: {
+                    type: 'object',
+                    properties: {
+                      label: { type: 'string' },
+                      formula: { type: 'string' },
+                      value: { type: 'string' },
+                    },
+                    required: ['label', 'formula', 'value'],
+                  },
+                },
+                hints: { type: 'array', items: { type: 'string' } },
+                citations: { type: 'array', items: { type: 'string' } },
+              },
+              required: ['explanation', 'equations', 'hints', 'citations'],
+            },
           },
         },
-        },
-        { timeout_ms: 55_000, retries: { strategy: 'none' } },
+        { timeout_ms: timeoutMs, retries: { strategy: 'none' }, fetchOptions: { signal } },
       );
 
     // 1) Tentative avec recherche web Google (bibliothèque + web).
     // 2) Repli sans web uniquement si l’échec est rapide : le tuteur reste
     //    disponible à partir de la bibliothèque et du contexte.
-    let interaction;
-    let webAttemptError: string | null = null;
     const startedAt = Date.now();
+    let interaction;
     try {
-      interaction = await withDeadline(createInteraction(true), 55_000);
-    } catch (err) {
-      webAttemptError = err instanceof Error ? err.message.slice(0, 500) : String(err).slice(0, 500);
-      const elapsedMs = Date.now() - startedAt;
-      if (elapsedMs >= 20_000) throw err;
-      interaction = await withDeadline(createInteraction(false), 35_000);
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), WEB_ATTEMPT_MS);
+      try {
+        interaction = await createInteraction(true, WEB_ATTEMPT_MS, controller.signal);
+      } finally {
+        clearTimeout(timer);
+      }
+    } catch {
+      // Le détail de l’échec web (quota, délai, indisponibilité du
+      // fournisseur) n’est jamais exposé au public : seul le repli
+      // bibliothèque/contexte est tenté, s’il reste assez de temps.
+      const remainingMs = TOTAL_BUDGET_MS - (Date.now() - startedAt);
+      if (remainingMs < FALLBACK_MIN_REMAINING_MS) throw new Error('Délai dépassé');
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), remainingMs);
+      try {
+        interaction = await createInteraction(false, remainingMs, controller.signal);
+      } finally {
+        clearTimeout(timer);
+      }
     }
 
     const rawText = interaction.output_text?.trim() || '';
@@ -307,7 +313,6 @@ export async function handleLab1TutorRequest(
         // n’affiche alors simplement aucun lien externe.
         webSources,
         webSearched: didWebSearch(interaction),
-        webAttemptError,
       },
     };
   } catch (err: unknown) {
