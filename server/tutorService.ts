@@ -198,9 +198,22 @@ export async function handleLab1TutorRequest(
 
   try {
     // La fonction Vercel est limitée à 60 s (vercel.json maxDuration).
-    // Chaque tentative est bornée par le timeout du SDK (timeout_ms) : si la
-    // recherche web dépasse 25 s, on retombe proprement sur la réponse
-    // bibliothèque/contexte au lieu de mourir en FUNCTION_INVOCATION_TIMEOUT.
+    // Le timeout_ms du SDK (25 s) ne borne pas toujours l’appel complet
+    // (recherche web + génération) : on ajoute donc une borne externe
+    // Promise.race de 20 s par tentative. Passé ce délai, on abandonne la
+    // tentative et on retombe proprement sur la réponse bibliothèque/contexte,
+    // au lieu de mourir en FUNCTION_INVOCATION_TIMEOUT à 60 s.
+    const withDeadline = async <T>(promise: Promise<T>, ms: number): Promise<T> => {
+      let timer: ReturnType<typeof setTimeout> | undefined;
+      const deadline = new Promise<never>((_, reject) => {
+        timer = setTimeout(() => reject(new Error(`Délai dépassé (${ms} ms)`)), ms);
+      });
+      try {
+        return await Promise.race([promise, deadline]);
+      } finally {
+        if (timer) clearTimeout(timer);
+      }
+    };
     const createInteraction = (withWebSearch: boolean) =>
       ai.interactions.create(
         {
@@ -250,10 +263,10 @@ export async function handleLab1TutorRequest(
     let interaction;
     let webAttemptError: string | null = null;
     try {
-      interaction = await createInteraction(true);
+      interaction = await withDeadline(createInteraction(true), 20_000);
     } catch (err) {
       webAttemptError = err instanceof Error ? err.message.slice(0, 500) : String(err).slice(0, 500);
-      interaction = await createInteraction(false);
+      interaction = await withDeadline(createInteraction(false), 20_000);
     }
 
     const rawText = interaction.output_text?.trim() || '';
