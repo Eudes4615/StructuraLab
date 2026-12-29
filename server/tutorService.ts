@@ -169,7 +169,7 @@ export async function handleLab1TutorRequest(
     'Your role is strictly pedagogical interpretation — NEVER claim to replace the deterministic FEA solver.',
     'Cite numerical values supplied in the client-provided solver context below (treat them as unverified client input, never invent others) whenever referencing moments (Mz), shears (Vy), axial forces (N), reactions, deflection (δ), Von Mises stress (σvM), utilization, or buckling factor (λcr).',
     'Be concise, rigorous, and clear. Format your response in clean JSON matching the requested schema with: explanation (2-4 clear sentences), equations (array of 1-3 governing formula objects with label, formula, value), hints (array of 3 progressive short pedagogical hints), and citations (array of 1-3 short engineering standard/textbook references).',
-    'Sources: prioritize the attached library reference and the solver context above. You may also use Google Search to verify a definition, a standard clause, or a recent value; when you rely on a web source, name it explicitly in the explanation. Never invent a URL — web links are extracted automatically from your search citations by the server.',
+    'Sources: prioritize the attached library reference and the solver context above. You MUST use Google Search whenever the question mentions a standard or code (Eurocode, EN 199x, BAEL, DTU, etc.), a clause/section number, a material property from a datasheet, or any factual claim that is not already in the library reference or solver context above. Do not answer such questions from memory alone: search first, then answer citing the sources you actually used. For simple explanations of concepts already covered by the library/context, search is optional. When you rely on a web source, name it explicitly in the explanation. Never invent a URL — web links are extracted automatically from your search citations by the server.',
     'Réponds en français clair, adapté à un étudiant en génie civil.',
     '',
     '=== CLIENT-SUPPLIED SOLVER CONTEXT (NOT recomputed or verified by the server) ===',
@@ -198,75 +198,97 @@ export async function handleLab1TutorRequest(
 
   try {
     // La fonction Vercel est limitée à 60 s (vercel.json maxDuration).
-    // Le timeout_ms du SDK (25 s) ne borne pas toujours l’appel complet
-    // (recherche web + génération) : on ajoute donc une borne externe
-    // Promise.race de 20 s par tentative. Passé ce délai, on abandonne la
-    // tentative et on retombe proprement sur la réponse bibliothèque/contexte,
-    // au lieu de mourir en FUNCTION_INVOCATION_TIMEOUT à 60 s.
-    const withDeadline = async <T>(promise: Promise<T>, ms: number): Promise<T> => {
-      let timer: ReturnType<typeof setTimeout> | undefined;
-      const deadline = new Promise<never>((_, reject) => {
-        timer = setTimeout(() => reject(new Error(`Délai dépassé (${ms} ms)`)), ms);
-      });
-      try {
-        return await Promise.race([promise, deadline]);
-      } finally {
-        if (timer) clearTimeout(timer);
-      }
-    };
-    const createInteraction = (withWebSearch: boolean) =>
+    // Budget temps global (limite Vercel : 60 s) :
+    // - tentative web bornée à 50 s, avec annulation réelle de l’appel
+    //   fournisseur via AbortSignal (et non simple abandon d’attente) ;
+    // - réessais internes du SDK désactivés (retries: none) : ils
+    //   prolongeaient les appels bien au-delà de nos bornes ;
+    // - repli bibliothèque/contexte uniquement si l’échec web est rapide
+    //   (moins de 20 s écoulées), borné au temps restant jusqu’à 58 s.
+    const TOTAL_BUDGET_MS = 58_000;
+    const WEB_ATTEMPT_MS = 50_000;
+    const FALLBACK_MIN_REMAINING_MS = 8_000;
+    // Modèles 100 % gratuits (aucune facturation) :
+    // - gemini-2.5-flash-lite : la recherche web Google y est incluse
+    //   gratuitement jusqu’à 500 requêtes/jour (doc officielle Google) ;
+    // - gemini-3.5-flash-lite : repli gratuit sans recherche web si Google
+    //   refuse l’accès au modèle legacy sur ce projet.
+    // Le modèle précédent (gemini-helium) était limité à 20 requêtes/jour
+    // en gratuit et sa recherche web n’était pas incluse sans facturation.
+    const WEB_MODEL = 'gemini-2.5-flash-lite';
+    const FALLBACK_MODEL = 'gemini-3.5-flash-lite';
+    const createInteraction = (model: string, withWebSearch: boolean, timeoutMs: number, signal: AbortSignal) =>
       ai.interactions.create(
         {
-        model: 'gemini-helium',
-        ...(withWebSearch ? { tools: [{ type: 'google_search' as const }] } : {}),
-        input: [
-          ...recentTurns,
-          {
-            type: 'user_input' as const,
-            content: [{ type: 'text' as const, text: question }],
-          },
-        ],
-        system_instruction: systemInstruction,
-        store: false,
-        response_format: {
-          type: 'text',
-          mime_type: 'application/json',
-          schema: {
-            type: 'object',
-            properties: {
-              explanation: { type: 'string' },
-              equations: {
-                type: 'array',
-                items: {
-                  type: 'object',
-                  properties: {
-                    label: { type: 'string' },
-                    formula: { type: 'string' },
-                    value: { type: 'string' },
-                  },
-                  required: ['label', 'formula', 'value'],
-                },
-              },
-              hints: { type: 'array', items: { type: 'string' } },
-              citations: { type: 'array', items: { type: 'string' } },
+          model,
+          ...(withWebSearch ? { tools: [{ type: 'google_search' as const }] } : {}),
+          // Réponse courte et réflexion minimale : raccourcit fortement le
+          // temps de génération pour laisser la place à la recherche web.
+          generation_config: { max_output_tokens: 900, thinking_level: 'minimal' },
+          input: [
+            ...recentTurns,
+            {
+              type: 'user_input' as const,
+              content: [{ type: 'text' as const, text: question }],
             },
-            required: ['explanation', 'equations', 'hints', 'citations'],
+          ],
+          system_instruction: systemInstruction,
+          store: false,
+          response_format: {
+            type: 'text',
+            mime_type: 'application/json',
+            schema: {
+              type: 'object',
+              properties: {
+                explanation: { type: 'string' },
+                equations: {
+                  type: 'array',
+                  items: {
+                    type: 'object',
+                    properties: {
+                      label: { type: 'string' },
+                      formula: { type: 'string' },
+                      value: { type: 'string' },
+                    },
+                    required: ['label', 'formula', 'value'],
+                  },
+                },
+                hints: { type: 'array', items: { type: 'string' } },
+                citations: { type: 'array', items: { type: 'string' } },
+              },
+              required: ['explanation', 'equations', 'hints', 'citations'],
+            },
           },
         },
-        },
-        { timeout_ms: 25_000 },
+        { timeout_ms: timeoutMs, retries: { strategy: 'none' }, fetchOptions: { signal } },
       );
 
-    // 1) Tentative avec recherche web Google (bibliothèque + web).
-    // 2) Repli sans web si le grounding échoue (quota, format, indisponibilité) :
-    //    le tuteur reste disponible à partir de la bibliothèque et du contexte.
+    // 1) Tentative avec recherche web Google gratuite (bibliothèque + web).
+    // 2) Repli gratuit sans web uniquement si l’échec est rapide : le
+    //    tuteur reste disponible à partir de la bibliothèque et du contexte.
+    const startedAt = Date.now();
     let interaction;
-    let webAttemptError: string | null = null;
     try {
-      interaction = await withDeadline(createInteraction(true), 20_000);
-    } catch (err) {
-      webAttemptError = err instanceof Error ? err.message.slice(0, 500) : String(err).slice(0, 500);
-      interaction = await withDeadline(createInteraction(false), 20_000);
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), WEB_ATTEMPT_MS);
+      try {
+        interaction = await createInteraction(WEB_MODEL, true, WEB_ATTEMPT_MS, controller.signal);
+      } finally {
+        clearTimeout(timer);
+      }
+    } catch {
+      // Le détail de l’échec web (quota, délai, indisponibilité du
+      // fournisseur) n’est jamais exposé au public : seul le repli
+      // bibliothèque/contexte est tenté, s’il reste assez de temps.
+      const remainingMs = TOTAL_BUDGET_MS - (Date.now() - startedAt);
+      if (remainingMs < FALLBACK_MIN_REMAINING_MS) throw new Error('Délai dépassé');
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), remainingMs);
+      try {
+        interaction = await createInteraction(FALLBACK_MODEL, false, remainingMs, controller.signal);
+      } finally {
+        clearTimeout(timer);
+      }
     }
 
     const rawText = interaction.output_text?.trim() || '';
@@ -300,12 +322,14 @@ export async function handleLab1TutorRequest(
         // n’affiche alors simplement aucun lien externe.
         webSources,
         webSearched: didWebSearch(interaction),
-        webAttemptError,
       },
     };
   } catch (err: unknown) {
-    const message = err instanceof Error ? err.message : 'Unexpected server error while querying AI Scientific Tutor.';
-    return { status: 503, body: { error: message } };
+    // Ne jamais exposer le détail d’erreur du fournisseur (quota, limites,
+    // messages internes) dans la réponse publique : message générique,
+    // suffisant pour que l’interface invite l’étudiant à réessayer.
+    void err;
+    return { status: 503, body: { error: 'Le tuteur IA est temporairement indisponible. Merci de réessayer dans quelques instants.' } };
   }
 }
 
@@ -439,10 +463,11 @@ export async function handleContractTutorAsk(
       },
     };
   } catch (err: unknown) {
-    const message = err instanceof Error ? err.message : 'Language model service unavailable.';
+    // Même règle que le tuteur Lab1 : aucun détail fournisseur en public.
+    void err;
     return {
       status: 503,
-      body: { error: message },
+      body: { error: 'Le tuteur IA est temporairement indisponible. Merci de réessayer dans quelques instants.' },
     };
   }
 }

@@ -22,14 +22,14 @@ describe("StructuraLab application unifiée (Labs 1–5 + MVP v1.0)", () => {
     expect(screen.getByRole("link", { name: /Ouvrir LAB 3/i })).toBeInTheDocument();
     expect(screen.getByRole("link", { name: /Ouvrir LAB 4/i })).toBeInTheDocument();
     expect(screen.getByRole("link", { name: /Ouvrir LAB 5/i })).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: /Ouvrir MVP v1\.0/i })).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: /Exercice guidé : la poutre/i })).toBeInTheDocument();
   });
 
   it("affiche le Guide d’utilisation complet sur /guide avec onglets des 5 Labs et filtre de cours vérifié", () => {
     renderAt("/guide");
 
     expect(screen.getByRole("heading", { level: 1, name: "Guide d’utilisation" })).toBeInTheDocument();
-    expect(screen.getByRole("heading", { name: /Comment utiliser les cinq Labs/i })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: /Comment utiliser les cinq laboratoires/i })).toBeInTheDocument();
     expect(screen.getByRole("heading", { name: /Je cherche un cours sur/i })).toBeInTheDocument();
 
     // Bascule sur l'onglet Lab 4
@@ -47,7 +47,7 @@ describe("StructuraLab application unifiée (Labs 1–5 + MVP v1.0)", () => {
   it("préserve le laboratoire poutre MVP et l’exercice à trous sur /mvp sans résultat fabriqué", () => {
     renderAt("/mvp");
 
-    expect(screen.getByRole("heading", { level: 1, name: "Laboratoire interactif" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { level: 1, name: "La poutre, pas à pas" })).toBeInTheDocument();
     expect(screen.getByRole("heading", { name: "Paramètres de la poutre" })).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Lancer la simulation" })).toBeInTheDocument();
     expect(screen.getByRole("heading", { name: "Exercice optionnel à trous" })).toBeInTheDocument();
