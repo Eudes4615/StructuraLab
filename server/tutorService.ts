@@ -208,10 +208,19 @@ export async function handleLab1TutorRequest(
     const TOTAL_BUDGET_MS = 58_000;
     const WEB_ATTEMPT_MS = 50_000;
     const FALLBACK_MIN_REMAINING_MS = 8_000;
-    const createInteraction = (withWebSearch: boolean, timeoutMs: number, signal: AbortSignal) =>
+    // Modèles 100 % gratuits (aucune facturation) :
+    // - gemini-2.5-flash-lite : la recherche web Google y est incluse
+    //   gratuitement jusqu’à 500 requêtes/jour (doc officielle Google) ;
+    // - gemini-3.5-flash-lite : repli gratuit sans recherche web si Google
+    //   refuse l’accès au modèle legacy sur ce projet.
+    // Le modèle précédent (gemini-helium) était limité à 20 requêtes/jour
+    // en gratuit et sa recherche web n’était pas incluse sans facturation.
+    const WEB_MODEL = 'gemini-2.5-flash-lite';
+    const FALLBACK_MODEL = 'gemini-3.5-flash-lite';
+    const createInteraction = (model: string, withWebSearch: boolean, timeoutMs: number, signal: AbortSignal) =>
       ai.interactions.create(
         {
-          model: 'gemini-helium',
+          model,
           ...(withWebSearch ? { tools: [{ type: 'google_search' as const }] } : {}),
           // Réponse courte et réflexion minimale : raccourcit fortement le
           // temps de génération pour laisser la place à la recherche web.
@@ -254,16 +263,16 @@ export async function handleLab1TutorRequest(
         { timeout_ms: timeoutMs, retries: { strategy: 'none' }, fetchOptions: { signal } },
       );
 
-    // 1) Tentative avec recherche web Google (bibliothèque + web).
-    // 2) Repli sans web uniquement si l’échec est rapide : le tuteur reste
-    //    disponible à partir de la bibliothèque et du contexte.
+    // 1) Tentative avec recherche web Google gratuite (bibliothèque + web).
+    // 2) Repli gratuit sans web uniquement si l’échec est rapide : le
+    //    tuteur reste disponible à partir de la bibliothèque et du contexte.
     const startedAt = Date.now();
     let interaction;
     try {
       const controller = new AbortController();
       const timer = setTimeout(() => controller.abort(), WEB_ATTEMPT_MS);
       try {
-        interaction = await createInteraction(true, WEB_ATTEMPT_MS, controller.signal);
+        interaction = await createInteraction(WEB_MODEL, true, WEB_ATTEMPT_MS, controller.signal);
       } finally {
         clearTimeout(timer);
       }
@@ -276,7 +285,7 @@ export async function handleLab1TutorRequest(
       const controller = new AbortController();
       const timer = setTimeout(() => controller.abort(), remainingMs);
       try {
-        interaction = await createInteraction(false, remainingMs, controller.signal);
+        interaction = await createInteraction(FALLBACK_MODEL, false, remainingMs, controller.signal);
       } finally {
         clearTimeout(timer);
       }
